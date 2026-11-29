@@ -2,7 +2,6 @@
 name = "smt-trial-matching"
 version = "0.1.0"
 description = "Conversational clinical-trial matching with SMT state (CS224V)"
-readme = "README.md"
 requires-python = ">=3.11"
 
 dependencies = [
