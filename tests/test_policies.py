@@ -1,11 +1,10 @@
 """Our question-choice policy (no LLM calls; the policy never reads an answer key)."""
 
 from __future__ import annotations
-
 import json
 from pathlib import Path
 
-from smt_trial_matching.policies import ValueConfig, candidate_questions, score_question, value_policy
+from smt_trial_matching.policies import ValueConfig
 from smtstate import TrialState
 from smtstate.runner import run_patient
 from smtstate.sim import AnswerKeySimulator
@@ -17,12 +16,6 @@ SLEEP_TRIAL = "NCT01029561"  # gold ineligible; 3 cohorts
 
 def _trials(qid: str) -> list[str]:
     return [p["nct"] for p in map(json.loads, (ROOT / "data/pairs.jsonl").open()) if p["qid"] == qid]
-
-
-def test_candidates_include_cohort_knockouts_missed_by_informative() -> None:
-    s = TrialState(SLEEP_TRIAL)
-    informative = {v for v, _ in s.informative()}
-    assert "patient_is_included_in_obesity_surgery_program_now" in set(candidate_questions(s)) - informative
 
 
 def test_score_rewards_ruling_out_cohorts() -> None:

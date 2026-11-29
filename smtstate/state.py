@@ -23,8 +23,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 DECL = re.compile(r'\(declare-const\s+(\|[^|]+\||\S+)\s+(\S+)\)')
 
-# ADD CANDIDATES FUNCTION TO TRIALSTATE CLASS
-
 def _top_level(text):
     """Top-level s-expressions of an SMT-LIB text (comments removed)."""
     clean = '\n'.join(l.split(';;')[0] for l in text.split('\n'))
@@ -110,6 +108,12 @@ class TrialState:
         self.variables = sorted({v for inc, exc in self.cohorts.values() for v in list(inc.types) + list(exc.types)})
         self.types = {v: t for inc, exc in self.cohorts.values() for v, t in list(inc.types.items()) + list(exc.types.items())}
 
+    def candidates(self, open_cohorts=None):
+        if open_cohorts is None:
+            open_cohorts = [c for c, s in self.cohort_status().items() if s == 'open']
+        names = {v for c in open_cohorts for p in self.cohorts[c] for v in p.types}
+        return sorted(n for n in names if self.answers.get(n) is None)
+        
     def cohort_status(self, answers=None):
         a = self.answers if answers is None else answers
         out = {}

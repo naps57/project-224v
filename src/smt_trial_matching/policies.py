@@ -13,7 +13,6 @@ import functools
 @dataclass(frozen=True)
 class ValueConfig:
     """Weights for the value of a possible answer and an ablation switch."""
-
     w_numeric: float = 0.3
     w_eligible: float = 0.2  # sensitivity analysis, see what happens when 0 
     p_yes: float = 0.2  # assumed chance a yes/no answer is yes (set once, not learned or tuned)
