@@ -69,8 +69,7 @@ def main():
             who = sys.argv[i + 1]
 
     if who == "llm":
-        # agents = ["llm_only", "ours", "greedy_smt"]
-        agents = ["llm_only", "ours"]
+        agents = ["llm_only", "ours", "greedy_smt"]
     else:
         agents = ["ours", "greedy_smt"]
 
