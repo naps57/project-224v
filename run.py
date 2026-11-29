@@ -58,7 +58,7 @@ def count_correct(log, match, num_questions):
     return right
 
 
-def print_gap(agent, budget, gap, redrawn_gaps):
+def print_gap(agent, baseline, gap, redrawn_gaps):
     # the gap, the middle 95% of the redrawn gaps, and a two-sided p-value
     low = np.percentile(redrawn_gaps, 2.5)
     high = np.percentile(redrawn_gaps, 97.5)
@@ -72,8 +72,8 @@ def print_gap(agent, budget, gap, redrawn_gaps):
     p_value = 2 * min(at_most_zero, at_least_zero) / len(redrawn_gaps)
     if p_value > 1:
         p_value = 1.0
-    print(agent, "k=" + str(budget), "gap:", round(gap, 3), "95% range:", round(low, 3), "to", round(high, 3),
-          "p:", round(p_value, 3))
+    print(agent, "vs", baseline + ":", round(gap, 3), "(95% range", round(low, 3), "to", str(round(high, 3)) + "),",
+          "p =", round(p_value, 3))
 
 
 def main():
@@ -98,13 +98,6 @@ def main():
     match = load_match()
     num_patients = len(patient_list)
 
-    # which question counts to show in the table
-    shown = []
-    for num_questions in [0, 5, 10, 20, 30]:
-        if num_questions < budget:
-            shown.append(num_questions)
-    shown.append(budget)
-
     folder = "runs/" + split + "_" + who
     if not os.path.exists(folder):
         os.makedirs(folder)
@@ -112,15 +105,12 @@ def main():
     # bootstrap: each redraw picks num_patients patients at random (with repeats); every agent uses the same ones
     redraws = np.random.default_rng(0).integers(0, num_patients, size=(2000, num_patients))
 
-    num_pairs = 0
-    for patient, trials in patient_list:
-        num_pairs = num_pairs + len(trials)
-    print("split", split, "patients:", num_patients, "pairs:", num_pairs, "patient:", who, "budget:", budget)
+    print(split, "split,", who, "patient,", budget, "questions")
     print()
-    print("policy", "accuracy after", shown, "questions", "questions asked per patient")
+    print("accuracy:")
 
-    accuracy = {}  # agent -> accuracy after 0, 1, ..., budget questions
-    redrawn_accuracy = {}  # agent -> accuracy at the budget, for each redraw
+    accuracy = {}  # agent -> accuracy after all the questions
+    redrawn_accuracy = {}  # agent -> the same accuracy, for each redraw
     for agent in agents:
         logs = []
         for patient, trials in patient_list:
@@ -131,60 +121,45 @@ def main():
             file.write(json.dumps(log) + "\n")
         file.close()
 
-        # correct[i][k] = how many verdicts are right for patient i after k questions
+        # how many verdicts are right for each patient, and how many trials each patient has
         correct = []
         num_trials = []
         for log in logs:
-            row = []
-            for num_questions in range(budget + 1):
-                row.append(count_correct(log, match, num_questions))
-            correct.append(row)
+            correct.append(count_correct(log, match, budget))
             num_trials.append(len(log["trials"]))
 
+        total_right = 0
         total_trials = 0
-        for n in num_trials:
-            total_trials = total_trials + n
-        accuracy[agent] = []
-        for num_questions in range(budget + 1):
-            total_right = 0
-            for i in range(num_patients):
-                total_right = total_right + correct[i][num_questions]
-            accuracy[agent].append(total_right / total_trials)
+        for i in range(num_patients):
+            total_right = total_right + correct[i]
+            total_trials = total_trials + num_trials[i]
+        accuracy[agent] = total_right / total_trials
 
         redrawn_accuracy[agent] = []
         for redraw in redraws:
             total_right = 0
-            total_trials_redrawn = 0
+            total_trials = 0
             for i in redraw:
-                total_right = total_right + correct[i][budget]
-                total_trials_redrawn = total_trials_redrawn + num_trials[i]
-            redrawn_accuracy[agent].append(total_right / total_trials_redrawn)
+                total_right = total_right + correct[i]
+                total_trials = total_trials + num_trials[i]
+            redrawn_accuracy[agent].append(total_right / total_trials)
 
-        num_turns = 0
-        for log in logs:
-            num_turns = num_turns + len(log["turns"])
-        questions = num_turns / num_patients
-        results = []
-        for num_questions in shown:
-            results.append(round(accuracy[agent][num_questions], 3))
-        print(agent, results, round(questions, 1))
+        print(agent, round(accuracy[agent], 3))
 
-    # compare every agent with greedy_smt, and ours with llm_only
+    print()
+    print("differences:")
     for baseline in ["greedy_smt", "llm_only"]:
         if baseline not in agents:
             continue
-        print()
-        print("difference from", baseline, "(paired bootstrap over patients)")
         for agent in agents:
             if agent == baseline or agent == "no_questions":
                 continue
             if baseline == "llm_only" and agent != "ours":
                 continue
-            gap = accuracy[agent][budget] - accuracy[baseline][budget]
+            gap = accuracy[agent] - accuracy[baseline]
             redrawn_gaps = []
             for i in range(len(redraws)):
                 redrawn_gaps.append(redrawn_accuracy[agent][i] - redrawn_accuracy[baseline][i])
-            print_gap(agent, budget, gap, redrawn_gaps)
-
+            print_gap(agent, baseline, gap, redrawn_gaps)
 
 main()
