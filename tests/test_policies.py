@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from smt_trial_matching.policies import ValueConfig
+from smt_trial_matching.policies import ValueConfig, trial_scores, value_policy
 from smtstate import TrialState
 from smtstate.runner import run_patient
 from smtstate.sim import AnswerKeySimulator
@@ -20,11 +20,11 @@ def _trials(qid: str) -> list[str]:
 
 def test_score_rewards_ruling_out_cohorts() -> None:
     s = TrialState(SLEEP_TRIAL)
-    assert score_question(s, "patient_is_included_in_obesity_surgery_program_now", ValueConfig()) > 0
+    assert trial_scores(s, ValueConfig())["patient_is_included_in_obesity_surgery_program_now"] > 0
     s.answers["patient_is_included_in_obesity_surgery_program_now"] = False
     s.answers["patient_is_included_in_obesity_surgery_program"] = False
     s.answers["patient_has_diagnosis_of_sleep_apnea_now"] = False
-    assert s.status() == "ineligible" and candidate_questions(s) == []
+    assert s.status() == "ineligible" and s.candidates() == []
 
 
 def test_policy_fixes_the_demo_patient_and_never_repeats() -> None:
