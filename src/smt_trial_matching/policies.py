@@ -54,11 +54,22 @@ def ValuePolicy(states, asked, _rng, cfg=ValueConfig()):
             if (n, v) in asked or score <= 0:
                 continue
             total[v] = total.get(v, 0.0) + score
-            max_trial[v] = max(max_trial.get(v, (0.0, "")), (score, n))
+            if v not in max_trial or score > max_trial[v][0] or \
+                    (score == max_trial[v][0] and tie_key(n) < tie_key(max_trial[v][1])):
+                max_trial[v] = (score, n)
     if not total:
         return None
-    v = max(total, key=lambda v: (total[v], v))
-    return (max_trial[v][1], v)
+    pick = None
+    for v in sorted(total, key=tie_key):
+        if pick is None or total[v] > total[pick]:
+            pick = v
+    return (max_trial[pick][1], pick)
+
+
+def tie_key(name):
+    # ties go alphabetically, except a name that is the start of a longer one goes after it
+    # (so the more specific fact, like asthma_now@@uncontrolled, goes before asthma_now)
+    return name + "~"
 
 value_policy = ValuePolicy
 value_policy_no_value = functools.partial(ValuePolicy, cfg=ValueConfig(use_value=False))  # ablation
