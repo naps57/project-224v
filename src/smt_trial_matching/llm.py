@@ -1,8 +1,12 @@
 import hashlib
 import json
 import os
-
 from google import genai
+
+
+MODEL = "gemini-3.8-flash"
+TEMPERATURE = 0.0
+CACHE = "cache/llm"
 
 
 def load_match():
@@ -14,7 +18,6 @@ def load_match():
             match[(pair["qid"], pair["nct"])] = True
         else:
             match[(pair["qid"], pair["nct"])] = False
-    file.close()
     return match
 
 
@@ -23,26 +26,20 @@ def patient_note(patient_id):
     for line in file:
         patient = json.loads(line)
         if patient["qid"] == patient_id:
-            file.close()
             return patient["text"]
-    file.close()
-    return None
 
 
 def variable(trial_id, name):
     file = open("data/variables/" + trial_id + ".json")
     definitions = json.load(file)
-    file.close()
     for definition in definitions:
         if definition["name"] == name:
             return definition
-    return None
 
 
 def patients(split):
     file = open("data/splits.json")
     splits = json.load(file)
-    file.close()
     keep = splits[split]
 
     trials = {}
@@ -52,7 +49,6 @@ def patients(split):
         if pair["qid"] not in trials:
             trials[pair["qid"]] = []
         trials[pair["qid"]].append(pair["nct"])
-    file.close()
 
     result = []
     for patient_id in sorted(trials):
@@ -61,9 +57,6 @@ def patients(split):
     return result
 
 
-MODEL = "gemini-3.8-flash"
-TEMPERATURE = 0.0
-CACHE = "cache/llm"
 
 
 def ask_llm(prompt):
@@ -73,7 +66,6 @@ def ask_llm(prompt):
     if os.path.exists(path):
         file = open(path)
         saved = json.load(file)
-        file.close()
         return saved["reply"]
 
     reply = call_gemini(prompt)
@@ -96,7 +88,6 @@ def call_gemini(prompt):
 
 file = open("docs/nl_simulator_prompt.md")
 text = file.read()
-file.close()
 PATIENT_PROMPT = text.split("```")[1].strip()
 
 
