@@ -55,7 +55,7 @@ def print_gap(agent, baseline, gap, redrawn_gaps):
             at_most_zero = at_most_zero + 1
         if redrawn_gap >= 0:
             at_least_zero = at_least_zero + 1
-    p_value = 2 * min(at_most_zero, at_least_zero) / len(redrawn_gaps)
+    p_value = 2 * min(1.0, at_most_zero, at_least_zero) / len(redrawn_gaps)
     print(agent, "vs", baseline + ":", gap, "(95% range", low, "to", str(high) + "),", "p =", p_value)
 
 
@@ -78,7 +78,7 @@ def main():
     match = load_match()
     num_patients = len(patient_list)
 
-    folder = "runs/" + split + "_" + who
+    folder = "runs/" + split + "_" + who + "_" + str(budget) + "_questions"
     if not os.path.exists(folder):
         os.makedirs(folder)
 
@@ -142,4 +142,5 @@ def main():
                 redrawn_gaps.append(redrawn_accuracy[agent][i] - redrawn_accuracy[baseline][i])
             print_gap(agent, baseline, gap, redrawn_gaps)
 
-main()
+if __name__ == "__main__":
+    main()
