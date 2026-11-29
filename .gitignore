@@ -17,3 +17,4 @@ __pycache__/
 
 # os
 .DS_Store
+data_v2/source/

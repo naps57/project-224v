@@ -15,7 +15,6 @@ import sys
 from smt_trial_matching.data import load_split, patients, variable
 from smt_trial_matching.llm import ask_llm
 from smt_trial_matching.patient import ask_patient
-from smt_trial_matching.policies import candidate_questions
 
 WRITER_PROMPT = """You are a research coordinator screening a patient for a clinical trial.
 Write ONE short question, in plain everyday language, that asks the patient about this fact:
@@ -135,7 +134,7 @@ class LLMPatient:
         facts = [(nct, var)]
         for n, s in (self.states or {}).items():
             if s.status() == "undetermined":
-                facts += [(n, v) for v in candidate_questions(s) if (n, v) != (nct, var) and variable(n, v)]
+                facts += [(n, v) for v in s.candidates() if (n, v) != (nct, var) and variable(n, v)]
         return facts
 
     def answer(self, qid: str, nct: str, var: str) -> bool | float | None:

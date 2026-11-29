@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 DECL = re.compile(r'\(declare-const\s+(\|[^|]+\||\S+)\s+(\S+)\)')
 
+# ADD CANDIDATES FUNCTION TO TRIALSTATE CLASS
 
 def _top_level(text):
     """Top-level s-expressions of an SMT-LIB text (comments removed)."""
