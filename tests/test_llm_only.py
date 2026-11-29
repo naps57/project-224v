@@ -1,5 +1,3 @@
-"""The LLM-only baseline, with scripted model replies (no API key needed)."""
-
 from smt_trial_matching import llm, llm_only
 
 TRIALS = ["NCT04772456", "NCT00001640"]
@@ -7,8 +5,8 @@ TRIALS = ["NCT04772456", "NCT00001640"]
 
 def scripted(monkeypatch, tmp_path, questioner):
     monkeypatch.setattr(llm, "CACHE", tmp_path)
-    monkeypatch.setattr(llm, "call_gemini", lambda p: "I'm not sure." if p.startswith("You are role-playing")
-                        else questioner(p))
+    monkeypatch.setattr(llm, "call_gemini", lambda prompt: "I'm not sure." if prompt.startswith("You are role-playing")
+                        else questioner(prompt))
 
 
 def test_asks_then_stops_with_verdicts(monkeypatch, tmp_path):
@@ -21,7 +19,7 @@ def test_asks_then_stops_with_verdicts(monkeypatch, tmp_path):
     log = llm_only.interview("trec-20211", TRIALS, budget=15)
     assert len(log["turns"]) == 2 and log["turns"][0]["answer"] == "I'm not sure."
     assert log["final_verdicts"] == {"NCT04772456": "ineligible", "NCT00001640": "eligible"}  # missing -> eligible
-    assert all(t["verdicts"] == log["final_verdicts"] for t in log["turns"])
+    assert all(turn["verdicts"] == log["final_verdicts"] for turn in log["turns"])
 
 
 def test_budget_forces_a_stop_and_bad_json_means_eligible(monkeypatch, tmp_path):

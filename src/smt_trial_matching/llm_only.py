@@ -10,24 +10,24 @@ QUESTIONER_PROMPT = text.split("```")[1].strip()
 STOP_NOW = "\nYou have no questions left: stop now and give your verdicts."
 
 
-def trial_text(nct):
-    with open(DATA / "trials" / (nct + ".json")) as f:
-        t = json.load(f)
-    return "## " + nct + ": " + t["title"] + "\n" + t["inclusion_criteria"] + "\n" + t["exclusion_criteria"]
+def trial_text(trial_id):
+    with open(DATA / "trials" / (trial_id + ".json")) as file:
+        trial = json.load(file)
+    return "## " + trial_id + ": " + trial["title"] + "\n" + trial["inclusion_criteria"] + "\n" + trial["exclusion_criteria"]
 
 
-def interview(qid, trials, budget):
+def interview(patient_id, trials, budget):
     all_trials = []
-    for n in trials:
-        all_trials.append(trial_text(n))
+    for trial_id in trials:
+        all_trials.append(trial_text(trial_id))
     base = QUESTIONER_PROMPT.replace("{trials}", "\n\n".join(all_trials))
 
     transcript = []  # list of (question, answer)
     verdicts = None
     while verdicts is None:
         lines = []
-        for q, a in transcript:
-            lines.append("Coordinator: " + q + "\nPatient: " + a)
+        for question, answer in transcript:
+            lines.append("Coordinator: " + question + "\nPatient: " + answer)
         conversation = "\n".join(lines)
         if conversation == "":
             conversation = "(none yet)"
@@ -38,24 +38,24 @@ def interview(qid, trials, budget):
         move = parse_json(ask_llm(prompt))
         if move.get("action") == "ask" and move.get("question") and len(transcript) < budget:
             question = move["question"]
-            transcript.append((question, ask_patient(qid, question)))
+            transcript.append((question, ask_patient(patient_id, question)))
         else:
             said = move.get("verdicts")
             if not said:
                 said = {}
             verdicts = {}
-            for n in trials:
-                if said.get(n) == "ineligible":
-                    verdicts[n] = "ineligible"
+            for trial_id in trials:
+                if said.get(trial_id) == "ineligible":
+                    verdicts[trial_id] = "ineligible"
                 else:
-                    verdicts[n] = "eligible"
+                    verdicts[trial_id] = "eligible"
 
     turns = []
-    for q, a in transcript:
-        turns.append({"nct": None, "var": None, "question": q, "answer": a, "informative": False,
+    for question, answer in transcript:
+        turns.append({"nct": None, "var": None, "question": question, "answer": answer, "informative": False,
                       "verdicts": verdicts})
     initial = {}
-    for n in trials:
-        initial[n] = "eligible"
-    return {"qid": qid, "trials": list(trials), "initial_verdicts": initial, "turns": turns,
+    for trial_id in trials:
+        initial[trial_id] = "eligible"
+    return {"qid": patient_id, "trials": list(trials), "initial_verdicts": initial, "turns": turns,
             "final_verdicts": verdicts}

@@ -1,7 +1,3 @@
-# One turn of the conversation with the simulated patient: write a question about a fact, ask the patient,
-# then have Gemini read the reply back into values for every open fact it settles (not just the one asked).
-# LLMPatient.answer(qid, nct, var) works like the staff's AnswerKeySimulator.answer, so the staff runner can use it.
-
 import json
 import re
 
@@ -55,11 +51,11 @@ Rules:
 Reply with JSON only, mapping fact id to value, e.g. {{"3": true, "7": 34}}. Reply {{}} if the reply settles nothing."""
 
 
-def describe(v):
+def describe(definition):
     # the fact in words; about a quarter of the variables have no meaning written, so use the name instead
-    if v["meaning"]:
-        return v["meaning"]
-    return v["name"].replace("@@", ", specifically: ").replace("_", " ")
+    if definition["meaning"]:
+        return definition["meaning"]
+    return definition["name"].replace("@@", ", specifically: ").replace("_", " ")
 
 
 def topic(name):
@@ -68,51 +64,51 @@ def topic(name):
     stem = name.split("@@")[0]
     stem = TIMEFRAME.sub("", stem)
     words = set()
-    for w in re.split(r"[^a-z0-9]+", stem):
-        if w != "" and w not in GENERIC_WORDS:
-            words.add(w)
+    for word in re.split(r"[^a-z0-9]+", stem):
+        if word != "" and word not in GENERIC_WORDS:
+            words.add(word)
     return " ".join(sorted(words))
 
 
 def write_question(facts):
     meanings = []
-    for nct, var in facts:
-        m = describe(variable(nct, var))
-        if m not in meanings:
-            meanings.append(m)
+    for trial_id, var in facts:
+        meaning = describe(variable(trial_id, var))
+        if meaning not in meanings:
+            meanings.append(meaning)
     if len(meanings) == 1:
         return ask_llm(WRITER_PROMPT.format(meaning=meanings[0]))
     lines = []
-    for m in meanings:
-        lines.append("- " + m)
+    for meaning in meanings:
+        lines.append("- " + meaning)
     return ask_llm(GROUP_PROMPT.format(meanings="\n".join(lines)))
 
 
-def is_number(x):
+def is_number(value):
     # True and False count as ints in Python, so rule them out
-    return (type(x) == int or type(x) == float)
+    return (type(value) == int or type(value) == float)
 
 
 def read_reply(question, reply, facts):
     # returns {(trial, variable): value} for every fact the reply settles
     lines = []
-    for i, (nct, var) in enumerate(facts, 1):
-        if variable(nct, var)["type"] == "Bool":
+    for number, (trial_id, var) in enumerate(facts, 1):
+        if variable(trial_id, var)["type"] == "Bool":
             kind = "yes/no"
         else:
             kind = "number"
-        lines.append(str(i) + ". " + kind + ": " + describe(variable(nct, var)))
+        lines.append(str(number) + ". " + kind + ": " + describe(variable(trial_id, var)))
     prompt = READER_PROMPT.format(question=question, reply=reply, facts="\n".join(lines))
     found = parse_json(ask_llm(prompt))
 
     values = {}
-    for i, (nct, var) in enumerate(facts, 1):
-        x = found.get(str(i))
-        is_bool = variable(nct, var)["type"] == "Bool"
-        if is_bool and type(x) == bool:
-            values[(nct, var)] = x
-        elif not is_bool and is_number(x):
-            values[(nct, var)] = x
+    for number, (trial_id, var) in enumerate(facts, 1):
+        value = found.get(str(number))
+        is_bool = variable(trial_id, var)["type"] == "Bool"
+        if is_bool and type(value) == bool:
+            values[(trial_id, var)] = value
+        elif not is_bool and is_number(value):
+            values[(trial_id, var)] = value
         # anything else (missing or the wrong type) stays unknown
     return values
 
@@ -147,48 +143,48 @@ class LLMPatient:
             return pick
         return wrapped
 
-    def open_facts(self, nct, var):
+    def open_facts(self, trial_id, var):
         # the asked fact first, then every fact that could still change an undecided trial
-        facts = [(nct, var)]
+        facts = [(trial_id, var)]
         if self.states is None:
             return facts
-        for n, state in self.states.items():
+        for other_trial, state in self.states.items():
             if state.status() != "undetermined":
                 continue
-            for v in candidate_questions(state):
-                if (n, v) != (nct, var) and variable(n, v) is not None:
-                    facts.append((n, v))
+            for other_var in candidate_questions(state):
+                if (other_trial, other_var) != (trial_id, var) and variable(other_trial, other_var) is not None:
+                    facts.append((other_trial, other_var))
         return facts
 
-    def answer(self, qid, nct, var):
-        facts = self.open_facts(nct, var)
+    def answer(self, patient_id, trial_id, var):
+        facts = self.open_facts(trial_id, var)
         turn = len(self.transcript)
         if self.states is not None and turn < len(INTAKE):
             question = INTAKE[turn]
         else:
             # ask about this fact plus up to 3 other open facts on the same topic
-            group = [(nct, var)]
-            for n, v in facts[1:]:
-                if len(group) < GROUP_SIZE and topic(v) == topic(var):
-                    group.append((n, v))
+            group = [(trial_id, var)]
+            for other_trial, other_var in facts[1:]:
+                if len(group) < GROUP_SIZE and topic(other_var) == topic(var):
+                    group.append((other_trial, other_var))
             question = write_question(group)
-        reply = ask_patient(qid, question)
+        reply = ask_patient(patient_id, question)
         values = read_reply(question, reply, facts)
 
         # if the reply settled nothing on this topic, the patient doesn't know about it
         if question not in INTAKE:
             settled = False
-            for n, v in values:
-                if topic(v) == topic(var):
+            for other_trial, other_var in values:
+                if topic(other_var) == topic(var):
                     settled = True
             if not settled:
                 self.unknown_topics.add(topic(var))
 
         # write the other facts the reply settled into their trials
-        for (n, v), x in values.items():
-            if (n, v) != (nct, var):
-                self.states[n].answers[v] = x
-        value = values.get((nct, var))
-        self.transcript.append({"qid": qid, "nct": nct, "var": var, "question": question, "reply": reply,
+        for (other_trial, other_var), other_value in values.items():
+            if (other_trial, other_var) != (trial_id, var):
+                self.states[other_trial].answers[other_var] = other_value
+        value = values.get((trial_id, var))
+        self.transcript.append({"qid": patient_id, "nct": trial_id, "var": var, "question": question, "reply": reply,
                                 "value": value})
         return value

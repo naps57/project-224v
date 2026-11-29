@@ -5,53 +5,49 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 
 pairs = []
+with open(DATA / "pairs.jsonl") as file:
+    for line in file:
+        pairs.append(json.loads(line))
+
 notes = {}
-variables = {}
+with open(DATA / "patients.jsonl") as file:
+    for line in file:
+        patient = json.loads(line)
+        notes[patient["qid"]] = patient["text"]
+
+var = {}
 
 
-def load_pairs():
-    if not pairs:
-        with open(DATA / "pairs.jsonl") as f:
-            for line in f:
-                pairs.append(json.loads(line))
-    return pairs
+def load_match():
+    match = {}
+    for pair in pairs:
+        match[(pair["qid"], pair["nct"])] = pair["gold"] == "eligible"
+    return match
 
 
-def load_gold():
-    gold = {}
-    for p in load_pairs():
-        gold[(p["qid"], p["nct"])] = p["gold"] == "eligible"
-    return gold
+def patient_note(patient_id):
+    return notes[patient_id]
 
 
-def patient_note(qid):
-    if not notes:
-        with open(DATA / "patients.jsonl") as f:
-            for line in f:
-                p = json.loads(line)
-                notes[p["qid"]] = p["text"]
-    return notes[qid]
-
-
-def variable(nct, name):
-    if nct not in variables:
-        variables[nct] = {}
-        with open(DATA / "variables" / (nct + ".json")) as f:
-            for v in json.load(f):
-                variables[nct][v["name"]] = v
-    return variables[nct].get(name)
+def variable(trial_id, name):
+    if trial_id not in var:
+        var[trial_id] = {}
+        with open(DATA / "variables" / (trial_id + ".json")) as file:
+            for definition in json.load(file):
+                var[trial_id][definition["name"]] = definition
+    return var[trial_id].get(name)
 
 
 def patients(split):
-    with open(DATA / "splits.json") as f:
-        keep = json.load(f)[split]
+    with open(DATA / "splits.json") as file:
+        keep = json.load(file)[split]
     trials = {}
-    for p in load_pairs():
-        if p["qid"] not in trials:
-            trials[p["qid"]] = []
-        trials[p["qid"]].append(p["nct"])
+    for pair in pairs:
+        if pair["qid"] not in trials:
+            trials[pair["qid"]] = []
+        trials[pair["qid"]].append(pair["nct"])
     result = []
-    for qid in sorted(trials):
-        if qid in keep:
-            result.append((qid, trials[qid]))
+    for patient_id in sorted(trials):
+        if patient_id in keep:
+            result.append((patient_id, trials[patient_id]))
     return result

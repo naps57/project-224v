@@ -5,6 +5,6 @@ text = (ROOT / "docs" / "nl_simulator_prompt.md").read_text()
 PATIENT_PROMPT = text.split("```")[1].strip()
 
 
-def ask_patient(qid, question):
-    prompt = PATIENT_PROMPT.format(patient_note=patient_note(qid), question=question)
+def ask_patient(patient_id, question):
+    prompt = PATIENT_PROMPT.format(patient_note=patient_note(patient_id), question=question)
     return ask_llm(prompt)
