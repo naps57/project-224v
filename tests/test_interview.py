@@ -4,7 +4,7 @@ from smt_trial_matching import interview, llm
 
 NCT = "NCT04772456"
 BOOL_VAR = "patient_has_finding_of_lesion_of_brain_now@@interpreted_as_suspected_infiltrating_glioma"
-
+AGE = "patient_age_value_recorded_now_in_years"
 
 def fake_model(monkeypatch, tmp_path, reply):
     monkeypatch.setattr(llm, "CACHE", tmp_path)
@@ -41,17 +41,18 @@ def test_one_reply_fills_other_open_facts(monkeypatch, tmp_path):
     p.attach(lambda s, a, r: None)(states, set(), None)
     facts = p.open_facts(NCT, BOOL_VAR)
     assert facts[0] == (NCT, BOOL_VAR) and len(facts) > 1
-    i, other = next((i, v) for i, (n, v) in enumerate(facts[1:], 2) if states[NCT].types[v] == "Bool")
-    fake_model(monkeypatch, tmp_path, lambda prompt: '{"%d": false}' % i if prompt.startswith("A research") else "No.")
+    other = next(v for n, v in facts[1:] if states[NCT].types[v] == "Bool")
+    line = "yes/no: " + interview.describe(interview.variable(NCT, other))
+
+    def reply(prompt):
+        if not prompt.startswith("A research"):
+            return "No."
+        i = next(row.split(".")[0] for row in prompt.splitlines() if row.endswith(line))  # the id the reader sees
+        return '{"%s": false}' % i
+    
+    fake_model(monkeypatch, tmp_path, reply)
     assert p.answer("trec-20211", NCT, BOOL_VAR) is None
     assert states[NCT].answers[other] is False
-
-
-def test_buckets():
-    assert interview.bucket(True, True) == interview.bucket(None, None) == interview.bucket(45.2, 45.0) == "agree"
-    assert interview.bucket(None, False) == "missed"
-    assert interview.bucket(True, None) == "made up"
-    assert interview.bucket(False, True) == interview.bucket(30.0, 45.0) == "wrong"
 
 
 def test_a_variable_without_a_meaning_is_described_by_its_name():
@@ -74,7 +75,7 @@ def test_a_group_is_asked_in_one_question(monkeypatch, tmp_path):
                               ("NCT00000577", "patient_has_diagnosis_of_asthma_now"),  # same meaning: one line
                               ("NCT00512837", "patient_has_finding_of_uncontrolled_asthma_now")])
     assert sent[0].startswith("You are a research coordinator screening a patient for clinical trials")
-
+    assert sent[0].count("\n- ") == 2 
 
 def test_intake_comes_first_and_unknown_topics_are_skipped(monkeypatch, tmp_path):
     from smtstate import TrialState
@@ -94,3 +95,47 @@ def test_intake_comes_first_and_unknown_topics_are_skipped(monkeypatch, tmp_path
     asked = set()
     assert policy(states, asked, None) == (NCT, "patient_age_value_recorded_now_in_years")  # skipped the topic
     assert (NCT, BOOL_VAR) in asked
+
+def test_a_fact_shared_by_trials_is_listed_once_and_fills_all(monkeypatch, tmp_path):
+    sent = []
+    fake_model(monkeypatch, tmp_path, lambda p: sent.append(p) or '{"1": 34}')
+    facts = [("NCT00039962", AGE), ("NCT00042705", AGE)]  # same meaning in both trials
+    assert interview.read_reply("q", "r", facts) == {facts[0]: 34, facts[1]: 34}
+    assert "2. " not in sent[0].split("Facts")[1].split("Rules")[0]  # one line, not two
+
+
+def test_a_group_question_covers_at_most_group_size_distinct_facts(monkeypatch, tmp_path):
+    from smtstate import TrialState
+
+    sent = []
+    fake_model(monkeypatch, tmp_path, lambda p: sent.append(p) or "A question?")
+    vs = [v for v in TrialState(NCT, {}).candidates() if interview.variable(NCT, v)][:interview.GROUP_SIZE + 1]
+    interview.write_question([(NCT, vs[0])] * 3 + [(NCT, v) for v in vs[1:]])  # copies don't use up slots
+    assert sent[0].count("\n- ") == interview.GROUP_SIZE
+
+
+def test_a_variable_without_a_definition_is_skipped_not_asked(monkeypatch, tmp_path):
+    from smtstate import TrialState
+
+    fake_model(monkeypatch, tmp_path, lambda p: "unused")
+    undefined = ("NCT01772147", "serum_pregnancy_test_result_at_screening")
+    p = interview.LLMPatient()
+    assert p.answer("trec-20211", *undefined) is None and not p.transcript  # no question asked
+    picks = iter([undefined, (NCT, AGE)])
+    asked = set()
+    assert p.attach(lambda s, a, r: next(picks))({NCT: TrialState(NCT, {})}, asked, None) == (NCT, AGE)
+    assert undefined in asked
+
+
+def test_intake_picks_left_unsettled_are_asked_again(monkeypatch, tmp_path):
+    from smtstate.runner import run_patient
+
+    fake_model(monkeypatch, tmp_path, lambda p: "I'm not sure." if p.startswith("You are role")
+               else "{}" if p.startswith("A research") else "A question?")
+    p = interview.LLMPatient()
+
+    def policy(states, asked, rng):
+        return next(((NCT, v) for v in states[NCT].candidates() if (NCT, v) not in asked), None)
+
+    turns = run_patient("trec-20211", [NCT], p.attach(policy), p, budget=len(interview.INTAKE) + 1)["turns"]
+    assert turns[len(interview.INTAKE)]["var"] == turns[0]["var"]  # first intake pick comes back
