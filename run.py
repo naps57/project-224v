@@ -37,7 +37,7 @@ def interview(patient, trials, agent, who, budget):
 
 
 def verdicts_at(log, num_questions):
-    # the verdicts after this many questions; if the agent stopped early, its last verdicts count
+    # the verdicts after this many questions if the agent stopped early, its last verdicts count
     turns = log["turns"]
     if num_questions == 0:
         return log["initial_verdicts"]
@@ -59,7 +59,6 @@ def count_correct(log, match, num_questions):
 
 
 def print_gap(agent, baseline, gap, redrawn_gaps):
-    # the gap, the middle 95% of the redrawn gaps, and a two-sided p-value
     low = np.percentile(redrawn_gaps, 2.5)
     high = np.percentile(redrawn_gaps, 97.5)
     at_most_zero = 0
@@ -70,14 +69,10 @@ def print_gap(agent, baseline, gap, redrawn_gaps):
         if redrawn_gap >= 0:
             at_least_zero = at_least_zero + 1
     p_value = 2 * min(at_most_zero, at_least_zero) / len(redrawn_gaps)
-    if p_value > 1:
-        p_value = 1.0
-    print(agent, "vs", baseline + ":", round(gap, 3), "(95% range", round(low, 3), "to", str(round(high, 3)) + "),",
-          "p =", round(p_value, 3))
+    print(agent, "vs", baseline + ":", gap, "(95% range", low, "to", str(high) + "),", "p =", p_value)
 
 
 def main():
-    # python run.py [--split dev/test] [--patient llm/lookup] [--budget 10]
     split = "dev"
     who = "llm"
     budget = 10
@@ -102,15 +97,15 @@ def main():
     if not os.path.exists(folder):
         os.makedirs(folder)
 
-    # bootstrap: each redraw picks num_patients patients at random (with repeats)- every agent uses the same ones
+    # each redraw picks num_patients patients at random (with repeats)- every agent uses the same ones
     redraws = np.random.default_rng(0).integers(0, num_patients, size=(2000, num_patients))
 
     print(split, "split,", who, "patient,", budget, "questions")
     print()
     print("accuracy:")
 
-    accuracy = {}  # agent -> accuracy after all the questions
-    redrawn_accuracy = {}  # agent -> the same accuracy, for each redraw
+    accuracy = {}  # agent accuracy after all the questions
+    redrawn_accuracy = {}  # agent redrawn the same accuracy, for each redraw
     for agent in agents:
         logs = []
         for patient, trials in patient_list:
@@ -121,7 +116,7 @@ def main():
             file.write(json.dumps(log) + "\n")
         file.close()
 
-        # how many verdicts are right for each patient, and how many trials each patient has
+        # how many verdicts are right for each patient and how many trials each patient has
         correct = []
         num_trials = []
         for log in logs:
@@ -144,7 +139,7 @@ def main():
                 total_trials = total_trials + num_trials[i]
             redrawn_accuracy[agent].append(total_right / total_trials)
 
-        print(agent, round(accuracy[agent], 3))
+        print(agent, accuracy[agent])
 
     print()
     print("differences:")
