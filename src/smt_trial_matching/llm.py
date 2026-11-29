@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import functools
 from google import genai
 
 
@@ -21,20 +22,27 @@ def load_match():
     return match
 
 
-def patient_note(patient_id):
-    file = open("data/patients.jsonl")
-    for line in file:
+@functools.cache
+def _notes():
+    notes = {}
+    for line in open("data/patients.jsonl"):
         patient = json.loads(line)
-        if patient["qid"] == patient_id:
-            return patient["text"]
+        notes[patient["qid"]] = patient["text"]
+    return notes
+
+
+def patient_note(patient_id):
+    return _notes()[patient_id]
+
+
+@functools.cache
+def _variables(trial_id):
+    file = open("data/variables/" + trial_id + ".json")
+    return {d["name"]: d for d in json.load(file)}
 
 
 def variable(trial_id, name):
-    file = open("data/variables/" + trial_id + ".json")
-    definitions = json.load(file)
-    for definition in definitions:
-        if definition["name"] == name:
-            return definition
+    return _variables(trial_id).get(name)
 
 
 def patients(split):
@@ -55,8 +63,6 @@ def patients(split):
         if patient_id in keep:
             result.append((patient_id, trials[patient_id]))
     return result
-
-
 
 
 def ask_llm(prompt):
@@ -88,7 +94,6 @@ def _call_gemini(prompt):
 file = open("docs/nl_simulator_prompt.md")
 text = file.read()
 PATIENT_PROMPT = text.split("```")[1].strip()
-
 
 def ask_patient(patient_id, question):
     note = patient_note(patient_id)

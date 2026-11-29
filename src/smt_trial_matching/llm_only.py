@@ -31,7 +31,7 @@ def interview(patient_id, trials, budget):
     questions = []
     answers = []
     verdicts = None
-    while verdicts == None:
+    while verdicts is None:
         conversation = ""
         for i in range(len(questions)):
             if conversation != "":
@@ -60,7 +60,7 @@ def interview(patient_id, trials, budget):
                 said = move["verdicts"]
             verdicts = {}
             for trial_id in trials:
-                if trial_id in said and said[trial_id] == "ineligible":
+                if trial_id in said and said[trial_id].strip().lower() == "ineligible":
                     verdicts[trial_id] = "ineligible"
                 else:
                     verdicts[trial_id] = "eligible"
