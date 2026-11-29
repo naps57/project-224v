@@ -1,0 +1,189 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in months if it is known and documented.",
+  "polarity": "criterion met when > 6"
+ },
+ {
+  "name": "patient_has_diagnosis_of_b_cell_malignancy_now@@relapsed_after_anti_cd19_immunotherapy",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a B-cell malignancy relapsed after anti-CD19 immunotherapy.",
+  "when_true": "Set to true if the patient currently has a B-cell malignancy relapsed after anti-CD19 immunotherapy.",
+  "when_false": "Set to false if the patient currently does not have a B-cell malignancy relapsed after anti-CD19 immunotherapy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a B-cell malignancy relapsed after anti-CD19 immunotherapy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_malignant_b_cells_expressing_cd22_cd123_cd38_cd10_or_cd20_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has malignant B cells expressing CD22, CD123, CD38, CD10 or CD20.",
+  "when_true": "Set to true if the patient currently has malignant B cells expressing CD22, CD123, CD38, CD10 or CD20.",
+  "when_false": "Set to false if the patient currently does not have malignant B cells expressing CD22, CD123, CD38, CD10 or CD20.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has malignant B cells expressing CD22, CD123, CD38, CD10 or CD20.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_karnofsky_performance_status_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current KPS score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current KPS score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current KPS score if it is known and documented.",
+  "polarity": "criterion met when > 80"
+ },
+ {
+  "name": "patient_expected_survival_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's expected survival time in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's expected survival time in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's expected survival time in months if it is known and documented.",
+  "polarity": "criterion met when > 1"
+ },
+ {
+  "name": "patient_hemoglobin_value_recorded_now_withunit_g_per_l",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current hemoglobin in g/L.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current hemoglobin in g/L is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current hemoglobin in g/L if it is known and documented.",
+  "polarity": "criterion met when > 80"
+ },
+ {
+  "name": "patient_has_contraindication_to_blood_cell_collection_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a contraindication to blood cell collection.",
+  "when_true": "Set to true if the patient currently has a contraindication to blood cell collection.",
+  "when_false": "Set to false if the patient currently does not have a contraindication to blood cell collection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a contraindication to blood cell collection.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_b_cell_malignancy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a B-cell malignancy.",
+  "when_true": "Set to true if the patient currently has a B-cell malignancy.",
+  "when_false": "Set to false if the patient currently does not have a B-cell malignancy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a B-cell malignancy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_other_active_disease_complicating_assessment_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has another active disease making response hard to assess.",
+  "when_true": "Set to true if the patient currently has another active disease making response hard to assess.",
+  "when_false": "Set to false if the patient currently does not have another active disease making response hard to assess.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another active disease making response hard to assess.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_infectious_disease_now@@uncontrolled",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an uncontrolled bacterial, fungal or viral infection.",
+  "when_true": "Set to true if the patient currently has an uncontrolled bacterial, fungal or viral infection.",
+  "when_false": "Set to false if the patient currently does not have an uncontrolled bacterial, fungal or viral infection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an uncontrolled bacterial, fungal or viral infection.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_human_immunodeficiency_virus_infection_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently living with HIV.",
+  "when_true": "Set to true if the patient is currently living with HIV.",
+  "when_false": "Set to false if the patient is not currently living with HIV.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently living with HIV.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_active_hepatitis_b_or_c_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has active HBV or HCV infection.",
+  "when_true": "Set to true if the patient currently has active HBV or HCV infection.",
+  "when_false": "Set to false if the patient currently does not have active HBV or HCV infection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has active HBV or HCV infection.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently nursing.",
+  "when_true": "Set to true if the patient is currently nursing.",
+  "when_false": "Set to false if the patient is not currently nursing.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently nursing.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_undergoing_systemic_steroid_therapy_inthepast1weeks",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has used systemic steroids within a week of treatment.",
+  "when_true": "Set to true if the patient has used systemic steroids within a week of treatment.",
+  "when_false": "Set to false if the patient does not have used systemic steroids within a week of treatment.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has used systemic steroids within a week of treatment.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_judged_unable_to_cooperate_with_evaluation_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently judged unlikely to cooperate with continued evaluation.",
+  "when_true": "Set to true if the patient is currently judged unlikely to cooperate with continued evaluation.",
+  "when_false": "Set to false if the patient is not currently judged unlikely to cooperate with continued evaluation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently judged unlikely to cooperate with continued evaluation.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_infectious_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an infection.",
+  "when_true": "Set to true if the patient currently has an infection.",
+  "when_false": "Set to false if the patient currently does not have an infection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an infection.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

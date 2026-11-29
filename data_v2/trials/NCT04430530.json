@@ -1,0 +1,14 @@
+{
+ "nct": "NCT04430530",
+ "title": "4SCAR-T Therapy Post CD19-targeted Immunotherapy",
+ "conditions": [
+  "CD19 Negative B-cell Malignancies"
+ ],
+ "phase": "Phase 1; Phase 2",
+ "brief_summary": "This study will evaluate safety and efficacy of a combination of 4th generation chimeric antigen receptor gene-modified T cells (4SCAR-T) targeting CD19-negative B-ALL that express alternative surface antigens such as CD22, CD10, CD20, CD38, and CD123, as many patients relapse after anti-CD19 immunotherapy. Clinical response and optiminzation of a standardized lentiviral vector and cell production protocol will be investigated. This is a phase I/II trial enrolling patients from multiple clinical centers.",
+ "inclusion_criteria": "inclusion criteria: \n\n Age older than 6 months. \n\n B cell malignancies relapsed after anti-CD19 immunotherapy. \n\n Malignant B cells expressing one or more of the following surface molecules: CD22/CD123/CD38/CD10/CD20. \n\n The KPS score over 80 points, and survival time is more than 1 month. \n\n Greater than Hgb 80 g/L. \n\n No contraindications to blood cell collection. \n\n ",
+ "exclusion_criteria": ": \n\n Complications with other active diseases, and difficult to assess patient response. \n\n Bacterial, fungal, or viral infection unable to control. \n\n Living with HIV. \n\n Active HBV and HCV infection. \n\n Pregnant and nursing mothers. \n\n Under systemic steroid use within a week of the treatment. \n\n Judged difficult to cooporate for continued evaluation.",
+ "cohorts": [
+  ""
+ ]
+}

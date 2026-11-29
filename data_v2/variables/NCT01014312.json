@@ -1,0 +1,178 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 60"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now@@unipolar",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has unipolar major depression.",
+  "when_true": "Set to true if the patient currently has unipolar major depression.",
+  "when_false": "Set to false if the patient currently does not have unipolar major depression.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has unipolar major depression.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_madrs_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current MADRS score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current MADRS score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current MADRS score if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_cane_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current Camberwell Assessment of Need for the Elderly (CANE) unmet-need score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current Camberwell Assessment of Need for the Elderly (CANE) unmet-need score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current Camberwell Assessment of Need for the Elderly (CANE) unmet-need score if it is known and documented.",
+  "polarity": "criterion met when > 0"
+ },
+ {
+  "name": "patient_has_capacity_to_provide_written_consent_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has capacity to give written consent.",
+  "when_true": "Set to true if the patient currently has capacity to give written consent.",
+  "when_false": "Set to false if the patient currently does not have capacity to give written consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has capacity to give written consent.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_working_knowledge_of_english_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a working knowledge of English.",
+  "when_true": "Set to true if the patient currently has a working knowledge of English.",
+  "when_false": "Set to false if the patient currently does not have a working knowledge of English.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a working knowledge of English.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has major depression.",
+  "when_true": "Set to true if the patient currently has major depression.",
+  "when_false": "Set to false if the patient currently does not have major depression.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has major depression.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_psychotic_depression_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has psychotic depression.",
+  "when_true": "Set to true if the patient currently has psychotic depression.",
+  "when_false": "Set to false if the patient currently does not have psychotic depression.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has psychotic depression.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_suicidal_ideation_now@@active",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has active suicidal ideation.",
+  "when_true": "Set to true if the patient currently has active suicidal ideation.",
+  "when_false": "Set to false if the patient currently does not have active suicidal ideation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has active suicidal ideation.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_antisocial_personality_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has antisocial personality disorder by DSM-IV.",
+  "when_true": "Set to true if the patient currently has antisocial personality disorder by DSM-IV.",
+  "when_false": "Set to false if the patient currently does not have antisocial personality disorder by DSM-IV.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has antisocial personality disorder by DSM-IV.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_mini_mental_state_examination_score_value_recorded_now",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current MMSE score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current MMSE score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current MMSE score if it is known and documented.",
+  "polarity": "criterion met when < 24"
+ },
+ {
+  "name": "patient_has_diagnosis_of_dementia_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a clinical diagnosis of dementia by DSM-IV.",
+  "when_true": "Set to true if the patient currently has a clinical diagnosis of dementia by DSM-IV.",
+  "when_false": "Set to false if the patient currently does not have a clinical diagnosis of dementia by DSM-IV.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a clinical diagnosis of dementia by DSM-IV.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_receiving_specialist_psychiatric_care_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently receiving specialist psychiatric care.",
+  "when_true": "Set to true if the patient is currently receiving specialist psychiatric care.",
+  "when_false": "Set to false if the patient is not currently receiving specialist psychiatric care.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently receiving specialist psychiatric care.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_acute_or_severe_medical_illness_inthepast3months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had an acute or severe medical illness (delirium, metastatic cancer, decompensated cardiac, liver or kidney failure, major surgery, stroke or myocardial infarction) in the past 3 months.",
+  "when_true": "Set to true if the patient has had an acute or severe medical illness (delirium, metastatic cancer, decompensated cardiac, liver or kidney failure, major surgery, stroke or myocardial infarction) in the past 3 months.",
+  "when_false": "Set to false if the patient does not have had an acute or severe medical illness (delirium, metastatic cancer, decompensated cardiac, liver or kidney failure, major surgery, stroke or myocardial infarction) in the past 3 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had an acute or severe medical illness (delirium, metastatic cancer, decompensated cardiac, liver or kidney failure, major surgery, stroke or myocardial infarction) in the past 3 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_depression_inducing_drug_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking a drug that often causes depression, such as steroids, reserpine, alpha-methyldopa, tamoxifen or vincristine.",
+  "when_true": "Set to true if the patient is currently taking a drug that often causes depression, such as steroids, reserpine, alpha-methyldopa, tamoxifen or vincristine.",
+  "when_false": "Set to false if the patient is not currently taking a drug that often causes depression, such as steroids, reserpine, alpha-methyldopa, tamoxifen or vincristine.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking a drug that often causes depression, such as steroids, reserpine, alpha-methyldopa, tamoxifen or vincristine.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_suicidal_ideation_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of suicidal ideation now.",
+  "when_true": "Set to true if the patient has has finding of suicidal ideation now.",
+  "when_false": "Set to false if the patient does not have has finding of suicidal ideation now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of suicidal ideation now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

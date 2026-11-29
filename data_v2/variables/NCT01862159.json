@@ -1,0 +1,57 @@
+[
+ {
+  "name": "patient_is_undergoing_laparoscopic_gastric_bypass_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently undergoing laparoscopic gastric bypass surgery.",
+  "when_true": "Set to true if the patient is currently undergoing laparoscopic gastric bypass surgery.",
+  "when_false": "Set to false if the patient is not currently undergoing laparoscopic gastric bypass surgery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently undergoing laparoscopic gastric bypass surgery.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_included_in_scandinavian_obesity_surgery_registry_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently included in the Scandinavian Obesity Surgery Registry.",
+  "when_true": "Set to true if the patient is currently included in the Scandinavian Obesity Surgery Registry.",
+  "when_false": "Set to false if the patient is not currently included in the Scandinavian Obesity Surgery Registry.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently included in the Scandinavian Obesity Surgery Registry.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_undergoing_other_bariatric_procedure_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently undergoing a bariatric procedure other than laparoscopic gastric bypass.",
+  "when_true": "Set to true if the patient is currently undergoing a bariatric procedure other than laparoscopic gastric bypass.",
+  "when_false": "Set to false if the patient is not currently undergoing a bariatric procedure other than laparoscopic gastric bypass.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently undergoing a bariatric procedure other than laparoscopic gastric bypass.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_undergoing_revisional_bariatric_surgery_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently undergoing revisional bariatric surgery.",
+  "when_true": "Set to true if the patient is currently undergoing revisional bariatric surgery.",
+  "when_false": "Set to false if the patient is not currently undergoing revisional bariatric surgery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently undergoing revisional bariatric surgery.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_lost_to_follow_up_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is lost to follow-up.",
+  "when_true": "Set to true if the patient is lost to follow-up.",
+  "when_false": "Set to false if the patient is not lost to follow-up.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is lost to follow-up.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

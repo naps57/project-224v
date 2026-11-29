@@ -1,0 +1,123 @@
+[
+ {
+  "name": "patient_sex_is_male_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is male.",
+  "when_true": "Set to true if the patient is male.",
+  "when_false": "Set to false if the patient is not male.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is male.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in months if it is known and documented.",
+  "polarity": "criterion met when >= 4"
+ },
+ {
+  "name": "patient_has_diagnosis_of_undescended_testis_now@@unilateral_non_palpable",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a unilateral non-palpable testis.",
+  "when_true": "Set to true if the patient currently has a unilateral non-palpable testis.",
+  "when_false": "Set to false if the patient currently does not have a unilateral non-palpable testis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a unilateral non-palpable testis.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_undergoing_diagnostic_laparoscopy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently undergoing diagnostic laparoscopy.",
+  "when_true": "Set to true if the patient is currently undergoing diagnostic laparoscopy.",
+  "when_false": "Set to false if the patient is not currently undergoing diagnostic laparoscopy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently undergoing diagnostic laparoscopy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_abdominal_undescended_testis_at_laparoscopy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an abdominal undescended testis found at laparoscopy.",
+  "when_true": "Set to true if the patient currently has an abdominal undescended testis found at laparoscopy.",
+  "when_false": "Set to false if the patient currently does not have an abdominal undescended testis found at laparoscopy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an abdominal undescended testis found at laparoscopy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_fowler_stephens_orchiopexy_appropriate_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has findings for which a Fowler-Stephens orchiopexy is appropriate.",
+  "when_true": "Set to true if the patient currently has findings for which a Fowler-Stephens orchiopexy is appropriate.",
+  "when_false": "Set to false if the patient currently does not have findings for which a Fowler-Stephens orchiopexy is appropriate.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has findings for which a Fowler-Stephens orchiopexy is appropriate.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_undescended_testis_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an undescended testis.",
+  "when_true": "Set to true if the patient currently has an undescended testis.",
+  "when_false": "Set to false if the patient currently does not have an undescended testis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an undescended testis.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_bilateral_cryptorchidism_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has bilateral cryptorchidism.",
+  "when_true": "Set to true if the patient currently has bilateral cryptorchidism.",
+  "when_false": "Set to false if the patient currently does not have bilateral cryptorchidism.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has bilateral cryptorchidism.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_solitary_testis_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a solitary testis.",
+  "when_true": "Set to true if the patient currently has a solitary testis.",
+  "when_false": "Set to false if the patient currently does not have a solitary testis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a solitary testis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_testis_reaching_contralateral_internal_ring_without_vessel_division_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intra-abdominal testis that reaches the contralateral internal ring with minimal mobilization without dividing the spermatic vessels.",
+  "when_true": "Set to true if the patient currently has an intra-abdominal testis that reaches the contralateral internal ring with minimal mobilization without dividing the spermatic vessels.",
+  "when_false": "Set to false if the patient currently does not have an intra-abdominal testis that reaches the contralateral internal ring with minimal mobilization without dividing the spermatic vessels.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intra-abdominal testis that reaches the contralateral internal ring with minimal mobilization without dividing the spermatic vessels.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_selected_for_single_stage_primary_orchidopexy_by_surgeon_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently selected by the attending surgeon for single-stage primary orchidopexy.",
+  "when_true": "Set to true if the patient is currently selected by the attending surgeon for single-stage primary orchidopexy.",
+  "when_false": "Set to false if the patient is not currently selected by the attending surgeon for single-stage primary orchidopexy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently selected by the attending surgeon for single-stage primary orchidopexy.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

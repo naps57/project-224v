@@ -1,0 +1,24 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has a clinical diagnosis of idiopathic Parkinson's disease",
+  "patient_number_of_cardinal_parkinsonian_symptoms_value_recorded_now": ["Int", "current number of cardinal Parkinson's disease symptoms"],
+  "patient_has_finding_of_motor_function_non_disabling_per_patient_now": "currently regards their motor functions as non-disabling",
+  "patient_has_finding_of_atypical_parkinsonism_inthehistory": "has a history, signs or symptoms suggesting atypical parkinsonism",
+  "patient_has_finding_of_secondary_parkinsonism_inthehistory": "has a history, signs or symptoms suggesting secondary parkinsonism",
+  "patient_has_finding_of_dyskinesia_inthehistory": "has a history of dyskinesia",
+  "patient_is_exposed_to_entacapone_inthehistory": "has used entacapone, now or before",
+  "patient_is_exposed_to_tolcapone_inthehistory": "has used tolcapone, now or before",
+  "patient_has_diagnosis_of_parkinson_disease_now@@unstable_requiring_levodopa_regimen": "currently has unstable Parkinson's disease requiring or receiving levodopa regimens",
+  "patient_is_taking_levodopa_decarboxylase_inhibitor_controlled_or_extended_release_now": "is currently taking a controlled-release or extended-release levodopa/decarboxylase inhibitor formulation"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_parkinson_disease_now"], ["O", "(>= patient_number_of_cardinal_parkinsonian_symptoms_value_recorded_now 2)"]]},
+  {"c": [["O", "patient_has_finding_of_motor_function_non_disabling_per_patient_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (or patient_has_finding_of_atypical_parkinsonism_inthehistory patient_has_finding_of_secondary_parkinsonism_inthehistory))"]]},
+  {"c": [["O", "(not patient_has_finding_of_dyskinesia_inthehistory)"]]},
+  {"c": [["O", "(not (or patient_is_exposed_to_entacapone_inthehistory patient_is_exposed_to_tolcapone_inthehistory))"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_parkinson_disease_now@@unstable_requiring_levodopa_regimen)"]]},
+  {"c": [["O", "(not patient_is_taking_levodopa_decarboxylase_inhibitor_controlled_or_extended_release_now)"]]}
+ ]}

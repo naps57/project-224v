@@ -1,0 +1,112 @@
+[
+ {
+  "name": "patient_has_undergone_craniotomy_now@@elective",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having an elective craniotomy.",
+  "when_true": "Set to true if the patient is having an elective craniotomy.",
+  "when_false": "Set to false if the patient is not having an elective craniotomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having an elective craniotomy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_ventriculostomy_now@@elective",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having elective ventriculostomy surgery.",
+  "when_true": "Set to true if the patient is having elective ventriculostomy surgery.",
+  "when_false": "Set to false if the patient is not having elective ventriculostomy surgery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having elective ventriculostomy surgery.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_biopsy_of_muscle_or_nerve_now@@elective",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having an elective muscle or nerve biopsy.",
+  "when_true": "Set to true if the patient is having an elective muscle or nerve biopsy.",
+  "when_false": "Set to false if the patient is not having an elective muscle or nerve biopsy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having an elective muscle or nerve biopsy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_craniectomy_now@@emergency_for_life_threatening_condition",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having an emergency craniectomy for a life-threatening condition such as brain herniation or head injury.",
+  "when_true": "Set to true if the patient is having an emergency craniectomy for a life-threatening condition such as brain herniation or head injury.",
+  "when_false": "Set to false if the patient is not having an emergency craniectomy for a life-threatening condition such as brain herniation or head injury.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having an emergency craniectomy for a life-threatening condition such as brain herniation or head injury.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_biopsy_of_muscle_or_nerve_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having a muscle or nerve biopsy.",
+  "when_true": "Set to true if the patient is having a muscle or nerve biopsy.",
+  "when_false": "Set to false if the patient is not having a muscle or nerve biopsy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having a muscle or nerve biopsy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_craniectomy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having a craniectomy.",
+  "when_true": "Set to true if the patient is having a craniectomy.",
+  "when_false": "Set to false if the patient is not having a craniectomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having a craniectomy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_craniotomy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having a craniotomy.",
+  "when_true": "Set to true if the patient is having a craniotomy.",
+  "when_false": "Set to false if the patient is not having a craniotomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having a craniotomy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_ventriculostomy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is having a ventriculostomy.",
+  "when_true": "Set to true if the patient is having a ventriculostomy.",
+  "when_false": "Set to false if the patient is not having a ventriculostomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having a ventriculostomy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_infection_of_central_nervous_system_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a central nervous system infection (tuberculous, bacterial, viral or fungal).",
+  "when_true": "Set to true if the patient currently has a central nervous system infection (tuberculous, bacterial, viral or fungal).",
+  "when_false": "Set to false if the patient currently does not have a central nervous system infection (tuberculous, bacterial, viral or fungal).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a central nervous system infection (tuberculous, bacterial, viral or fungal).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_neoplasm_of_central_nervous_system_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a central nervous system tumor, malignancy or metastasis.",
+  "when_true": "Set to true if the patient currently has a central nervous system tumor, malignancy or metastasis.",
+  "when_false": "Set to false if the patient currently does not have a central nervous system tumor, malignancy or metastasis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a central nervous system tumor, malignancy or metastasis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

@@ -1,0 +1,58 @@
+{"cohorts": ["Subjects with normal fasting glucose", "Subjects with impaired fasting glucose", "Subjects with type 2 diabetes"],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl": ["Real", "current fasting plasma glucose in mg/dL"],
+  "patient_hemoglobin_a1c_value_recorded_now_withunit_percent": ["Real", "current hemoglobin A1c in percent"],
+  "patient_has_finding_of_fasting_plasma_glucose_at_least_126_on_two_occasions_now": "currently has fasting plasma glucose of at least 126 mg/dL on at least two occasions",
+  "patient_two_hour_oral_glucose_tolerance_test_glucose_value_recorded_now_withunit_mg_per_dl": ["Real", "glucose 2 hours after a 75 g oral glucose load in mg/dL"],
+  "patient_has_diagnosis_of_type_2_diabetes_mellitus_now": "currently has type 2 diabetes",
+  "patient_has_finding_of_morbid_obesity_now": "currently has morbid obesity",
+  "patient_has_diagnosis_of_type_1_diabetes_mellitus_now": "currently has type 1 diabetes",
+  "patient_has_finding_of_untreated_heart_liver_thyroid_or_kidney_disease_now": "currently has untreated heart, liver, thyroid or kidney disease",
+  "patient_has_diagnosis_of_neoplastic_disease_now": "currently has a neoplastic disease",
+  "patient_fasting_triglyceride_value_recorded_now_withunit_mg_per_dl": ["Real", "current triglycerides in mg/dL"],
+  "patient_is_taking_drug_influencing_inflammation_or_insulin_sensitivity_now": "is currently taking drugs that influence inflammation or insulin sensitivity (NSAIDs, corticosteroids, anti-TNF alpha)",
+  "patient_is_taking_insulin_containing_product_now": "is currently treated with insulin",
+  "patient_is_taking_intestinal_disaccharidase_inhibitor_now": "is currently treated with an intestinal disaccharidase inhibitor such as acarbose or miglitol"
+ },
+ "inclusion": {
+  "a": [
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 70.0))"]]},
+   {"c": [["P", "(< patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl 100.0)"], ["O", "(< patient_hemoglobin_a1c_value_recorded_now_withunit_percent 5.7)"]]}
+  ],
+  "b": [
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 70.0))"]]},
+   {"c": [["P", "(or (and (>= patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl 100.0) (<= patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl 125.0)) (and (>= patient_hemoglobin_a1c_value_recorded_now_withunit_percent 5.7) (<= patient_hemoglobin_a1c_value_recorded_now_withunit_percent 6.4)))"]]}
+  ],
+  "c": [
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 70.0))"]]},
+   {"aux": ["(=> (or patient_has_finding_of_fasting_plasma_glucose_at_least_126_on_two_occasions_now (>= patient_two_hour_oral_glucose_tolerance_test_glucose_value_recorded_now_withunit_mg_per_dl 200.0)) patient_has_diagnosis_of_type_2_diabetes_mellitus_now)"],
+    "c": [["P", "patient_has_diagnosis_of_type_2_diabetes_mellitus_now"], ["O", "(or patient_has_finding_of_fasting_plasma_glucose_at_least_126_on_two_occasions_now (>= patient_two_hour_oral_glucose_tolerance_test_glucose_value_recorded_now_withunit_mg_per_dl 200.0))"]]}
+  ]},
+ "exclusion": {
+  "a": [
+   {"c": [["O", "(not patient_has_finding_of_morbid_obesity_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_type_1_diabetes_mellitus_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_untreated_heart_liver_thyroid_or_kidney_disease_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_neoplastic_disease_now)"]]},
+   {"c": [["O", "(not (> patient_fasting_triglyceride_value_recorded_now_withunit_mg_per_dl 400.0))"]]},
+   {"c": [["O", "(not patient_is_taking_drug_influencing_inflammation_or_insulin_sensitivity_now)"]]}
+  ],
+  "b": [
+   {"c": [["O", "(not patient_has_finding_of_morbid_obesity_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_type_1_diabetes_mellitus_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_untreated_heart_liver_thyroid_or_kidney_disease_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_neoplastic_disease_now)"]]},
+   {"c": [["O", "(not (> patient_fasting_triglyceride_value_recorded_now_withunit_mg_per_dl 400.0))"]]},
+   {"c": [["O", "(not patient_is_taking_drug_influencing_inflammation_or_insulin_sensitivity_now)"]]}
+  ],
+  "c": [
+   {"c": [["O", "(not patient_has_finding_of_morbid_obesity_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_type_1_diabetes_mellitus_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_untreated_heart_liver_thyroid_or_kidney_disease_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_neoplastic_disease_now)"]]},
+   {"c": [["O", "(not (> patient_fasting_triglyceride_value_recorded_now_withunit_mg_per_dl 400.0))"]]},
+   {"c": [["O", "(not patient_is_taking_drug_influencing_inflammation_or_insulin_sensitivity_now)"]]},
+   {"c": [["O", "(not (>= patient_hemoglobin_a1c_value_recorded_now_withunit_percent 8.0))"], ["O", "(not (or patient_is_taking_insulin_containing_product_now patient_is_taking_intestinal_disaccharidase_inhibitor_now))"]]}
+  ]}
+}

@@ -1,0 +1,66 @@
+{"cohorts": ["Participants with major depressive disorder", "Healthy volunteers"],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_finding_of_major_depressive_episode_now": "is currently in a depressive episode by DSM-5 criteria",
+  "patient_is_undergoing_antidepressant_therapy_now": "is currently on antidepressant treatment",
+  "patient_hamilton_depression_rating_scale_17_score_value_recorded_now": ["Real", "current HAM-D17 score"],
+  "patient_is_undergoing_antidepressant_therapy_now@@stable_for_6_weeks": "has been on a stable approved antidepressant regimen for at least 6 weeks",
+  "patient_is_smoker_now": "currently smokes",
+  "patient_has_diagnosis_of_eating_disorder_now": "currently has an eating disorder",
+  "patient_has_diagnosis_of_bipolar_disorder_now": "currently has bipolar disorder",
+  "patient_has_diagnosis_of_schizophrenia_now": "currently has schizophrenia",
+  "patient_has_finding_of_psychotic_symptoms_now": "currently has psychotic symptoms",
+  "patient_has_finding_of_substance_dependence_inthepast1years@@except_caffeine": "has had substance dependence other than caffeine in the past year",
+  "patient_has_finding_of_suicidal_ideation_now@@active": "currently has active suicidal ideation",
+  "patient_is_taking_probiotic_inthepast2weeks": "has used probiotic supplements in the past 2 weeks or uses them regularly",
+  "patient_is_taking_antibiotic_inthepast12weeks": "has used antibiotics in the past 12 weeks",
+  "patient_has_allergy_to_biokult_component_inthehistory": "has had an allergic reaction to a component of BioKult",
+  "patient_has_diagnosis_of_systemic_disease_inthehistory": "has a history of a systemic medical illness",
+  "patient_has_finding_of_significant_gastrointestinal_disease_now": "currently has significant gastrointestinal problems or disease",
+  "patient_has_undergone_major_gastrointestinal_surgery_inthehistory": "has had major gastrointestinal surgery",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently breastfeeding",
+  "patient_is_following_unrepresentative_diet_now": "is currently following a dietary regimen unrepresentative of the general population, such as fasting or a specific diet",
+  "patient_is_taking_antacid_ppi_laxative_or_antidiarrheal_now": "is currently or regularly using antacids, proton pump inhibitors, laxatives or antidiarrheals",
+  "patient_has_diagnosis_of_depressive_disorder_inthehistory": "has a current or past history of depression",
+  "patient_has_diagnosis_of_mental_disorder_inthehistory": "has a current or past history of another psychiatric disorder",
+  "patient_has_finding_of_substance_dependence_inthehistory": "has a current or past history of substance dependence",
+  "patient_has_family_history_of_psychiatric_disorder_now": "has a family history of psychiatric disorder"
+ },
+ "inclusion": {
+  "a": [
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 55.0))"]]},
+   {"c": [["P", "patient_has_finding_of_major_depressive_episode_now"], ["P", "patient_is_undergoing_antidepressant_therapy_now"], ["O", "(> patient_hamilton_depression_rating_scale_17_score_value_recorded_now 13.0)"]]},
+   {"c": [["O", "patient_is_undergoing_antidepressant_therapy_now@@stable_for_6_weeks"]]},
+   {"c": [["O", "(not patient_is_smoker_now)"]]},
+   {"c": [["N", "true"]]}
+  ],
+  "b": [
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 55.0))"]]},
+   {"c": [["O", "(not (or patient_has_diagnosis_of_depressive_disorder_inthehistory patient_has_diagnosis_of_mental_disorder_inthehistory patient_has_finding_of_substance_dependence_inthehistory))"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_systemic_disease_inthehistory)"]]},
+   {"c": [["O", "(not patient_has_family_history_of_psychiatric_disorder_now)"]]},
+   {"c": [["O", "(not patient_is_smoker_now)"]]},
+   {"c": [["O", "(not patient_is_taking_probiotic_inthepast2weeks)"]]},
+   {"c": [["O", "(not patient_is_taking_antibiotic_inthepast12weeks)"]]},
+   {"c": [["O", "(not (or patient_has_finding_of_significant_gastrointestinal_disease_now patient_has_undergone_major_gastrointestinal_surgery_inthehistory))"]]},
+   {"c": [["O", "(not patient_is_taking_antacid_ppi_laxative_or_antidiarrheal_now)"]]},
+   {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]},
+   {"c": [["O", "(not patient_is_following_unrepresentative_diet_now)"]]}
+  ]},
+ "exclusion": {
+  "a": [
+   {"c": [["O", "(not (or patient_has_diagnosis_of_eating_disorder_now patient_has_diagnosis_of_bipolar_disorder_now patient_has_diagnosis_of_schizophrenia_now patient_has_finding_of_psychotic_symptoms_now))"]]},
+   {"c": [["O", "(not patient_has_finding_of_substance_dependence_inthepast1years@@except_caffeine)"]]},
+   {"c": [["O", "(not patient_has_finding_of_suicidal_ideation_now@@active)"]]},
+   {"c": [["O", "(not patient_is_taking_probiotic_inthepast2weeks)"]]},
+   {"c": [["O", "(not patient_is_taking_antibiotic_inthepast12weeks)"]]},
+   {"c": [["O", "(not patient_has_allergy_to_biokult_component_inthehistory)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_systemic_disease_inthehistory)"]]},
+   {"c": [["O", "(not (or patient_has_finding_of_significant_gastrointestinal_disease_now patient_has_undergone_major_gastrointestinal_surgery_inthehistory))"]]},
+   {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]},
+   {"c": [["O", "(not patient_is_following_unrepresentative_diet_now)"]]},
+   {"c": [["O", "(not patient_is_taking_antacid_ppi_laxative_or_antidiarrheal_now)"]]}
+  ],
+  "b": []}
+}

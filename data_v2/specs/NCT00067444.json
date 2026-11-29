@@ -1,0 +1,33 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_major_depressive_disorder_now": "currently has a diagnosis of major depressive disorder",
+  "patient_has_finding_of_major_depressive_episode_now": "currently has a major depressive episode",
+  "patient_major_depressive_episode_duration_value_recorded_now_withunit_months": ["Real", "duration of the current major depressive episode in months"],
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_primary_diagnosis_other_than_major_depressive_disorder_now": "currently has a primary psychiatric diagnosis other than major depressive disorder",
+  "patient_has_diagnosis_of_schizophrenia_inthehistory": "has a history of schizophrenia",
+  "patient_has_diagnosis_of_schizoaffective_disorder_inthehistory": "has a history of schizoaffective disorder",
+  "patient_has_diagnosis_of_bipolar_disorder_inthehistory": "has a history of bipolar disorder",
+  "patient_has_diagnosis_of_dementia_inthehistory": "has a history of dementia",
+  "patient_has_finding_of_brief_depressive_episode_inthehistory": "has a history of brief depressive episodes lasting less than 8 weeks",
+  "patient_has_undergone_psychotherapy_inthepast12weeks": "has received formal psychotherapy in the past 12 weeks",
+  "patient_has_finding_of_suicidal_thoughts_now": "is currently suicidal",
+  "patient_has_undergone_electroconvulsive_therapy_inthepast6months": "has received electroconvulsive therapy in the past 6 months",
+  "patient_has_undergone_transcranial_magnetic_stimulation_inthepast6months": "has received transcranial magnetic stimulation in the past 6 months",
+  "patient_has_diagnosis_of_seizure_disorder_inthehistory": "has a history of a seizure disorder"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_major_depressive_disorder_now"]]},
+  {"aux": ["(=> patient_has_finding_of_major_depressive_episode_now patient_has_diagnosis_of_major_depressive_disorder_now)"],
+   "c": [["P", "patient_has_finding_of_major_depressive_episode_now"], ["O", "(>= patient_major_depressive_episode_duration_value_recorded_now_withunit_months 2.0)"]]},
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 60.0)"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_primary_diagnosis_other_than_major_depressive_disorder_now)"]]},
+  {"c": [["O", "(not (or patient_has_diagnosis_of_schizophrenia_inthehistory patient_has_diagnosis_of_schizoaffective_disorder_inthehistory patient_has_diagnosis_of_bipolar_disorder_inthehistory patient_has_diagnosis_of_dementia_inthehistory))"]]},
+  {"c": [["O", "(not patient_has_finding_of_brief_depressive_episode_inthehistory)"]]},
+  {"c": [["O", "(not patient_has_undergone_psychotherapy_inthepast12weeks)"]]},
+  {"c": [["O", "(not patient_has_finding_of_suicidal_thoughts_now)"]]},
+  {"c": [["O", "(not (or patient_has_undergone_electroconvulsive_therapy_inthepast6months patient_has_undergone_transcranial_magnetic_stimulation_inthepast6months))"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_seizure_disorder_inthehistory)"]]}
+ ]}

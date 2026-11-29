@@ -1,0 +1,20 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_finding_of_healthy_now": "is currently healthy, established by medical history, physical examination and clinical judgment",
+  "patient_age_value_recorded_now_withunit_months": ["Real", "current age in months"],
+  "patient_has_finding_of_normal_intelligence_now": "currently has normal intelligence",
+  "patient_has_guardian_able_to_consent_now": "currently has a guardian able to understand and sign informed consent",
+  "patient_is_able_to_comply_with_trial_requirements_now": "is currently able to comply with the trial requirements in the researcher's view",
+  "patient_has_undergone_meningococcal_group_a_c_vaccination_inthehistory": "has received group A, C polysaccharide meningococcal vaccine",
+  "patient_has_undergone_haemophilus_influenzae_type_b_vaccination_inthehistory": "has received type b Haemophilus influenzae vaccine",
+  "patient_axillary_temperature_value_recorded_now_withunit_celsius": ["Real", "current axillary temperature in degrees Celsius"]
+ },
+ "inclusion": [
+  {"c": [["O", "patient_has_finding_of_healthy_now"], ["O", "(and (>= patient_age_value_recorded_now_withunit_months 6.0) (<= patient_age_value_recorded_now_withunit_months 60.0))"], ["O", "patient_has_finding_of_normal_intelligence_now"]]},
+  {"c": [["N", "patient_has_guardian_able_to_consent_now"]]},
+  {"c": [["O", "patient_has_finding_of_healthy_now"]]},
+  {"c": [["N", "patient_is_able_to_comply_with_trial_requirements_now"]]},
+  {"c": [["O", "(not (or patient_has_undergone_meningococcal_group_a_c_vaccination_inthehistory patient_has_undergone_haemophilus_influenzae_type_b_vaccination_inthehistory))"]]},
+  {"c": [["O", "(< patient_axillary_temperature_value_recorded_now_withunit_celsius 37.0)"]]}
+ ],
+ "exclusion": []}

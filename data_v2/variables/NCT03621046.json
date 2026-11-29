@@ -1,0 +1,211 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has idiopathic Parkinson's disease.",
+  "when_true": "Set to true if the patient currently has idiopathic Parkinson's disease.",
+  "when_false": "Set to false if the patient currently does not have idiopathic Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has idiopathic Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_hoehn_and_yahr_stage_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current Hoehn and Yahr score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current Hoehn and Yahr score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current Hoehn and Yahr score if it is known and documented.",
+  "polarity": "criterion met when >= 2.5"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 40"
+ },
+ {
+  "name": "patient_has_hypersensitivity_to_zolpidem_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has hypersensitivity to zolpidem tartrate.",
+  "when_true": "Set to true if the patient currently has hypersensitivity to zolpidem tartrate.",
+  "when_false": "Set to false if the patient currently does not have hypersensitivity to zolpidem tartrate.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has hypersensitivity to zolpidem tartrate.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_obstructive_sleep_apnea_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has obstructive sleep apnoea.",
+  "when_true": "Set to true if the patient currently has obstructive sleep apnoea.",
+  "when_false": "Set to false if the patient currently does not have obstructive sleep apnoea.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has obstructive sleep apnoea.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_myasthenia_gravis_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has myasthenia gravis.",
+  "when_true": "Set to true if the patient currently has myasthenia gravis.",
+  "when_false": "Set to false if the patient currently does not have myasthenia gravis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has myasthenia gravis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hepatic_insufficiency_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe hepatic insufficiency.",
+  "when_true": "Set to true if the patient currently has severe hepatic insufficiency.",
+  "when_false": "Set to false if the patient currently does not have severe hepatic insufficiency.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe hepatic insufficiency.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_respiratory_depression_now@@acute_or_severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has acute or severe respiratory depression.",
+  "when_true": "Set to true if the patient currently has acute or severe respiratory depression.",
+  "when_false": "Set to false if the patient currently does not have acute or severe respiratory depression.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has acute or severe respiratory depression.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_psychotic_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a psychotic illness.",
+  "when_true": "Set to true if the patient currently has a psychotic illness.",
+  "when_false": "Set to false if the patient currently does not have a psychotic illness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a psychotic illness.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_unable_or_unwilling_to_consent_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unable or unwilling to give informed consent.",
+  "when_true": "Set to true if the patient is currently unable or unwilling to give informed consent.",
+  "when_false": "Set to false if the patient is not currently unable or unwilling to give informed consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unable or unwilling to give informed consent.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_central_nervous_system_depressant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking CNS depressants.",
+  "when_true": "Set to true if the patient is currently taking CNS depressants.",
+  "when_false": "Set to false if the patient is not currently taking CNS depressants.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking CNS depressants.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_cyp3a4_inhibitor_or_inducer_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking cytochrome P450 (CYP3A4) inhibitors or inducers.",
+  "when_true": "Set to true if the patient is currently taking cytochrome P450 (CYP3A4) inhibitors or inducers.",
+  "when_false": "Set to false if the patient is not currently taking cytochrome P450 (CYP3A4) inhibitors or inducers.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking cytochrome P450 (CYP3A4) inhibitors or inducers.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently breastfeeding.",
+  "when_true": "Set to true if the patient is currently breastfeeding.",
+  "when_false": "Set to false if the patient is not currently breastfeeding.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently breastfeeding.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_alcohol_or_substance_abuse_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of alcohol or substance abuse.",
+  "when_true": "Set to true if the patient has a history of alcohol or substance abuse.",
+  "when_false": "Set to false if the patient does not have a history of alcohol or substance abuse.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of alcohol or substance abuse.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_employed_in_driving_or_heavy_machinery_role_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently employed in a role involving driving or operating heavy machinery.",
+  "when_true": "Set to true if the patient is currently employed in a role involving driving or operating heavy machinery.",
+  "when_false": "Set to false if the patient is not currently employed in a role involving driving or operating heavy machinery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently employed in a role involving driving or operating heavy machinery.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_participating_in_another_interventional_trial_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking part in another interventional clinical trial.",
+  "when_true": "Set to true if the patient is currently taking part in another interventional clinical trial.",
+  "when_false": "Set to false if the patient is not currently taking part in another interventional clinical trial.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking part in another interventional clinical trial.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hepatic_insufficiency_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of hepatic insufficiency now.",
+  "when_true": "Set to true if the patient has has diagnosis of hepatic insufficiency now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of hepatic insufficiency now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of hepatic insufficiency now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_respiratory_depression_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of respiratory depression now.",
+  "when_true": "Set to true if the patient has has finding of respiratory depression now.",
+  "when_false": "Set to false if the patient does not have has finding of respiratory depression now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of respiratory depression now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

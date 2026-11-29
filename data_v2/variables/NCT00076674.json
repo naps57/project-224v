@@ -1,0 +1,68 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 30"
+ },
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now@@based_on_characteristic_clinical_history_and_neurological_findings",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has idiopathic Parkinson's disease diagnosed from a characteristic clinical history and neurological findings.",
+  "when_true": "Set to true if the patient currently has idiopathic Parkinson's disease diagnosed from a characteristic clinical history and neurological findings.",
+  "when_false": "Set to false if the patient currently does not have idiopathic Parkinson's disease diagnosed from a characteristic clinical history and neurological findings.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has idiopathic Parkinson's disease diagnosed from a characteristic clinical history and neurological findings.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now@@relatively_advanced",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has relatively advanced Parkinson's disease.",
+  "when_true": "Set to true if the patient currently has relatively advanced Parkinson's disease.",
+  "when_false": "Set to false if the patient currently does not have relatively advanced Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has relatively advanced Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_peak_dose_dyskinesia_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has levodopa-associated peak-dose dyskinesias.",
+  "when_true": "Set to true if the patient currently has levodopa-associated peak-dose dyskinesias.",
+  "when_false": "Set to false if the patient currently does not have levodopa-associated peak-dose dyskinesias.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has levodopa-associated peak-dose dyskinesias.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_wearing_off_phenomenon_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has levodopa-associated wearing-off fluctuations.",
+  "when_true": "Set to true if the patient currently has levodopa-associated wearing-off fluctuations.",
+  "when_false": "Set to false if the patient currently does not have levodopa-associated wearing-off fluctuations.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has levodopa-associated wearing-off fluctuations.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a diagnosis of idiopathic Parkinson's disease.",
+  "when_true": "Set to true if the patient currently has a diagnosis of idiopathic Parkinson's disease.",
+  "when_false": "Set to false if the patient currently does not have a diagnosis of idiopathic Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a diagnosis of idiopathic Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ }
+]

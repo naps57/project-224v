@@ -1,0 +1,28 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_undifferentiated_non_hodgkin_lymphoma_now": "currently has undifferentiated nonlymphoblastic non-Hodgkin lymphoma (Burkitt or non-Burkitt)",
+  "patient_has_diagnosis_of_undifferentiated_non_hodgkin_lymphoma_now@@newly_diagnosed": "currently has newly diagnosed undifferentiated nonlymphoblastic non-Hodgkin lymphoma",
+  "patient_has_diagnosis_of_diffuse_large_cell_lymphoma_now": "currently has large cell lymphoma",
+  "patient_has_diagnosis_of_diffuse_large_cell_lymphoma_now@@newly_diagnosed_with_central_nervous_system_involvement": "currently has newly diagnosed large cell lymphoma with central nervous system involvement",
+  "patient_has_diagnosis_of_non_hodgkin_lymphoma_now": "currently has non-Hodgkin lymphoma",
+  "patient_has_diagnosis_of_non_hodgkin_lymphoma_now@@recurrent": "currently has recurrent non-Hodgkin lymphoma",
+  "patient_has_diagnosis_of_acute_lymphoblastic_leukemia_french_american_british_l3_now": "currently has L3 (mature B-cell) acute lymphoblastic leukemia",
+  "patient_has_diagnosis_of_b_cell_leukemia_now": "currently has B-cell leukemia",
+  "patient_lactate_dehydrogenase_value_recorded_now_withunit_iu_per_l": ["Real", "current serum lactate dehydrogenase in IU/L"],
+  "patient_has_finding_of_lactate_dehydrogenase_at_least_500_old_method_or_2000_new_method_now": "currently has lactate dehydrogenase of at least 500 IU/L by the old method or at least 2,000 IU/L by the new method",
+  "patient_bone_marrow_lymphoblast_value_recorded_now_withunit_percent": ["Real", "current percentage of lymphoblasts in the bone marrow"],
+  "patient_has_finding_of_lymphoblasts_on_cerebrospinal_fluid_cytospin_now": "currently has lymphoblasts on cerebrospinal fluid cytospin",
+  "patient_has_finding_of_intracranial_mass_on_computed_tomography_or_magnetic_resonance_imaging_now": "currently has an intracranial mass on CT or MRI",
+  "patient_has_finding_of_central_nervous_system_involvement_by_lymphoma_now": "currently has central nervous system involvement by the disease",
+  "patient_has_undergone_therapy_for_disease_other_than_non_hodgkin_lymphoma_inthehistory": "has had prior therapy for a disease other than non-Hodgkin lymphoma"
+ },
+ "inclusion": [
+  {"aux": ["(= patient_has_finding_of_central_nervous_system_involvement_by_lymphoma_now (or patient_has_finding_of_lymphoblasts_on_cerebrospinal_fluid_cytospin_now patient_has_finding_of_intracranial_mass_on_computed_tomography_or_magnetic_resonance_imaging_now))",
+           "(=> patient_has_diagnosis_of_undifferentiated_non_hodgkin_lymphoma_now patient_has_diagnosis_of_non_hodgkin_lymphoma_now)",
+           "(=> patient_has_diagnosis_of_diffuse_large_cell_lymphoma_now patient_has_diagnosis_of_non_hodgkin_lymphoma_now)"],
+   "c": [["P", "(or patient_has_diagnosis_of_undifferentiated_non_hodgkin_lymphoma_now@@newly_diagnosed patient_has_diagnosis_of_diffuse_large_cell_lymphoma_now@@newly_diagnosed_with_central_nervous_system_involvement patient_has_diagnosis_of_non_hodgkin_lymphoma_now@@recurrent patient_has_diagnosis_of_acute_lymphoblastic_leukemia_french_american_british_l3_now patient_has_diagnosis_of_b_cell_leukemia_now)"],
+         ["O", "(or patient_has_finding_of_lactate_dehydrogenase_at_least_500_old_method_or_2000_new_method_now (> patient_bone_marrow_lymphoblast_value_recorded_now_withunit_percent 5.0) patient_has_finding_of_central_nervous_system_involvement_by_lymphoma_now)"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "(not patient_has_undergone_therapy_for_disease_other_than_non_hodgkin_lymphoma_inthehistory)"]]}
+ ],
+ "exclusion": []}

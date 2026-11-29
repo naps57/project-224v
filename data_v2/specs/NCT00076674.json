@@ -1,0 +1,20 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has a diagnosis of idiopathic Parkinson's disease",
+  "patient_has_diagnosis_of_parkinson_disease_now@@based_on_characteristic_clinical_history_and_neurological_findings": "currently has idiopathic Parkinson's disease diagnosed from a characteristic clinical history and neurological findings",
+  "patient_has_diagnosis_of_parkinson_disease_now@@relatively_advanced": "currently has relatively advanced Parkinson's disease",
+  "patient_has_finding_of_peak_dose_dyskinesia_now": "currently has levodopa-associated peak-dose dyskinesias",
+  "patient_has_finding_of_wearing_off_phenomenon_now": "currently has levodopa-associated wearing-off fluctuations",
+  "patient_is_willing_to_adhere_to_protocol_requirements_now": "is currently willing to adhere to the protocol requirements and give written informed consent"
+ },
+ "inclusion": [
+  {"c": [["O", "true"]]},
+  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 30.0) (<= patient_age_value_recorded_now_in_years 80.0))"]]},
+  {"c": [["P", "patient_has_diagnosis_of_parkinson_disease_now@@based_on_characteristic_clinical_history_and_neurological_findings"]]},
+  {"c": [["O", "patient_has_diagnosis_of_parkinson_disease_now@@relatively_advanced"], ["P", "patient_has_finding_of_peak_dose_dyskinesia_now"], ["O", "patient_has_finding_of_wearing_off_phenomenon_now"]]},
+  {"c": [["N", "patient_is_willing_to_adhere_to_protocol_requirements_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "true"]]}
+ ]}

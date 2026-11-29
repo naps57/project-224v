@@ -1,0 +1,19 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_finding_of_bethesda_category_iii_thyroid_cytology_inthehistory": "had a preoperative thyroid FNA cytology diagnosis of Bethesda category III (AUS/FLUS)",
+  "patient_has_diagnosis_of_malignant_neoplasm_of_thyroid_gland_now@@pathologically_confirmed_after_surgery": "has thyroid malignancy pathologically confirmed after surgery",
+  "patient_has_diagnosis_of_malignant_neoplasm_of_thyroid_gland_now": "has thyroid malignancy",
+  "patient_has_diagnosis_of_other_thyroid_carcinoma_or_lymphoma_now": "has pathologically confirmed follicular, medullary or undifferentiated spindle cell thyroid carcinoma, or thyroid lymphoma",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_has_diagnosis_of_mental_disorder_now": "currently has a mental disorder",
+  "patient_has_incomplete_clinical_data_now": "has incomplete clinical data"
+ },
+ "inclusion": [
+  {"c": [["O", "patient_has_finding_of_bethesda_category_iii_thyroid_cytology_inthehistory"], ["P", "patient_has_diagnosis_of_malignant_neoplasm_of_thyroid_gland_now@@pathologically_confirmed_after_surgery"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_other_thyroid_carcinoma_or_lymphoma_now)"]]},
+  {"c": [["O", "(not patient_is_pregnant_now)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_mental_disorder_now)"]]},
+  {"c": [["O", "(not patient_has_incomplete_clinical_data_now)"]]}
+ ]}

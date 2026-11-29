@@ -1,0 +1,29 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_finding_of_healthy_now": "is currently a healthy adult volunteer",
+  "patient_sex_is_female_now": "is female",
+  "patient_has_childbearing_potential_now": "currently has childbearing potential",
+  "patient_has_given_written_informed_consent_now": "has given written informed consent",
+  "patient_has_finding_of_concomitant_illness_now@@significant": "currently has a significant concomitant illness",
+  "patient_has_finding_of_concomitant_illness_now": "currently has a concomitant illness",
+  "patient_has_allergy_to_gold_now": "currently has an allergy to gold",
+  "patient_has_finding_of_immunosuppression_now": "currently has immunosuppression due to disease or treatment",
+  "patient_has_undergone_influenza_vaccination_in_2005_or_2006": "had an influenza vaccination in 2005 or 2006"
+ },
+ "inclusion": [
+  {"c": [["O", "true"]]},
+  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 50.0))"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "patient_has_finding_of_healthy_now"], ["O", "(not (and patient_sex_is_female_now patient_has_childbearing_potential_now))"]]},
+  {"c": [["N", "patient_has_given_written_informed_consent_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_finding_of_concomitant_illness_now@@significant)"]]},
+  {"c": [["O", "(not patient_has_allergy_to_gold_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_immunosuppression_now)"]]},
+  {"c": [["O", "(not patient_has_undergone_influenza_vaccination_in_2005_or_2006)"]]}
+ ]}

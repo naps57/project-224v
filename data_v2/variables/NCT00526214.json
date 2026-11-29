@@ -1,0 +1,123 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@spontaneous",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a spontaneous intracerebral hemorrhage.",
+  "when_true": "Set to true if the patient currently has a spontaneous intracerebral hemorrhage.",
+  "when_false": "Set to false if the patient currently does not have a spontaneous intracerebral hemorrhage.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a spontaneous intracerebral hemorrhage.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@documented_by_computed_tomography_within_24_hours_of_symptom_onset",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intracerebral hemorrhage documented by CT within 24 hours of symptom onset.",
+  "when_true": "Set to true if the patient currently has an intracerebral hemorrhage documented by CT within 24 hours of symptom onset.",
+  "when_false": "Set to false if the patient currently does not have an intracerebral hemorrhage documented by CT within 24 hours of symptom onset.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intracerebral hemorrhage documented by CT within 24 hours of symptom onset.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@supratentorial",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a supratentorial intracerebral hemorrhage.",
+  "when_true": "Set to true if the patient currently has a supratentorial intracerebral hemorrhage.",
+  "when_false": "Set to false if the patient currently does not have a supratentorial intracerebral hemorrhage.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a supratentorial intracerebral hemorrhage.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when > 17"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intracerebral hemorrhage.",
+  "when_true": "Set to true if the patient currently has an intracerebral hemorrhage.",
+  "when_false": "Set to false if the patient currently does not have an intracerebral hemorrhage.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intracerebral hemorrhage.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_surgical_evacuation_of_hematoma_planned_inthefuture24hours",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has surgical evacuation of the hematoma planned within 24 hours.",
+  "when_true": "Set to true if the patient has surgical evacuation of the hematoma planned within 24 hours.",
+  "when_false": "Set to false if the patient does not have surgical evacuation of the hematoma planned within 24 hours.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has surgical evacuation of the hematoma planned within 24 hours.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
+  "when_true": "Set to true if the patient currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
+  "when_false": "Set to false if the patient currently does not have a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_antithrombotic_agent_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has previously taken antithrombotic agents.",
+  "when_true": "Set to true if the patient has previously taken antithrombotic agents.",
+  "when_false": "Set to false if the patient does not have previously taken antithrombotic agents.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has previously taken antithrombotic agents.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_non_steroidal_anti_inflammatory_agent_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has previously taken NSAIDs.",
+  "when_true": "Set to true if the patient has previously taken NSAIDs.",
+  "when_false": "Set to false if the patient does not have previously taken NSAIDs.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has previously taken NSAIDs.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_condition_making_participation_difficult_per_physician_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has another physical condition that the neurologist or physician judges makes participation difficult.",
+  "when_true": "Set to true if the patient currently has another physical condition that the neurologist or physician judges makes participation difficult.",
+  "when_false": "Set to false if the patient currently does not have another physical condition that the neurologist or physician judges makes participation difficult.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another physical condition that the neurologist or physician judges makes participation difficult.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

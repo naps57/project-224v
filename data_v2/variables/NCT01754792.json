@@ -1,0 +1,156 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current fasting plasma glucose in mg/dL.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current fasting plasma glucose in mg/dL is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current fasting plasma glucose in mg/dL if it is known and documented.",
+  "polarity": "criterion met when < 100"
+ },
+ {
+  "name": "patient_hemoglobin_a1c_value_recorded_now_withunit_percent",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current hemoglobin A1c in percent.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current hemoglobin A1c in percent is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current hemoglobin A1c in percent if it is known and documented.",
+  "polarity": "criterion met when < 5.7"
+ },
+ {
+  "name": "patient_has_finding_of_fasting_plasma_glucose_at_least_126_on_two_occasions_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has fasting plasma glucose of at least 126 mg/dL on at least two occasions.",
+  "when_true": "Set to true if the patient currently has fasting plasma glucose of at least 126 mg/dL on at least two occasions.",
+  "when_false": "Set to false if the patient currently does not have fasting plasma glucose of at least 126 mg/dL on at least two occasions.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has fasting plasma glucose of at least 126 mg/dL on at least two occasions.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_two_hour_oral_glucose_tolerance_test_glucose_value_recorded_now_withunit_mg_per_dl",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's glucose 2 hours after a 75 g oral glucose load in mg/dL.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's glucose 2 hours after a 75 g oral glucose load in mg/dL is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's glucose 2 hours after a 75 g oral glucose load in mg/dL if it is known and documented.",
+  "polarity": "criterion met when >= 200"
+ },
+ {
+  "name": "patient_has_diagnosis_of_type_2_diabetes_mellitus_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has type 2 diabetes.",
+  "when_true": "Set to true if the patient currently has type 2 diabetes.",
+  "when_false": "Set to false if the patient currently does not have type 2 diabetes.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has type 2 diabetes.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_morbid_obesity_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has morbid obesity.",
+  "when_true": "Set to true if the patient currently has morbid obesity.",
+  "when_false": "Set to false if the patient currently does not have morbid obesity.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has morbid obesity.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_type_1_diabetes_mellitus_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has type 1 diabetes.",
+  "when_true": "Set to true if the patient currently has type 1 diabetes.",
+  "when_false": "Set to false if the patient currently does not have type 1 diabetes.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has type 1 diabetes.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_untreated_heart_liver_thyroid_or_kidney_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has untreated heart, liver, thyroid or kidney disease.",
+  "when_true": "Set to true if the patient currently has untreated heart, liver, thyroid or kidney disease.",
+  "when_false": "Set to false if the patient currently does not have untreated heart, liver, thyroid or kidney disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has untreated heart, liver, thyroid or kidney disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_neoplastic_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a neoplastic disease.",
+  "when_true": "Set to true if the patient currently has a neoplastic disease.",
+  "when_false": "Set to false if the patient currently does not have a neoplastic disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a neoplastic disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_fasting_triglyceride_value_recorded_now_withunit_mg_per_dl",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current triglycerides in mg/dL.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current triglycerides in mg/dL is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current triglycerides in mg/dL if it is known and documented.",
+  "polarity": "criterion met when > 400"
+ },
+ {
+  "name": "patient_is_taking_drug_influencing_inflammation_or_insulin_sensitivity_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking drugs that influence inflammation or insulin sensitivity (NSAIDs, corticosteroids, anti-TNF alpha).",
+  "when_true": "Set to true if the patient is currently taking drugs that influence inflammation or insulin sensitivity (NSAIDs, corticosteroids, anti-TNF alpha).",
+  "when_false": "Set to false if the patient is not currently taking drugs that influence inflammation or insulin sensitivity (NSAIDs, corticosteroids, anti-TNF alpha).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking drugs that influence inflammation or insulin sensitivity (NSAIDs, corticosteroids, anti-TNF alpha).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_insulin_containing_product_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently treated with insulin.",
+  "when_true": "Set to true if the patient is currently treated with insulin.",
+  "when_false": "Set to false if the patient is not currently treated with insulin.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently treated with insulin.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_intestinal_disaccharidase_inhibitor_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently treated with an intestinal disaccharidase inhibitor such as acarbose or miglitol.",
+  "when_true": "Set to true if the patient is currently treated with an intestinal disaccharidase inhibitor such as acarbose or miglitol.",
+  "when_false": "Set to false if the patient is not currently treated with an intestinal disaccharidase inhibitor such as acarbose or miglitol.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently treated with an intestinal disaccharidase inhibitor such as acarbose or miglitol.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

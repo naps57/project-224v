@@ -1,0 +1,36 @@
+{"cohorts": ["Patients with major depressive disorder (main study)", "Healthy volunteers (ketamine metabolites substudy)"],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_understanding_sufficient_to_consent_now": "currently has enough understanding to agree to all tests and sign informed consent",
+  "patient_has_undergone_nimh_screening_protocol_assessment_inthehistory": "has had a screening assessment under NIMH protocol 01-M-0254 or 17-M-0181",
+  "patient_is_willing_to_be_hospitalized_now": "currently agrees to be hospitalized",
+  "patient_has_diagnosis_of_major_depressive_disorder_now": "currently meets DSM-IV or DSM-5 criteria for major depression, single episode or recurrent",
+  "patient_has_finding_of_major_depressive_episode_now": "currently has a major depressive episode",
+  "patient_major_depressive_episode_duration_value_recorded_now_withunit_weeks": ["Real", "duration of the current major depressive episode in weeks"],
+  "patient_madrs_score_value_recorded_now": ["Real", "baseline MADRS score"],
+  "patient_young_mania_rating_scale_score_value_recorded_now": ["Real", "baseline YMRS score"],
+  "patient_number_of_failed_adequate_antidepressant_trials_value_recorded_now": ["Int", "number of adequate antidepressant trials (ATHF, including ECT) without response, now or in the past"],
+  "patient_has_finding_of_healthy_now": "is currently a healthy volunteer"
+ },
+ "inclusion": {
+  "a": [
+   {"c": [["O", "true"]]},
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 65.0))"]]},
+   {"c": [["N", "patient_has_understanding_sufficient_to_consent_now"]]},
+   {"c": [["O", "patient_has_undergone_nimh_screening_protocol_assessment_inthehistory"]]},
+   {"c": [["N", "patient_is_willing_to_be_hospitalized_now"]]},
+   {"c": [["O", "true"]]},
+   {"aux": ["(=> patient_has_finding_of_major_depressive_episode_now patient_has_diagnosis_of_major_depressive_disorder_now)"], "c": [["P", "patient_has_diagnosis_of_major_depressive_disorder_now"], ["P", "patient_has_finding_of_major_depressive_episode_now"], ["O", "(>= patient_major_depressive_episode_duration_value_recorded_now_withunit_weeks 2.0)"]]},
+   {"c": [["O", "(>= patient_madrs_score_value_recorded_now 20.0)"], ["O", "(< patient_young_mania_rating_scale_score_value_recorded_now 12.0)"]]},
+   {"c": [["O", "(>= patient_number_of_failed_adequate_antidepressant_trials_value_recorded_now 1)"]]}
+  ],
+  "b": [
+   {"c": [["P", "patient_has_finding_of_healthy_now"]]},
+   {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 65.0))"]]},
+   {"c": [["N", "patient_has_understanding_sufficient_to_consent_now"]]},
+   {"c": [["O", "patient_has_undergone_nimh_screening_protocol_assessment_inthehistory"]]},
+   {"c": [["N", "patient_is_willing_to_be_hospitalized_now"]]}
+  ]},
+ "exclusion": [
+  {"c": [["O", "true"]]}
+ ]}

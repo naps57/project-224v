@@ -1,0 +1,20 @@
+{
+ "nct": "NCT04714086",
+ "title": "Expanded Access Program (EAP) for Avapritinib",
+ "conditions": [
+  "Advanced Systemic Mastocytosis",
+  "Aggressive Systemic Mastocytosis",
+  "Systemic Mastocytosis With an Associated Hematological Neoplasm",
+  "Mast Cell Leukemia",
+  "Indolent Systemic Mastocytosis",
+  "Solid Tumors"
+ ],
+ "phase": "",
+ "brief_summary": "This record comprises two currently available Expanded Access Programs (EAP) for avapritinib (BLU-285):~A US, multicenter, open-label expanded access program designed to provide access to avapritinib in eligible patients with Indolent Systemic Mastocytosis (ISM) who are either ineligible for or are otherwise unable to access an ongoing clinical trial, until such time that avapritinib becomes available through other mechanisms, or the Sponsor chooses to discontinue the program.~A Post Trial Access (PTA) program to provide continued access to treatment with avapritinib to BLU-285-1107 participants with solid tumors who are unable to access commercially available avapritinib after trial BLU-285-1107 (NCT04908176) has ended.",
+ "inclusion_criteria": "ISM: \n\n inclusion criteria: \n\n Participants must have a confirmed diagnosis of ISM based on WHO criteria. \n\n Participant is not eligible for or has screen failed for an ongoing clinical trial. \n\n ",
+ "exclusion_criteria": ": \n\n Participant meets any of the following laboratory criteria: \n\n Aspartate aminotransferase or alanine aminotransferase > 3.0 \u00d7 upper limit of normal (ULN); no restriction if due to suspected liver infiltration by mast cells (MCs). \n\n Total bilirubin > 1.5 \u00d7 ULN (> 3.0 \u00d7 ULN if due to Gilbert's disease); no restriction if due to suspected liver infiltration by MCs or Gilbert's disease. \n\n Estimated glomerular filtration rate (eGFR; calculated using the Modification of Diet in Renal Disease equation) < 30 mL/min/1.73 m2 or creatinine > 1.5 \u00d7 ULN. \n\n Platelet count <100,000/\u03bcL. \n\n Participant has a history of a cerebrovascular accident or transient ischemic attacks within 1 year before the first dose of avapritinib or any other known risks of intracranial bleeding. \n\n Participant has a known risk or recent history (12 months before the first dose of avapritinib) of intracranial bleeding (e.g., brain aneurysm, concomitant vitamin K antagonist use). \n\n Participant has a primary brain malignancy or metastases to the brain. \n\n Participant has clinically significant, uncontrolled cardiovascular disease, including Grade III or IV congestive heart failure according to the New York Heart Association classification; myocardial infarction or unstable angina within the previous 6 months; clinically significant, uncontrolled arrhythmias; or uncontrolled hypertension. \n\n Female participants who are unwilling, if not postmenopausal or surgically sterile, to abstain from sexual intercourse or employ highly effective contraception during the avapritinib administration period and for at least 6 weeks after the last dose of avapritinib. Men who are unwilling, if not surgically sterile, to abstain from sexual intercourse or employ highly effective contraception during the avapritinib administration period and for at least 6 weeks after the last dose of avapritinib. \n\n Women who are pregnant or breast feeding. \n\n Participant has had a major surgical procedure (minor surgical procedures such as central venous catheter placement, tumor needle biopsy, and feeding tube placement are not considered major surgical procedures) within 14 days prior to the first dose of avapritinib. \n\n Participant has a known hypersensitivity to avapritinib or to any of the excipients. \n\n Participant is receiving an investigational agent in another interventional study. \n\n Participant has another myeloproliferative neoplasm. \n\n Solid Tumors: \n\n inclusion criteria: \n\n -Participant has received treatment with avapritinib in BLU-285-1107 clinical trial and continues to receive clinical benefit from avapritinib treatment, as assessed by the Investigator. \n\n ",
+ "cohorts": [
+  "a",
+  "b"
+ ]
+}

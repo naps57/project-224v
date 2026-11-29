@@ -1,0 +1,101 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 40"
+ },
+ {
+  "name": "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current body mass index in kg/m2.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current body mass index in kg/m2 is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current body mass index in kg/m2 if it is known and documented.",
+  "polarity": "criterion met when >= 25"
+ },
+ {
+  "name": "patient_has_finding_of_healthy_or_stable_controlled_chronic_condition_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
+  "when_true": "Set to true if the patient is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
+  "when_false": "Set to false if the patient is not currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_undergoing_treatment_for_heart_disease_or_cancer_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently in active treatment for heart disease or cancer other than skin cancer.",
+  "when_true": "Set to true if the patient is currently in active treatment for heart disease or cancer other than skin cancer.",
+  "when_false": "Set to false if the patient is not currently in active treatment for heart disease or cancer other than skin cancer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently in active treatment for heart disease or cancer other than skin cancer.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_medically_complicated_condition_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a medically complicated condition such as insulin-requiring diabetes or uncontrolled high blood pressure.",
+  "when_true": "Set to true if the patient currently has a medically complicated condition such as insulin-requiring diabetes or uncontrolled high blood pressure.",
+  "when_false": "Set to false if the patient currently does not have a medically complicated condition such as insulin-requiring diabetes or uncontrolled high blood pressure.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a medically complicated condition such as insulin-requiring diabetes or uncontrolled high blood pressure.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_unable_to_provide_blood_or_24_hour_urine_sample_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unable to provide a venous blood or 24-hour urine sample.",
+  "when_true": "Set to true if the patient is currently unable to provide a venous blood or 24-hour urine sample.",
+  "when_false": "Set to false if the patient is not currently unable to provide a venous blood or 24-hour urine sample.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unable to provide a venous blood or 24-hour urine sample.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_unable_or_unwilling_to_consent_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unable or unwilling to give written informed consent.",
+  "when_true": "Set to true if the patient is currently unable or unwilling to give written informed consent.",
+  "when_false": "Set to false if the patient is not currently unable or unwilling to give written informed consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unable or unwilling to give written informed consent.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_allergy_to_cranberry_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of allergic reactions to cranberry products.",
+  "when_true": "Set to true if the patient has a history of allergic reactions to cranberry products.",
+  "when_false": "Set to false if the patient does not have a history of allergic reactions to cranberry products.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of allergic reactions to cranberry products.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_2020_21_influenza_vaccination_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has already received the 2020-21 seasonal influenza vaccine.",
+  "when_true": "Set to true if the patient has already received the 2020-21 seasonal influenza vaccine.",
+  "when_false": "Set to false if the patient does not have already received the 2020-21 seasonal influenza vaccine.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has already received the 2020-21 seasonal influenza vaccine.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

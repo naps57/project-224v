@@ -1,0 +1,90 @@
+[
+ {
+  "name": "patient_sex_is_female_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is female.",
+  "when_true": "Set to true if the patient is female.",
+  "when_false": "Set to false if the patient is not female.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is female.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_cervical_pathology_requiring_endocervical_curettage_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a cervical pathology requiring endocervical curettage.",
+  "when_true": "Set to true if the patient currently has a cervical pathology requiring endocervical curettage.",
+  "when_false": "Set to false if the patient currently does not have a cervical pathology requiring endocervical curettage.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a cervical pathology requiring endocervical curettage.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_atypical_glandular_cells_with_positive_hpv_test_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has atypical glandular cells (AGC) with a positive HPV test.",
+  "when_true": "Set to true if the patient currently has atypical glandular cells (AGC) with a positive HPV test.",
+  "when_false": "Set to false if the patient currently does not have atypical glandular cells (AGC) with a positive HPV test.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has atypical glandular cells (AGC) with a positive HPV test.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_asc_h_lsil_or_ascus_hpv_positive_smear_with_noncontributive_colposcopy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an ASC-H, LSIL or HPV-positive ASCUS smear with a non-contributive (type 3 transformation zone) colposcopy.",
+  "when_true": "Set to true if the patient currently has an ASC-H, LSIL or HPV-positive ASCUS smear with a non-contributive (type 3 transformation zone) colposcopy.",
+  "when_false": "Set to false if the patient currently does not have an ASC-H, LSIL or HPV-positive ASCUS smear with a non-contributive (type 3 transformation zone) colposcopy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an ASC-H, LSIL or HPV-positive ASCUS smear with a non-contributive (type 3 transformation zone) colposcopy.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when < 25"
+ },
+ {
+  "name": "patient_has_finding_of_cervical_stenosis_preventing_curette_insertion_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has complete or tight cervical stenosis preventing insertion of a curette.",
+  "when_true": "Set to true if the patient currently has complete or tight cervical stenosis preventing insertion of a curette.",
+  "when_false": "Set to false if the patient currently does not have complete or tight cervical stenosis preventing insertion of a curette.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has complete or tight cervical stenosis preventing insertion of a curette.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_vaginal_lesion_on_colposcopy_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a vaginal lesion on colposcopic examination.",
+  "when_true": "Set to true if the patient currently has a vaginal lesion on colposcopic examination.",
+  "when_false": "Set to false if the patient currently does not have a vaginal lesion on colposcopic examination.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a vaginal lesion on colposcopic examination.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

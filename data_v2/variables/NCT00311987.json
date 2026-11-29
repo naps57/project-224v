@@ -1,0 +1,178 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently lactating.",
+  "when_true": "Set to true if the patient is currently lactating.",
+  "when_false": "Set to false if the patient is not currently lactating.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently lactating.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_low_density_lipoprotein_cholesterol_above_ncep_goal_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has LDL cholesterol above the NCEP ATP III goal for their risk category.",
+  "when_true": "Set to true if the patient currently has LDL cholesterol above the NCEP ATP III goal for their risk category.",
+  "when_false": "Set to false if the patient currently does not have LDL cholesterol above the NCEP ATP III goal for their risk category.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has LDL cholesterol above the NCEP ATP III goal for their risk category.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_coronary_heart_disease_or_equivalent_risk_category_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently in the coronary heart disease or coronary heart disease equivalent risk category, with an LDL goal below 100 mg/dL.",
+  "when_true": "Set to true if the patient is currently in the coronary heart disease or coronary heart disease equivalent risk category, with an LDL goal below 100 mg/dL.",
+  "when_false": "Set to false if the patient is not currently in the coronary heart disease or coronary heart disease equivalent risk category, with an LDL goal below 100 mg/dL.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently in the coronary heart disease or coronary heart disease equivalent risk category, with an LDL goal below 100 mg/dL.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_low_density_lipoprotein_cholesterol_value_recorded_now_withunit_mg_per_dl",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current baseline LDL cholesterol in mg/dL.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current baseline LDL cholesterol in mg/dL is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current baseline LDL cholesterol in mg/dL if it is known and documented.",
+  "polarity": "criterion met when >= 100"
+ },
+ {
+  "name": "patient_triglyceride_value_recorded_now_withunit_mg_per_dl",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current baseline triglyceride level in mg/dL.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current baseline triglyceride level in mg/dL is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current baseline triglyceride level in mg/dL if it is known and documented.",
+  "polarity": "criterion met when >= 100"
+ },
+ {
+  "name": "patient_has_finding_of_thyroid_function_tests_normal_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has normal thyroid function tests (total T3, total T4 and TSH).",
+  "when_true": "Set to true if the patient currently has normal thyroid function tests (total T3, total T4 and TSH).",
+  "when_false": "Set to false if the patient currently does not have normal thyroid function tests (total T3, total T4 and TSH).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has normal thyroid function tests (total T3, total T4 and TSH).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_hemoglobin_a1c_value_recorded_now_withunit_percent",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current hemoglobin A1c in percent.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current hemoglobin A1c in percent is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current hemoglobin A1c in percent if it is known and documented.",
+  "polarity": "criterion met when < 8.5"
+ },
+ {
+  "name": "patient_has_diagnosis_of_diabetes_mellitus_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has diabetes mellitus.",
+  "when_true": "Set to true if the patient currently has diabetes mellitus.",
+  "when_false": "Set to false if the patient currently does not have diabetes mellitus.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has diabetes mellitus.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_on_stable_oral_hypoglycemic_or_insulin_regimen_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently on a stable oral hypoglycemic or insulin regimen.",
+  "when_true": "Set to true if the patient is currently on a stable oral hypoglycemic or insulin regimen.",
+  "when_false": "Set to false if the patient is not currently on a stable oral hypoglycemic or insulin regimen.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently on a stable oral hypoglycemic or insulin regimen.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_taking_lipid_modifying_agent_now@@stable_including_statin_for_at_least_2_weeks",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has been on stable lipid modification pharmacotherapy including a statin for at least 2 weeks.",
+  "when_true": "Set to true if the patient has been on stable lipid modification pharmacotherapy including a statin for at least 2 weeks.",
+  "when_false": "Set to false if the patient does not have been on stable lipid modification pharmacotherapy including a statin for at least 2 weeks.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has been on stable lipid modification pharmacotherapy including a statin for at least 2 weeks.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_taking_statin_now@@at_least_half_maximal_dose",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking at least half of the maximal statin dose.",
+  "when_true": "Set to true if the patient is currently taking at least half of the maximal statin dose.",
+  "when_false": "Set to false if the patient is not currently taking at least half of the maximal statin dose.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking at least half of the maximal statin dose.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_intolerance_to_statin_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has statin intolerance that prevents reaching those doses.",
+  "when_true": "Set to true if the patient currently has statin intolerance that prevents reaching those doses.",
+  "when_false": "Set to false if the patient currently does not have statin intolerance that prevents reaching those doses.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has statin intolerance that prevents reaching those doses.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_taking_lipid_modifying_agent_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking lipid modification pharmacotherapy.",
+  "when_true": "Set to true if the patient is currently taking lipid modification pharmacotherapy.",
+  "when_false": "Set to false if the patient is not currently taking lipid modification pharmacotherapy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking lipid modification pharmacotherapy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_taking_statin_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has is taking statin now.",
+  "when_true": "Set to true if the patient has is taking statin now.",
+  "when_false": "Set to false if the patient does not have is taking statin now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has is taking statin now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

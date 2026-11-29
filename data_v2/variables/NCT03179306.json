@@ -1,0 +1,13 @@
+[
+ {
+  "name": "patient_has_deidentified_images_and_data_in_nci_cervical_studies_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has de-identified cervical images and clinical data in the NCI studies.",
+  "when_true": "Set to true if the patient has de-identified cervical images and clinical data in the NCI studies.",
+  "when_false": "Set to false if the patient does not have de-identified cervical images and clinical data in the NCI studies.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has de-identified cervical images and clinical data in the NCI studies.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ }
+]

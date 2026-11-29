@@ -1,0 +1,101 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's age at screening in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's age at screening in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's age at screening in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently meets DSM-5 criteria for major depressive disorder (single or recurrent episode) confirmed by MINI 7.0.2.",
+  "when_true": "Set to true if the patient currently meets DSM-5 criteria for major depressive disorder (single or recurrent episode) confirmed by MINI 7.0.2.",
+  "when_false": "Set to false if the patient currently does not meet DSM-5 criteria for major depressive disorder (single or recurrent episode) confirmed by MINI 7.0.2.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently meets DSM-5 criteria for major depressive disorder (single or recurrent episode) confirmed by MINI 7.0.2.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now@@single_episode",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a single-episode major depressive disorder.",
+  "when_true": "Set to true if the patient currently has a single-episode major depressive disorder.",
+  "when_false": "Set to false if the patient currently does not have a single-episode major depressive disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a single-episode major depressive disorder.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_major_depressive_episode_duration_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's duration of the current depressive episode in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's duration of the current depressive episode in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's duration of the current depressive episode in months if it is known and documented.",
+  "polarity": "criterion met when >= 3"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplastic_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a diagnosed malignant neoplasm (ICD-10 C00-C97).",
+  "when_true": "Set to true if the patient currently has a diagnosed malignant neoplasm (ICD-10 C00-C97).",
+  "when_false": "Set to false if the patient currently does not have a diagnosed malignant neoplasm (ICD-10 C00-C97).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a diagnosed malignant neoplasm (ICD-10 C00-C97).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_hamilton_depression_rating_scale_17_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's HAM-D17 score at screening and baseline.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's HAM-D17 score at screening and baseline is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's HAM-D17 score at screening and baseline if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_is_taking_antidepressant_antipsychotic_or_medical_cannabis_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking antidepressant or antipsychotic medication or medical cannabis.",
+  "when_true": "Set to true if the patient is currently taking antidepressant or antipsychotic medication or medical cannabis.",
+  "when_false": "Set to false if the patient is not currently taking antidepressant or antipsychotic medication or medical cannabis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking antidepressant or antipsychotic medication or medical cannabis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_able_to_complete_assessments_and_visits_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently able to complete all assessments unassisted and attend all study visits.",
+  "when_true": "Set to true if the patient is currently able to complete all assessments unassisted and attend all study visits.",
+  "when_false": "Set to false if the patient is not currently able to complete all assessments unassisted and attend all study visits.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently able to complete all assessments unassisted and attend all study visits.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_capacity_to_consent_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has capacity to consent.",
+  "when_true": "Set to true if the patient currently has capacity to consent.",
+  "when_false": "Set to false if the patient currently does not have capacity to consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has capacity to consent.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ }
+]

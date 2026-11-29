@@ -1,0 +1,13 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_mastocytosis_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has mastocytosis (systemic or cutaneous, any subtype).",
+  "when_true": "Set to true if the patient currently has mastocytosis (systemic or cutaneous, any subtype).",
+  "when_false": "Set to false if the patient currently does not have mastocytosis (systemic or cutaneous, any subtype).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has mastocytosis (systemic or cutaneous, any subtype).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ }
+]

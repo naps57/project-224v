@@ -1,0 +1,200 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a diagnosis of Parkinson's disease (including juvenile parkinsonism).",
+  "when_true": "Set to true if the patient currently has a diagnosis of Parkinson's disease (including juvenile parkinsonism).",
+  "when_false": "Set to false if the patient currently does not have a diagnosis of Parkinson's disease (including juvenile parkinsonism).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a diagnosis of Parkinson's disease (including juvenile parkinsonism).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 20"
+ },
+ {
+  "name": "patient_has_finding_of_psychiatric_symptom_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has psychiatric symptoms such as confusion, hallucination, delusion, excitement, delirium or abnormal behaviour.",
+  "when_true": "Set to true if the patient currently has psychiatric symptoms such as confusion, hallucination, delusion, excitement, delirium or abnormal behaviour.",
+  "when_false": "Set to false if the patient currently does not have psychiatric symptoms such as confusion, hallucination, delusion, excitement, delirium or abnormal behaviour.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has psychiatric symptoms such as confusion, hallucination, delusion, excitement, delirium or abnormal behaviour.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_symptomatic_orthostatic_hypotension_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has subjective symptoms from orthostatic hypotension.",
+  "when_true": "Set to true if the patient currently has subjective symptoms from orthostatic hypotension.",
+  "when_false": "Set to false if the patient currently does not have subjective symptoms from orthostatic hypotension.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has subjective symptoms from orthostatic hypotension.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current systolic blood pressure in mmHg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current systolic blood pressure in mmHg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current systolic blood pressure in mmHg if it is known and documented.",
+  "polarity": "criterion met when < 100"
+ },
+ {
+  "name": "patient_has_diagnosis_of_heart_disease_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe cardiac disease.",
+  "when_true": "Set to true if the patient currently has severe cardiac disease.",
+  "when_false": "Set to false if the patient currently does not have severe cardiac disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe cardiac disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_kidney_disease_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe renal disease.",
+  "when_true": "Set to true if the patient currently has severe renal disease.",
+  "when_false": "Set to false if the patient currently does not have severe renal disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe renal disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_liver_disease_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe hepatic disease.",
+  "when_true": "Set to true if the patient currently has severe hepatic disease.",
+  "when_false": "Set to false if the patient currently does not have severe hepatic disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe hepatic disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_epilepsy_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a current or past history of epilepsy.",
+  "when_true": "Set to true if the patient has a current or past history of epilepsy.",
+  "when_false": "Set to false if the patient does not have a current or past history of epilepsy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a current or past history of epilepsy.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_possibly_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is possibly pregnant.",
+  "when_true": "Set to true if the patient is possibly pregnant.",
+  "when_false": "Set to false if the patient is not possibly pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is possibly pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently lactating.",
+  "when_true": "Set to true if the patient is currently lactating.",
+  "when_false": "Set to false if the patient is not currently lactating.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently lactating.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_administration_of_investigational_product_inthepast6months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has received another investigational product in the past 6 months, or is receiving one now.",
+  "when_true": "Set to true if the patient has received another investigational product in the past 6 months, or is receiving one now.",
+  "when_false": "Set to false if the patient does not have received another investigational product in the past 6 months, or is receiving one now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received another investigational product in the past 6 months, or is receiving one now.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_incompetent_to_give_consent_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently judged incompetent to give consent.",
+  "when_true": "Set to true if the patient is currently judged incompetent to give consent.",
+  "when_false": "Set to false if the patient is not currently judged incompetent to give consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently judged incompetent to give consent.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_judged_ineligible_by_investigator_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently judged ineligible by the investigator.",
+  "when_true": "Set to true if the patient is currently judged ineligible by the investigator.",
+  "when_false": "Set to false if the patient is not currently judged ineligible by the investigator.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently judged ineligible by the investigator.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_heart_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of heart disease now.",
+  "when_true": "Set to true if the patient has has diagnosis of heart disease now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of heart disease now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of heart disease now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_kidney_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of kidney disease now.",
+  "when_true": "Set to true if the patient has has diagnosis of kidney disease now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of kidney disease now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of kidney disease now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_liver_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of liver disease now.",
+  "when_true": "Set to true if the patient has has diagnosis of liver disease now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of liver disease now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of liver disease now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "name": "patient_has_undergone_deep_brain_stimulation_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has been treated with a deep brain stimulation system.",
+  "when_true": "Set to true if the patient has been treated with a deep brain stimulation system.",
+  "when_false": "Set to false if the patient does not have been treated with a deep brain stimulation system.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has been treated with a deep brain stimulation system.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_eligible_for_deep_brain_stimulation_implantation_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently eligible for implantation of a deep brain stimulation system.",
+  "when_true": "Set to true if the patient is currently eligible for implantation of a deep brain stimulation system.",
+  "when_false": "Set to false if the patient is not currently eligible for implantation of a deep brain stimulation system.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently eligible for implantation of a deep brain stimulation system.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

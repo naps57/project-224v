@@ -1,0 +1,79 @@
+[
+ {
+  "name": "patient_has_finding_of_bethesda_category_iii_thyroid_cytology_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient had a preoperative thyroid FNA cytology diagnosis of Bethesda category III (AUS/FLUS).",
+  "when_true": "Set to true if the patient had a preoperative thyroid FNA cytology diagnosis of Bethesda category III (AUS/FLUS).",
+  "when_false": "Set to false if the patient did not have a preoperative thyroid FNA cytology diagnosis of Bethesda category III (AUS/FLUS).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient had a preoperative thyroid FNA cytology diagnosis of Bethesda category III (AUS/FLUS).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplasm_of_thyroid_gland_now@@pathologically_confirmed_after_surgery",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has thyroid malignancy pathologically confirmed after surgery.",
+  "when_true": "Set to true if the patient has thyroid malignancy pathologically confirmed after surgery.",
+  "when_false": "Set to false if the patient does not have thyroid malignancy pathologically confirmed after surgery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has thyroid malignancy pathologically confirmed after surgery.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplasm_of_thyroid_gland_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has thyroid malignancy.",
+  "when_true": "Set to true if the patient has thyroid malignancy.",
+  "when_false": "Set to false if the patient does not have thyroid malignancy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has thyroid malignancy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_other_thyroid_carcinoma_or_lymphoma_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has pathologically confirmed follicular, medullary or undifferentiated spindle cell thyroid carcinoma, or thyroid lymphoma.",
+  "when_true": "Set to true if the patient has pathologically confirmed follicular, medullary or undifferentiated spindle cell thyroid carcinoma, or thyroid lymphoma.",
+  "when_false": "Set to false if the patient does not have pathologically confirmed follicular, medullary or undifferentiated spindle cell thyroid carcinoma, or thyroid lymphoma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has pathologically confirmed follicular, medullary or undifferentiated spindle cell thyroid carcinoma, or thyroid lymphoma.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_mental_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a mental disorder.",
+  "when_true": "Set to true if the patient currently has a mental disorder.",
+  "when_false": "Set to false if the patient currently does not have a mental disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a mental disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_incomplete_clinical_data_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has incomplete clinical data.",
+  "when_true": "Set to true if the patient has incomplete clinical data.",
+  "when_false": "Set to false if the patient does not have incomplete clinical data.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has incomplete clinical data.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

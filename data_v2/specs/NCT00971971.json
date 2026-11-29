@@ -1,0 +1,18 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_acute_kidney_injury_now": "currently has acute renal failure",
+  "patient_has_diagnosis_of_acute_kidney_injury_now@@requires_dialysis": "currently has acute renal failure that needs dialysis",
+  "patient_baseline_serum_creatinine_value_recorded_withunit_mg_per_dl": ["Real", "baseline serum creatinine before the acute illness in mg/dL"],
+  "patient_has_undergone_transplantation_of_kidney_inthehistory": "has had a kidney transplant",
+  "patient_is_unlikely_to_survive_now": "is currently unlikely to survive",
+  "patient_has_declined_authorization_to_participate_now": "has declined authorization to participate in the study"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_acute_kidney_injury_now@@requires_dialysis"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (> patient_baseline_serum_creatinine_value_recorded_withunit_mg_per_dl 3.0))"]]},
+  {"c": [["O", "(not patient_has_undergone_transplantation_of_kidney_inthehistory)"]]},
+  {"c": [["O", "(not patient_is_unlikely_to_survive_now)"]]},
+  {"c": [["C", "(not patient_has_declined_authorization_to_participate_now)"]]}
+ ]}

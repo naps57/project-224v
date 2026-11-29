@@ -1,0 +1,32 @@
+{"cohorts": [],
+ "vars": {
+  "patient_is_preterm_infant_now": "is a live-born preterm infant",
+  "patient_gestational_age_at_birth_value_recorded_withunit_weeks": ["Real", "gestational age at birth in weeks"],
+  "patient_requires_thermoregulatory_support_now": "currently requires thermoregulatory support",
+  "patient_is_able_to_take_feeds_now": "is currently able to take feeds",
+  "patient_is_presumed_able_to_take_oral_feeds_inthefuture": "is presumed to be able to take oral feeds in the future",
+  "patient_is_unable_to_have_enteral_feeds_inthefuture": "will not be able to have enteral feeds",
+  "patient_has_diagnosis_of_disorder_of_endocrine_system_now": "currently has an endocrine disease",
+  "patient_has_finding_of_congenital_anomaly_now": "currently has a congenital anomaly",
+  "patient_has_finding_of_intraventricular_hemorrhage_grade_3_or_4_now": "currently has grade 3 or 4 intraventricular hemorrhage",
+  "patient_has_finding_of_neurologic_disability_now@@severe": "currently has another severe neurologic disability",
+  "patient_requires_long_term_sedation_now": "currently requires long-term sedation",
+  "patient_has_died_within_7_days_of_birth": "died within 7 days of birth"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_is_preterm_infant_now"], ["O", "(and (>= patient_gestational_age_at_birth_value_recorded_withunit_weeks 26.0) (< patient_gestational_age_at_birth_value_recorded_withunit_weeks 35.0))"]]},
+  {"c": [["O", "patient_requires_thermoregulatory_support_now"]]},
+  {"c": [["O", "patient_is_able_to_take_feeds_now"]]},
+  {"c": [["O", "patient_is_presumed_able_to_take_oral_feeds_inthefuture"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (< patient_gestational_age_at_birth_value_recorded_withunit_weeks 26.0))"]]},
+  {"c": [["O", "(not (>= patient_gestational_age_at_birth_value_recorded_withunit_weeks 35.0))"]]},
+  {"c": [["O", "(not (not patient_requires_thermoregulatory_support_now))"]]},
+  {"c": [["O", "(not patient_is_unable_to_have_enteral_feeds_inthefuture)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_disorder_of_endocrine_system_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_congenital_anomaly_now)"]]},
+  {"c": [["O", "(not (or patient_has_finding_of_intraventricular_hemorrhage_grade_3_or_4_now patient_has_finding_of_neurologic_disability_now@@severe))"]]},
+  {"c": [["O", "(not patient_requires_long_term_sedation_now)"]]},
+  {"c": [["O", "(not patient_has_died_within_7_days_of_birth)"]]}
+ ]}

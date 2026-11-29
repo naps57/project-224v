@@ -1,0 +1,134 @@
+[
+ {
+  "name": "patient_sex_is_female_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is female.",
+  "when_true": "Set to true if the patient is female.",
+  "when_false": "Set to false if the patient is not female.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is female.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's age at the first vaccine dose in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's age at the first vaccine dose in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's age at the first vaccine dose in years if it is known and documented.",
+  "polarity": "criterion met when >= 25"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently breastfeeding.",
+  "when_true": "Set to true if the patient is currently breastfeeding.",
+  "when_false": "Set to false if the patient is not currently breastfeeding.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently breastfeeding.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_time_since_pregnancy_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's time since the end of the last pregnancy in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's time since the end of the last pregnancy in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's time since the end of the last pregnancy in months if it is known and documented.",
+  "polarity": "criterion met when < 3"
+ },
+ {
+  "name": "patient_is_planning_pregnancy_or_stopping_contraception_inthefuture12months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient plans to become pregnant or stop contraception during the first 12 months of the study.",
+  "when_true": "Set to true if the patient plans to become pregnant or stop contraception during the first 12 months of the study.",
+  "when_false": "Set to false if the patient does not plan to become pregnant or stop contraception during the first 12 months of the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient plans to become pregnant or stop contraception during the first 12 months of the study.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_allergy_to_vaccine_component_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of allergic disease or reactions likely to be made worse by a vaccine component.",
+  "when_true": "Set to true if the patient has a history of allergic disease or reactions likely to be made worse by a vaccine component.",
+  "when_false": "Set to false if the patient does not have a history of allergic disease or reactions likely to be made worse by a vaccine component.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of allergic disease or reactions likely to be made worse by a vaccine component.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_life_threatening_medical_condition_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has another medical condition that could endanger their life during the study.",
+  "when_true": "Set to true if the patient currently has another medical condition that could endanger their life during the study.",
+  "when_false": "Set to false if the patient currently does not have another medical condition that could endanger their life during the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another medical condition that could endanger their life during the study.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_administration_of_investigational_product_inthepast30days",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has used an investigational or non-registered drug or vaccine in the past 30 days.",
+  "when_true": "Set to true if the patient has used an investigational or non-registered drug or vaccine in the past 30 days.",
+  "when_false": "Set to false if the patient does not have used an investigational or non-registered drug or vaccine in the past 30 days.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has used an investigational or non-registered drug or vaccine in the past 30 days.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_hpv_vaccination_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has been vaccinated against human papillomavirus.",
+  "when_true": "Set to true if the patient has been vaccinated against human papillomavirus.",
+  "when_false": "Set to false if the patient does not have been vaccinated against human papillomavirus.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has been vaccinated against human papillomavirus.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplasm_of_cervix_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of cervical cancer.",
+  "when_true": "Set to true if the patient has a history of cervical cancer.",
+  "when_false": "Set to false if the patient does not have a history of cervical cancer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of cervical cancer.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_hysterectomy_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had a hysterectomy.",
+  "when_true": "Set to true if the patient has had a hysterectomy.",
+  "when_false": "Set to false if the patient does not have had a hysterectomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had a hysterectomy.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

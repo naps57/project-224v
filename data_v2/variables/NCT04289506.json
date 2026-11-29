@@ -1,0 +1,189 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_was_admitted_within_72_hours_of_sepsis_symptom_onset_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient was admitted to hospital within 72 hours of symptom onset and signs of sepsis.",
+  "when_true": "Set to true if the patient was admitted to hospital within 72 hours of symptom onset and signs of sepsis.",
+  "when_false": "Set to false if the patient was not admitted to hospital within 72 hours of symptom onset and signs of sepsis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient was admitted to hospital within 72 hours of symptom onset and signs of sepsis.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_sepsis_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has sepsis (defined focus of infection and SOFA above 2 with an organ subscore of 2).",
+  "when_true": "Set to true if the patient currently has sepsis (defined focus of infection and SOFA above 2 with an organ subscore of 2).",
+  "when_false": "Set to false if the patient currently does not have sepsis (defined focus of infection and SOFA above 2 with an organ subscore of 2).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has sepsis (defined focus of infection and SOFA above 2 with an organ subscore of 2).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_defined_focus_of_infection_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a defined focus of infection (organism grown from blood or a sterile site, or an abscess or infected tissue).",
+  "when_true": "Set to true if the patient currently has a defined focus of infection (organism grown from blood or a sterile site, or an abscess or infected tissue).",
+  "when_false": "Set to false if the patient currently does not have a defined focus of infection (organism grown from blood or a sterile site, or an abscess or infected tissue).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a defined focus of infection (organism grown from blood or a sterile site, or an abscess or infected tissue).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_sofa_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current SOFA score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current SOFA score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current SOFA score if it is known and documented.",
+  "polarity": "criterion met when > 2"
+ },
+ {
+  "name": "patient_has_finding_of_organ_specific_sofa_subscore_of_2_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has at least one organ-specific SOFA subscore of 2.",
+  "when_true": "Set to true if the patient currently has at least one organ-specific SOFA subscore of 2.",
+  "when_false": "Set to false if the patient currently does not have at least one organ-specific SOFA subscore of 2.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has at least one organ-specific SOFA subscore of 2.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_admitted_to_icu_after_cardiac_arrest_trauma_or_pancreatitis_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently admitted to the ICU after out-of-hospital cardiac arrest, major trauma (ISS above 12) or pancreatitis.",
+  "when_true": "Set to true if the patient is currently admitted to the ICU after out-of-hospital cardiac arrest, major trauma (ISS above 12) or pancreatitis.",
+  "when_false": "Set to false if the patient is not currently admitted to the ICU after out-of-hospital cardiac arrest, major trauma (ISS above 12) or pancreatitis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently admitted to the ICU after out-of-hospital cardiac arrest, major trauma (ISS above 12) or pancreatitis.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_taking_antibiotic_for_infection_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently receiving antibiotics for known or suspected infection.",
+  "when_true": "Set to true if the patient is currently receiving antibiotics for known or suspected infection.",
+  "when_false": "Set to false if the patient is not currently receiving antibiotics for known or suspected infection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently receiving antibiotics for known or suspected infection.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_immunomodulating_therapy_inthepast6months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has been on immune-modulating therapy (e.g., methotrexate, prednisolone above 5 mg/day or other immunosuppressants) in the past 6 months.",
+  "when_true": "Set to true if the patient has been on immune-modulating therapy (e.g., methotrexate, prednisolone above 5 mg/day or other immunosuppressants) in the past 6 months.",
+  "when_false": "Set to false if the patient does not have been on immune-modulating therapy (e.g., methotrexate, prednisolone above 5 mg/day or other immunosuppressants) in the past 6 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has been on immune-modulating therapy (e.g., methotrexate, prednisolone above 5 mg/day or other immunosuppressants) in the past 6 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_acquired_cellular_immune_deficiency_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has acquired cellular immune deficiency such as active HIV or AIDS.",
+  "when_true": "Set to true if the patient currently has acquired cellular immune deficiency such as active HIV or AIDS.",
+  "when_false": "Set to false if the patient currently does not have acquired cellular immune deficiency such as active HIV or AIDS.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has acquired cellular immune deficiency such as active HIV or AIDS.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_blood_borne_viral_infection_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a blood-borne viral infection such as hepatitis B or C.",
+  "when_true": "Set to true if the patient currently has a blood-borne viral infection such as hepatitis B or C.",
+  "when_false": "Set to false if the patient currently does not have a blood-borne viral infection such as hepatitis B or C.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a blood-borne viral infection such as hepatitis B or C.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hematologic_malignancy_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of a hematological malignancy.",
+  "when_true": "Set to true if the patient has a history of a hematological malignancy.",
+  "when_false": "Set to false if the patient does not have a history of a hematological malignancy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of a hematological malignancy.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_undergoing_chronic_hemodialysis_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently on chronic hemodialysis.",
+  "when_true": "Set to true if the patient is currently on chronic hemodialysis.",
+  "when_false": "Set to false if the patient is not currently on chronic hemodialysis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently on chronic hemodialysis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_solid_organ_transplant_recipient_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is a solid organ transplant recipient.",
+  "when_true": "Set to true if the patient is a solid organ transplant recipient.",
+  "when_false": "Set to false if the patient is not a solid organ transplant recipient.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is a solid organ transplant recipient.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_cirrhosis_of_liver_now@@proven",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has biopsy, imaging or endoscopy proven liver cirrhosis.",
+  "when_true": "Set to true if the patient currently has biopsy, imaging or endoscopy proven liver cirrhosis.",
+  "when_false": "Set to false if the patient currently does not have biopsy, imaging or endoscopy proven liver cirrhosis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has biopsy, imaging or endoscopy proven liver cirrhosis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_not_expected_to_survive_90_days_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently not expected to survive beyond 90 days because of underlying disease.",
+  "when_true": "Set to true if the patient is currently not expected to survive beyond 90 days because of underlying disease.",
+  "when_false": "Set to false if the patient is not currently not expected to survive beyond 90 days because of underlying disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently not expected to survive beyond 90 days because of underlying disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_cirrhosis_of_liver_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of cirrhosis of liver now.",
+  "when_true": "Set to true if the patient has has diagnosis of cirrhosis of liver now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of cirrhosis of liver now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of cirrhosis of liver now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

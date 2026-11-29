@@ -1,0 +1,189 @@
+[
+ {
+  "name": "patient_has_finding_of_healthy_now@@medically",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently medically healthy apart from depression.",
+  "when_true": "Set to true if the patient is currently medically healthy apart from depression.",
+  "when_false": "Set to false if the patient is not currently medically healthy apart from depression.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently medically healthy apart from depression.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now@@primary_without_psychotic_features",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a primary diagnosis of major depressive disorder without psychotic features.",
+  "when_true": "Set to true if the patient currently has a primary diagnosis of major depressive disorder without psychotic features.",
+  "when_false": "Set to false if the patient currently does not have a primary diagnosis of major depressive disorder without psychotic features.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a primary diagnosis of major depressive disorder without psychotic features.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_undergoing_antidepressant_therapy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently receiving antidepressant therapy.",
+  "when_true": "Set to true if the patient is currently receiving antidepressant therapy.",
+  "when_false": "Set to false if the patient is not currently receiving antidepressant therapy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently receiving antidepressant therapy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_major_depressive_episode_duration_value_recorded_now_withunit_weeks",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's duration of the current major depressive episode in weeks.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's duration of the current major depressive episode in weeks is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's duration of the current major depressive episode in weeks if it is known and documented.",
+  "polarity": "criterion met when >= 8"
+ },
+ {
+  "name": "patient_has_finding_of_inadequate_response_to_antidepressant_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an inadequate response to antidepressant treatment in this episode.",
+  "when_true": "Set to true if the patient currently has an inadequate response to antidepressant treatment in this episode.",
+  "when_false": "Set to false if the patient currently does not have an inadequate response to antidepressant treatment in this episode.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an inadequate response to antidepressant treatment in this episode.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has major depressive disorder.",
+  "when_true": "Set to true if the patient currently has major depressive disorder.",
+  "when_false": "Set to false if the patient currently does not have major depressive disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has major depressive disorder.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_healthy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of healthy now.",
+  "when_true": "Set to true if the patient has has finding of healthy now.",
+  "when_false": "Set to false if the patient does not have has finding of healthy now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of healthy now.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_mental_disorder_now@@other_than_major_depressive_disorder",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has another psychiatric disorder.",
+  "when_true": "Set to true if the patient currently has another psychiatric disorder.",
+  "when_false": "Set to false if the patient currently does not have another psychiatric disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another psychiatric disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_using_tobacco_product_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently uses tobacco products.",
+  "when_true": "Set to true if the patient currently uses tobacco products.",
+  "when_false": "Set to false if the patient currently does not use tobacco products.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently uses tobacco products.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_alcohol_abuse_or_dependence_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has alcohol abuse or dependence.",
+  "when_true": "Set to true if the patient currently has alcohol abuse or dependence.",
+  "when_false": "Set to false if the patient currently does not have alcohol abuse or dependence.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has alcohol abuse or dependence.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_substance_abuse_or_dependence_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has substance abuse or dependence.",
+  "when_true": "Set to true if the patient currently has substance abuse or dependence.",
+  "when_false": "Set to false if the patient currently does not have substance abuse or dependence.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has substance abuse or dependence.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_monoamine_oxidase_inhibitor_inthepast10weeks",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has taken a monoamine oxidase inhibitor in the past 10 weeks.",
+  "when_true": "Set to true if the patient has taken a monoamine oxidase inhibitor in the past 10 weeks.",
+  "when_false": "Set to false if the patient does not have taken a monoamine oxidase inhibitor in the past 10 weeks.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has taken a monoamine oxidase inhibitor in the past 10 weeks.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently breastfeeding.",
+  "when_true": "Set to true if the patient is currently breastfeeding.",
+  "when_false": "Set to false if the patient is not currently breastfeeding.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently breastfeeding.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_clinically_significant_abnormality_on_tests_or_examination_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has clinically significant abnormalities on laboratory tests, ECG, or physical or neurologic examination.",
+  "when_true": "Set to true if the patient currently has clinically significant abnormalities on laboratory tests, ECG, or physical or neurologic examination.",
+  "when_false": "Set to false if the patient currently does not have clinically significant abnormalities on laboratory tests, ECG, or physical or neurologic examination.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has clinically significant abnormalities on laboratory tests, ECG, or physical or neurologic examination.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_mental_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of mental disorder now.",
+  "when_true": "Set to true if the patient has has diagnosis of mental disorder now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of mental disorder now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of mental disorder now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

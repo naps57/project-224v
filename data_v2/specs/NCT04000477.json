@@ -1,0 +1,23 @@
+{"cohorts": [],
+ "vars": {
+  "patient_sex_is_female_now": "is female",
+  "patient_has_finding_of_cervical_pathology_requiring_endocervical_curettage_now": "currently has a cervical pathology requiring endocervical curettage",
+  "patient_has_finding_of_atypical_glandular_cells_with_positive_hpv_test_now": "currently has atypical glandular cells (AGC) with a positive HPV test",
+  "patient_has_finding_of_asc_h_lsil_or_ascus_hpv_positive_smear_with_noncontributive_colposcopy_now": "currently has an ASC-H, LSIL or HPV-positive ASCUS smear with a non-contributive (type 3 transformation zone) colposcopy",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_finding_of_cervical_stenosis_preventing_curette_insertion_now": "currently has complete or tight cervical stenosis preventing insertion of a curette",
+  "patient_has_finding_of_vaginal_lesion_on_colposcopy_now": "currently has a vaginal lesion on colposcopic examination"
+ },
+ "inclusion": [
+  {"aux": ["(=> (or patient_has_finding_of_atypical_glandular_cells_with_positive_hpv_test_now patient_has_finding_of_asc_h_lsil_or_ascus_hpv_positive_smear_with_noncontributive_colposcopy_now) patient_has_finding_of_cervical_pathology_requiring_endocervical_curettage_now)"],
+   "c": [["O", "patient_sex_is_female_now"], ["P", "patient_has_finding_of_cervical_pathology_requiring_endocervical_curettage_now"]]},
+  {"c": [["O", "(or patient_has_finding_of_atypical_glandular_cells_with_positive_hpv_test_now patient_has_finding_of_asc_h_lsil_or_ascus_hpv_positive_smear_with_noncontributive_colposcopy_now)"]]},
+  {"c": [["O", "true"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_is_pregnant_now)"]]},
+  {"c": [["O", "(not (or (< patient_age_value_recorded_now_in_years 25.0) (> patient_age_value_recorded_now_in_years 65.0)))"]]},
+  {"c": [["O", "(not patient_has_finding_of_cervical_stenosis_preventing_curette_insertion_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_vaginal_lesion_on_colposcopy_now)"]]}
+ ]}

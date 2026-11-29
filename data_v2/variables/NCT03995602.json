@@ -1,0 +1,222 @@
+[
+ {
+  "name": "patient_has_finding_of_healthy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently healthy.",
+  "when_true": "Set to true if the patient is currently healthy.",
+  "when_false": "Set to false if the patient is not currently healthy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently healthy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_is_able_to_understand_study_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently able to understand the nature of the study.",
+  "when_true": "Set to true if the patient is currently able to understand the nature of the study.",
+  "when_false": "Set to false if the patient is not currently able to understand the nature of the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently able to understand the nature of the study.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of cardiovascular disease (coronary, cerebrovascular or peripheral artery disease).",
+  "when_true": "Set to true if the patient has a history of cardiovascular disease (coronary, cerebrovascular or peripheral artery disease).",
+  "when_false": "Set to false if the patient does not have a history of cardiovascular disease (coronary, cerebrovascular or peripheral artery disease).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of cardiovascular disease (coronary, cerebrovascular or peripheral artery disease).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current systolic blood pressure in mmHg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current systolic blood pressure in mmHg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current systolic blood pressure in mmHg if it is known and documented.",
+  "polarity": "criterion met when >= 140"
+ },
+ {
+  "name": "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current body mass index in kg/m2.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current body mass index in kg/m2 is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current body mass index in kg/m2 if it is known and documented.",
+  "polarity": "criterion met when >= 30"
+ },
+ {
+  "name": "patient_has_diagnosis_of_diabetes_mellitus_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of diabetes mellitus.",
+  "when_true": "Set to true if the patient has a history of diabetes mellitus.",
+  "when_false": "Set to false if the patient does not have a history of diabetes mellitus.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of diabetes mellitus.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_metabolic_syndrome_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of metabolic syndrome.",
+  "when_true": "Set to true if the patient has a history of metabolic syndrome.",
+  "when_false": "Set to false if the patient does not have a history of metabolic syndrome.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of metabolic syndrome.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_end_stage_renal_disease_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of terminal renal failure.",
+  "when_true": "Set to true if the patient has a history of terminal renal failure.",
+  "when_false": "Set to false if the patient does not have a history of terminal renal failure.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of terminal renal failure.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplastic_disease_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of malignancy.",
+  "when_true": "Set to true if the patient has a history of malignancy.",
+  "when_false": "Set to false if the patient does not have a history of malignancy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of malignancy.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_heart_rate_value_recorded_now_withunit_beats_per_minute",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current resting heart rate in beats per minute.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current resting heart rate in beats per minute is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current resting heart rate in beats per minute if it is known and documented.",
+  "polarity": "criterion met when < 60"
+ },
+ {
+  "name": "patient_has_allergy_to_dragon_fruit_or_cactus_pear_or_significant_food_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an allergy to dragon fruit, cactus pear or another significant food.",
+  "when_true": "Set to true if the patient currently has an allergy to dragon fruit, cactus pear or another significant food.",
+  "when_false": "Set to false if the patient currently does not have an allergy to dragon fruit, cactus pear or another significant food.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an allergy to dragon fruit, cactus pear or another significant food.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_cardiovascular_affecting_medication_or_supplement_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking medication affecting the cardiovascular system or vitamin/dietary supplements.",
+  "when_true": "Set to true if the patient is currently taking medication affecting the cardiovascular system or vitamin/dietary supplements.",
+  "when_false": "Set to false if the patient is not currently taking medication affecting the cardiovascular system or vitamin/dietary supplements.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking medication affecting the cardiovascular system or vitamin/dietary supplements.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_weight_loss_value_recorded_inthepast6months_withunit_percent",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's weight lost in the past 6 months as a percentage of body weight.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's weight lost in the past 6 months as a percentage of body weight is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's weight lost in the past 6 months as a percentage of body weight if it is known and documented.",
+  "polarity": "criterion met when > 10"
+ },
+ {
+  "name": "patient_is_on_diet_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently on a diet.",
+  "when_true": "Set to true if the patient is currently on a diet.",
+  "when_false": "Set to false if the patient is not currently on a diet.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently on a diet.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_participated_in_another_study_inthepast1months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has taken part in another study in the past month.",
+  "when_true": "Set to true if the patient has taken part in another study in the past month.",
+  "when_false": "Set to false if the patient does not have taken part in another study in the past month.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has taken part in another study in the past month.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_smoker_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently smokes.",
+  "when_true": "Set to true if the patient currently smokes.",
+  "when_false": "Set to false if the patient currently does not smoke.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently smokes.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_planning_pregnancy_inthefuture6months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient plans to become pregnant in the next 6 months.",
+  "when_true": "Set to true if the patient plans to become pregnant in the next 6 months.",
+  "when_false": "Set to false if the patient does not plan to become pregnant in the next 6 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient plans to become pregnant in the next 6 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_condition_posing_unacceptable_risk_per_investigator_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a condition the investigator judges would put them at unacceptable risk or prevent understanding or compliance.",
+  "when_true": "Set to true if the patient currently has a condition the investigator judges would put them at unacceptable risk or prevent understanding or compliance.",
+  "when_false": "Set to false if the patient currently does not have a condition the investigator judges would put them at unacceptable risk or prevent understanding or compliance.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a condition the investigator judges would put them at unacceptable risk or prevent understanding or compliance.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

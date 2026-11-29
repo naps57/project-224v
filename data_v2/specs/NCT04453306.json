@@ -1,0 +1,26 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_diagnosis_of_polycystic_ovary_syndrome_now": "currently meets diagnostic criteria for polycystic ovary syndrome",
+  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": ["Real", "current body mass index in kg/m2"],
+  "patient_has_diagnosis_of_hypertensive_disorder_now": "currently has hypertension",
+  "patient_has_diagnosis_of_type_2_diabetes_mellitus_now": "currently has type 2 diabetes",
+  "patient_has_diagnosis_of_dyslipidemia_now": "currently has dyslipidemia",
+  "patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg": ["Real", "current systolic blood pressure in mmHg"],
+  "patient_diastolic_blood_pressure_value_recorded_now_withunit_mm_hg": ["Real", "current diastolic blood pressure in mmHg"],
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently lactating",
+  "patient_is_taking_sulfonylurea_or_insulin_now": "is currently a diabetic using a sulfonylurea or insulin",
+  "patient_has_allergy_or_intolerance_to_topiramate_now": "currently has a known allergy or intolerance to topiramate"
+ },
+ "inclusion": [
+  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 40.0))"]]},
+  {"c": [["P", "patient_has_diagnosis_of_polycystic_ovary_syndrome_now"]]},
+  {"c": [["O", "(or (and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 27.0) (or patient_has_diagnosis_of_hypertensive_disorder_now patient_has_diagnosis_of_type_2_diabetes_mellitus_now patient_has_diagnosis_of_dyslipidemia_now)) (and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 30.0) (<= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 45.0)))"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (or (>= patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg 180.0) (>= patient_diastolic_blood_pressure_value_recorded_now_withunit_mm_hg 100.0)))"]]},
+  {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]},
+  {"c": [["O", "(not patient_is_taking_sulfonylurea_or_insulin_now)"]]},
+  {"c": [["O", "(not patient_has_allergy_or_intolerance_to_topiramate_now)"]]}
+ ]}

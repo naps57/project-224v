@@ -1,0 +1,37 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_withunit_months": ["Real", "current age in months"],
+  "patient_has_diagnosis_of_b_cell_malignancy_now@@relapsed_after_anti_cd19_immunotherapy": "currently has a B-cell malignancy relapsed after anti-CD19 immunotherapy",
+  "patient_has_diagnosis_of_b_cell_malignancy_now": "currently has a B-cell malignancy",
+  "patient_has_finding_of_malignant_b_cells_expressing_cd22_cd123_cd38_cd10_or_cd20_now": "currently has malignant B cells expressing CD22, CD123, CD38, CD10 or CD20",
+  "patient_karnofsky_performance_status_value_recorded_now": ["Real", "current KPS score"],
+  "patient_expected_survival_value_recorded_now_withunit_months": ["Real", "expected survival time in months"],
+  "patient_hemoglobin_value_recorded_now_withunit_g_per_l": ["Real", "current hemoglobin in g/L"],
+  "patient_has_contraindication_to_blood_cell_collection_now": "currently has a contraindication to blood cell collection",
+  "patient_has_finding_of_other_active_disease_complicating_assessment_now": "currently has another active disease making response hard to assess",
+  "patient_has_finding_of_infectious_disease_now@@uncontrolled": "currently has an uncontrolled bacterial, fungal or viral infection",
+  "patient_has_finding_of_infectious_disease_now": "currently has an infection",
+  "patient_has_diagnosis_of_human_immunodeficiency_virus_infection_now": "is currently living with HIV",
+  "patient_has_finding_of_active_hepatitis_b_or_c_now": "currently has active HBV or HCV infection",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently nursing",
+  "patient_is_undergoing_systemic_steroid_therapy_inthepast1weeks": "has used systemic steroids within a week of treatment",
+  "patient_is_judged_unable_to_cooperate_with_evaluation_now": "is currently judged unlikely to cooperate with continued evaluation"
+ },
+ "inclusion": [
+  {"c": [["O", "(> patient_age_value_recorded_now_withunit_months 6.0)"]]},
+  {"c": [["P", "patient_has_diagnosis_of_b_cell_malignancy_now@@relapsed_after_anti_cd19_immunotherapy"]]},
+  {"c": [["O", "patient_has_finding_of_malignant_b_cells_expressing_cd22_cd123_cd38_cd10_or_cd20_now"]]},
+  {"c": [["O", "(> patient_karnofsky_performance_status_value_recorded_now 80.0)"], ["O", "(> patient_expected_survival_value_recorded_now_withunit_months 1.0)"]]},
+  {"c": [["O", "(> patient_hemoglobin_value_recorded_now_withunit_g_per_l 80.0)"]]},
+  {"c": [["O", "(not patient_has_contraindication_to_blood_cell_collection_now)"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_finding_of_other_active_disease_complicating_assessment_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_infectious_disease_now@@uncontrolled)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_human_immunodeficiency_virus_infection_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_active_hepatitis_b_or_c_now)"]]},
+  {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]},
+  {"c": [["O", "(not patient_is_undergoing_systemic_steroid_therapy_inthepast1weeks)"]]},
+  {"c": [["C", "(not patient_is_judged_unable_to_cooperate_with_evaluation_now)"]]}
+ ]}

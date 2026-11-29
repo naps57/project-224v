@@ -1,0 +1,9 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_undergone_deep_brain_stimulation_inthehistory": "has been treated with a deep brain stimulation system",
+  "patient_is_eligible_for_deep_brain_stimulation_implantation_now": "is currently eligible for implantation of a deep brain stimulation system"
+ },
+ "inclusion": [
+  {"c": [["P", "(or patient_has_undergone_deep_brain_stimulation_inthehistory patient_is_eligible_for_deep_brain_stimulation_implantation_now)"]]}
+ ],
+ "exclusion": []}

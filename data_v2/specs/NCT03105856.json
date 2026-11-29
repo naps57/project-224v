@@ -1,0 +1,31 @@
+{"cohorts": [],
+ "vars": {
+  "patient_sex_is_female_now": "is female",
+  "patient_age_value_recorded_now_in_years": ["Real", "age at the first vaccine dose in years"],
+  "patient_is_willing_to_comply_with_protocol_now": "is currently willing to comply with the protocol, including follow-up visits",
+  "patient_has_given_written_informed_consent_now": "has given written informed consent",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently breastfeeding",
+  "patient_time_since_pregnancy_value_recorded_now_withunit_months": ["Real", "time since the end of the last pregnancy in months"],
+  "patient_is_planning_pregnancy_or_stopping_contraception_inthefuture12months": "plans to become pregnant or stop contraception during the first 12 months of the study",
+  "patient_has_finding_of_allergy_to_vaccine_component_inthehistory": "has a history of allergic disease or reactions likely to be made worse by a vaccine component",
+  "patient_has_finding_of_life_threatening_medical_condition_now": "currently has another medical condition that could endanger their life during the study",
+  "patient_has_undergone_administration_of_investigational_product_inthepast30days": "has used an investigational or non-registered drug or vaccine in the past 30 days",
+  "patient_has_undergone_hpv_vaccination_inthehistory": "has been vaccinated against human papillomavirus",
+  "patient_has_diagnosis_of_malignant_neoplasm_of_cervix_inthehistory": "has a history of cervical cancer",
+  "patient_has_undergone_hysterectomy_inthehistory": "has had a hysterectomy"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_sex_is_female_now"], ["O", "(and (>= patient_age_value_recorded_now_in_years 25.0) (<= patient_age_value_recorded_now_in_years 45.0))"]]},
+  {"c": [["N", "patient_is_willing_to_comply_with_protocol_now"]]},
+  {"c": [["N", "patient_has_given_written_informed_consent_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"], ["O", "(not (< patient_time_since_pregnancy_value_recorded_now_withunit_months 3.0))"]]},
+  {"c": [["C", "(not patient_is_planning_pregnancy_or_stopping_contraception_inthefuture12months)"]]},
+  {"c": [["O", "(not patient_has_finding_of_allergy_to_vaccine_component_inthehistory)"]]},
+  {"c": [["O", "(not patient_has_finding_of_life_threatening_medical_condition_now)"]]},
+  {"c": [["O", "(not patient_has_undergone_administration_of_investigational_product_inthepast30days)"]]},
+  {"c": [["O", "(not patient_has_undergone_hpv_vaccination_inthehistory)"]]},
+  {"c": [["O", "(not (or patient_has_diagnosis_of_malignant_neoplasm_of_cervix_inthehistory patient_has_undergone_hysterectomy_inthehistory))"]]}
+ ]}

@@ -1,0 +1,112 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now@@pathologically_confirmed",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has pathologically diagnosed papillary thyroid cancer.",
+  "when_true": "Set to true if the patient currently has pathologically diagnosed papillary thyroid cancer.",
+  "when_false": "Set to false if the patient currently does not have pathologically diagnosed papillary thyroid cancer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has pathologically diagnosed papillary thyroid cancer.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_negative_cervical_lymph_nodes_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has negative cervical lymph nodes on pre- or intraoperative evaluation.",
+  "when_true": "Set to true if the patient currently has negative cervical lymph nodes on pre- or intraoperative evaluation.",
+  "when_false": "Set to false if the patient currently does not have negative cervical lymph nodes on pre- or intraoperative evaluation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has negative cervical lymph nodes on pre- or intraoperative evaluation.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has papillary thyroid cancer.",
+  "when_true": "Set to true if the patient currently has papillary thyroid cancer.",
+  "when_false": "Set to false if the patient currently does not have papillary thyroid cancer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has papillary thyroid cancer.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now@@incidental_after_hemithyroidectomy_requiring_completion_thyroidectomy",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has papillary thyroid cancer found incidentally after hemithyroidectomy and needing completion thyroidectomy.",
+  "when_true": "Set to true if the patient currently has papillary thyroid cancer found incidentally after hemithyroidectomy and needing completion thyroidectomy.",
+  "when_false": "Set to false if the patient currently does not have papillary thyroid cancer found incidentally after hemithyroidectomy and needing completion thyroidectomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has papillary thyroid cancer found incidentally after hemithyroidectomy and needing completion thyroidectomy.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_therapeutic_lymph_node_dissection_now@@one_stage",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is having a one-stage therapeutic lymph node dissection.",
+  "when_true": "Set to true if the patient is having a one-stage therapeutic lymph node dissection.",
+  "when_false": "Set to false if the patient is not having a one-stage therapeutic lymph node dissection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is having a one-stage therapeutic lymph node dissection.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_operation_on_thyroid_gland_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had previous thyroid surgery.",
+  "when_true": "Set to true if the patient has had previous thyroid surgery.",
+  "when_false": "Set to false if the patient does not have had previous thyroid surgery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had previous thyroid surgery.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_incomplete_follow_up_information_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has incomplete follow-up information.",
+  "when_true": "Set to true if the patient has incomplete follow-up information.",
+  "when_false": "Set to false if the patient does not have incomplete follow-up information.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has incomplete follow-up information.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_incomplete_histopathology_report_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has an incomplete histopathology report.",
+  "when_true": "Set to true if the patient has an incomplete histopathology report.",
+  "when_false": "Set to false if the patient does not have an incomplete histopathology report.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has an incomplete histopathology report.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_asa_physical_status_class_value_recorded_now",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current ASA physical status class.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current ASA physical status class is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current ASA physical status class if it is known and documented.",
+  "polarity": "criterion met when > 3"
+ },
+ {
+  "name": "patient_has_undergone_therapeutic_lymph_node_dissection_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has undergone therapeutic lymph node dissection now.",
+  "when_true": "Set to true if the patient has has undergone therapeutic lymph node dissection now.",
+  "when_false": "Set to false if the patient does not have has undergone therapeutic lymph node dissection now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has undergone therapeutic lymph node dissection now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

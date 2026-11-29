@@ -1,0 +1,17 @@
+{"cohorts": [],
+ "vars": {
+  "patient_is_full_term_infant_appropriate_for_gestational_age_now": "is a full-term infant appropriate for gestational age",
+  "patient_has_finding_of_pathological_unconjugated_hyperbilirubinemia_requiring_phototherapy_now": "currently has pathological unconjugated hyperbilirubinaemia needing phototherapy by American Academy guidelines",
+  "patient_is_preterm_infant_now": "is a preterm infant",
+  "patient_has_finding_of_congenital_malformation_now": "currently has a congenital malformation",
+  "patient_has_finding_of_conjugated_hyperbilirubinemia_now": "currently has conjugated hyperbilirubinaemia",
+  "patient_is_small_for_gestational_age_now": "is small for gestational age",
+  "patient_requires_exchange_transfusion_now": "currently needs an exchange transfusion",
+  "patient_has_finding_of_skin_abrasion_or_infection_now": "currently has skin abrasions or infections"
+ },
+ "inclusion": [
+  {"c": [["O", "patient_is_full_term_infant_appropriate_for_gestational_age_now"], ["P", "patient_has_finding_of_pathological_unconjugated_hyperbilirubinemia_requiring_phototherapy_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_is_preterm_infant_now)"], ["O", "(not patient_has_finding_of_congenital_malformation_now)"], ["O", "(not patient_has_finding_of_conjugated_hyperbilirubinemia_now)"], ["O", "(not patient_is_small_for_gestational_age_now)"], ["O", "(not patient_requires_exchange_transfusion_now)"], ["O", "(not patient_has_finding_of_skin_abrasion_or_infection_now)"]]}
+ ]}

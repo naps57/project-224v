@@ -1,0 +1,90 @@
+[
+ {
+  "name": "patient_is_full_term_infant_appropriate_for_gestational_age_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is a full-term infant appropriate for gestational age.",
+  "when_true": "Set to true if the patient is a full-term infant appropriate for gestational age.",
+  "when_false": "Set to false if the patient is not a full-term infant appropriate for gestational age.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is a full-term infant appropriate for gestational age.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_pathological_unconjugated_hyperbilirubinemia_requiring_phototherapy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has pathological unconjugated hyperbilirubinaemia needing phototherapy by American Academy guidelines.",
+  "when_true": "Set to true if the patient currently has pathological unconjugated hyperbilirubinaemia needing phototherapy by American Academy guidelines.",
+  "when_false": "Set to false if the patient currently does not have pathological unconjugated hyperbilirubinaemia needing phototherapy by American Academy guidelines.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has pathological unconjugated hyperbilirubinaemia needing phototherapy by American Academy guidelines.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_preterm_infant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is a preterm infant.",
+  "when_true": "Set to true if the patient is a preterm infant.",
+  "when_false": "Set to false if the patient is not a preterm infant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is a preterm infant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_congenital_malformation_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a congenital malformation.",
+  "when_true": "Set to true if the patient currently has a congenital malformation.",
+  "when_false": "Set to false if the patient currently does not have a congenital malformation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a congenital malformation.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_conjugated_hyperbilirubinemia_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has conjugated hyperbilirubinaemia.",
+  "when_true": "Set to true if the patient currently has conjugated hyperbilirubinaemia.",
+  "when_false": "Set to false if the patient currently does not have conjugated hyperbilirubinaemia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has conjugated hyperbilirubinaemia.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_small_for_gestational_age_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is small for gestational age.",
+  "when_true": "Set to true if the patient is small for gestational age.",
+  "when_false": "Set to false if the patient is not small for gestational age.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is small for gestational age.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_requires_exchange_transfusion_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently needs an exchange transfusion.",
+  "when_true": "Set to true if the patient currently needs an exchange transfusion.",
+  "when_false": "Set to false if the patient currently does not need an exchange transfusion.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently needs an exchange transfusion.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_skin_abrasion_or_infection_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has skin abrasions or infections.",
+  "when_true": "Set to true if the patient currently has skin abrasions or infections.",
+  "when_false": "Set to false if the patient currently does not have skin abrasions or infections.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has skin abrasions or infections.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

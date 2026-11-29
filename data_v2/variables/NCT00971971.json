@@ -1,0 +1,68 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_acute_kidney_injury_now@@requires_dialysis",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has acute renal failure that needs dialysis.",
+  "when_true": "Set to true if the patient currently has acute renal failure that needs dialysis.",
+  "when_false": "Set to false if the patient currently does not have acute renal failure that needs dialysis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has acute renal failure that needs dialysis.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_acute_kidney_injury_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has acute renal failure.",
+  "when_true": "Set to true if the patient currently has acute renal failure.",
+  "when_false": "Set to false if the patient currently does not have acute renal failure.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has acute renal failure.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_baseline_serum_creatinine_value_recorded_withunit_mg_per_dl",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's baseline serum creatinine before the acute illness in mg/dL.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's baseline serum creatinine before the acute illness in mg/dL is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's baseline serum creatinine before the acute illness in mg/dL if it is known and documented.",
+  "polarity": "criterion met when > 3"
+ },
+ {
+  "name": "patient_has_undergone_transplantation_of_kidney_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had a kidney transplant.",
+  "when_true": "Set to true if the patient has had a kidney transplant.",
+  "when_false": "Set to false if the patient does not have had a kidney transplant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had a kidney transplant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_unlikely_to_survive_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unlikely to survive.",
+  "when_true": "Set to true if the patient is currently unlikely to survive.",
+  "when_false": "Set to false if the patient is not currently unlikely to survive.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unlikely to survive.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_declined_authorization_to_participate_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has declined authorization to participate in the study.",
+  "when_true": "Set to true if the patient has declined authorization to participate in the study.",
+  "when_false": "Set to false if the patient does not have declined authorization to participate in the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has declined authorization to participate in the study.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

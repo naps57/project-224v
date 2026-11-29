@@ -17,3 +17,6 @@ __pycache__/
 
 # os
 .DS_Store
+
+# large public download, fetched by datagen/build.py
+data_v2/source/trec_2021_corpus.jsonl

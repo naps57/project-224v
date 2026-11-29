@@ -1,0 +1,167 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has primary Parkinson's disease by the 2015 MDS criteria.",
+  "when_true": "Set to true if the patient currently has primary Parkinson's disease by the 2015 MDS criteria.",
+  "when_false": "Set to false if the patient currently does not have primary Parkinson's disease by the 2015 MDS criteria.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has primary Parkinson's disease by the 2015 MDS criteria.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 55"
+ },
+ {
+  "name": "patient_has_diagnosis_of_heart_disease_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe heart dysfunction.",
+  "when_true": "Set to true if the patient currently has severe heart dysfunction.",
+  "when_false": "Set to false if the patient currently does not have severe heart dysfunction.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe heart dysfunction.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_liver_dysfunction_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has liver dysfunction.",
+  "when_true": "Set to true if the patient currently has liver dysfunction.",
+  "when_false": "Set to false if the patient currently does not have liver dysfunction.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has liver dysfunction.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_kidney_dysfunction_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has kidney dysfunction.",
+  "when_true": "Set to true if the patient currently has kidney dysfunction.",
+  "when_false": "Set to false if the patient currently does not have kidney dysfunction.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has kidney dysfunction.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_cognitive_dysfunction_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe cognitive dysfunction.",
+  "when_true": "Set to true if the patient currently has severe cognitive dysfunction.",
+  "when_false": "Set to false if the patient currently does not have severe cognitive dysfunction.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe cognitive dysfunction.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_anxiety_or_depression_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has severe anxiety or depression.",
+  "when_true": "Set to true if the patient currently has severe anxiety or depression.",
+  "when_false": "Set to false if the patient currently does not have severe anxiety or depression.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has severe anxiety or depression.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_mental_disorder_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of mental illness.",
+  "when_true": "Set to true if the patient has a history of mental illness.",
+  "when_false": "Set to false if the patient does not have a history of mental illness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of mental illness.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_cerebral_infarction_or_transient_ischemic_attack_inthepast3months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had a cerebral infarction or ischemic attack in the past 3 months.",
+  "when_true": "Set to true if the patient has had a cerebral infarction or ischemic attack in the past 3 months.",
+  "when_false": "Set to false if the patient does not have had a cerebral infarction or ischemic attack in the past 3 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had a cerebral infarction or ischemic attack in the past 3 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_acute_myocardial_infarction_or_acute_coronary_syndrome_inthepast3months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had an acute myocardial infarction or acute coronary syndrome in the past 3 months.",
+  "when_true": "Set to true if the patient has had an acute myocardial infarction or acute coronary syndrome in the past 3 months.",
+  "when_false": "Set to false if the patient does not have had an acute myocardial infarction or acute coronary syndrome in the past 3 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had an acute myocardial infarction or acute coronary syndrome in the past 3 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_parkinson_plus_syndrome_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a Parkinson-plus syndrome.",
+  "when_true": "Set to true if the patient currently has a Parkinson-plus syndrome.",
+  "when_false": "Set to false if the patient currently does not have a Parkinson-plus syndrome.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a Parkinson-plus syndrome.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_drug_improving_cerebral_circulation_or_neural_excitability_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is taking drugs that improve cerebral blood circulation or increase nervous system excitability.",
+  "when_true": "Set to true if the patient is taking drugs that improve cerebral blood circulation or increase nervous system excitability.",
+  "when_false": "Set to false if the patient is not taking drugs that improve cerebral blood circulation or increase nervous system excitability.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is taking drugs that improve cerebral blood circulation or increase nervous system excitability.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_heart_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of heart disease now.",
+  "when_true": "Set to true if the patient has has diagnosis of heart disease now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of heart disease now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of heart disease now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_anxiety_or_depression_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of anxiety or depression now.",
+  "when_true": "Set to true if the patient has has finding of anxiety or depression now.",
+  "when_false": "Set to false if the patient does not have has finding of anxiety or depression now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of anxiety or depression now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_cognitive_dysfunction_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of cognitive dysfunction now.",
+  "when_true": "Set to true if the patient has has finding of cognitive dysfunction now.",
+  "when_false": "Set to false if the patient does not have has finding of cognitive dysfunction now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of cognitive dysfunction now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

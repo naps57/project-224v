@@ -1,0 +1,43 @@
+{"cohorts": ["Patients with community-acquired sepsis or septic shock", "Critically ill patients without infection (after cardiac arrest, major trauma or pancreatitis)"],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_was_admitted_within_72_hours_of_sepsis_symptom_onset_now": "was admitted to hospital within 72 hours of symptom onset and signs of sepsis",
+  "patient_has_diagnosis_of_sepsis_now": "currently has sepsis (defined focus of infection and SOFA above 2 with an organ subscore of 2)",
+  "patient_has_finding_of_defined_focus_of_infection_now": "currently has a defined focus of infection (organism grown from blood or a sterile site, or an abscess or infected tissue)",
+  "patient_sofa_score_value_recorded_now": ["Real", "current SOFA score"],
+  "patient_has_finding_of_organ_specific_sofa_subscore_of_2_now": "currently has at least one organ-specific SOFA subscore of 2",
+  "patient_is_admitted_to_icu_after_cardiac_arrest_trauma_or_pancreatitis_now": "is currently admitted to the ICU after out-of-hospital cardiac arrest, major trauma (ISS above 12) or pancreatitis",
+  "patient_is_taking_antibiotic_for_infection_now": "is currently receiving antibiotics for known or suspected infection",
+  "patient_has_or_requires_arterial_cannulation_now": "currently has or will require arterial cannulation as part of standard treatment",
+  "patient_has_undergone_immunomodulating_therapy_inthepast6months": "has been on immune-modulating therapy (e.g., methotrexate, prednisolone above 5 mg/day or other immunosuppressants) in the past 6 months",
+  "patient_has_finding_of_acquired_cellular_immune_deficiency_now": "currently has acquired cellular immune deficiency such as active HIV or AIDS",
+  "patient_has_finding_of_blood_borne_viral_infection_now": "currently has a blood-borne viral infection such as hepatitis B or C",
+  "patient_has_diagnosis_of_hematologic_malignancy_inthehistory": "has a history of a hematological malignancy",
+  "patient_is_undergoing_chronic_hemodialysis_now": "is currently on chronic hemodialysis",
+  "patient_is_solid_organ_transplant_recipient_now": "is a solid organ transplant recipient",
+  "patient_has_diagnosis_of_cirrhosis_of_liver_now@@proven": "currently has biopsy, imaging or endoscopy proven liver cirrhosis",
+  "patient_is_not_expected_to_survive_90_days_now": "is currently not expected to survive beyond 90 days because of underlying disease"
+ },
+ "inclusion": {
+  "a": [
+   {"c": [["O", "true"]]},
+   {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"]]},
+   {"c": [["O", "patient_was_admitted_within_72_hours_of_sepsis_symptom_onset_now"]]},
+   {"aux": ["(= patient_has_diagnosis_of_sepsis_now (and patient_has_finding_of_defined_focus_of_infection_now (> patient_sofa_score_value_recorded_now 2.0) patient_has_finding_of_organ_specific_sofa_subscore_of_2_now))"], "c": [["P", "patient_has_diagnosis_of_sepsis_now"]]},
+   {"c": [["O", "true"]]},
+   {"c": [["O", "true"]]},
+   {"c": [["O", "true"]]},
+   {"c": [["O", "true"]]},
+   {"c": [["N", "patient_has_or_requires_arterial_cannulation_now"]]}
+  ],
+  "b": [
+   {"c": [["O", "true"]]},
+   {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"]]},
+   {"c": [["P", "patient_is_admitted_to_icu_after_cardiac_arrest_trauma_or_pancreatitis_now"]]},
+   {"c": [["O", "(> patient_sofa_score_value_recorded_now 2.0)"], ["O", "patient_has_finding_of_organ_specific_sofa_subscore_of_2_now"]]},
+   {"c": [["O", "(not patient_is_taking_antibiotic_for_infection_now)"]]},
+   {"c": [["N", "patient_has_or_requires_arterial_cannulation_now"]]}
+  ]},
+ "exclusion": [
+  {"c": [["O", "(not patient_has_undergone_immunomodulating_therapy_inthepast6months)"], ["O", "(not patient_has_finding_of_acquired_cellular_immune_deficiency_now)"], ["O", "(not patient_has_finding_of_blood_borne_viral_infection_now)"], ["O", "(not patient_has_diagnosis_of_hematologic_malignancy_inthehistory)"], ["O", "(not patient_is_undergoing_chronic_hemodialysis_now)"], ["O", "(not patient_is_solid_organ_transplant_recipient_now)"], ["O", "(not patient_has_diagnosis_of_cirrhosis_of_liver_now@@proven)"], ["O", "(not patient_is_not_expected_to_survive_90_days_now)"]]}
+ ]}

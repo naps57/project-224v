@@ -1,0 +1,68 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_paget_disease_of_bone_now@@monostotic",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has monostotic Paget's disease of bone.",
+  "when_true": "Set to true if the patient currently has monostotic Paget's disease of bone.",
+  "when_false": "Set to false if the patient currently does not have monostotic Paget's disease of bone.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has monostotic Paget's disease of bone.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_paget_disease_of_bone_now@@confirmed_by_radiography_and_bone_scintigraphy",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has Paget's disease of bone confirmed by plain X-rays and bone scintigraphy.",
+  "when_true": "Set to true if the patient currently has Paget's disease of bone confirmed by plain X-rays and bone scintigraphy.",
+  "when_false": "Set to false if the patient currently does not have Paget's disease of bone confirmed by plain X-rays and bone scintigraphy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has Paget's disease of bone confirmed by plain X-rays and bone scintigraphy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_bone_pain_now@@due_to_paget_disease",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has bone pain caused by Paget's disease.",
+  "when_true": "Set to true if the patient currently has bone pain caused by Paget's disease.",
+  "when_false": "Set to false if the patient currently does not have bone pain caused by Paget's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has bone pain caused by Paget's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_paget_disease_of_bone_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has Paget's disease of bone.",
+  "when_true": "Set to true if the patient currently has Paget's disease of bone.",
+  "when_false": "Set to false if the patient currently does not have Paget's disease of bone.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has Paget's disease of bone.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_bone_pain_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has bone pain.",
+  "when_true": "Set to true if the patient currently has bone pain.",
+  "when_false": "Set to false if the patient currently does not have bone pain.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has bone pain.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_undergoing_bisphosphonate_therapy_inthepast1years",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has received bisphosphonate therapy in the past year.",
+  "when_true": "Set to true if the patient has received bisphosphonate therapy in the past year.",
+  "when_false": "Set to false if the patient does not have received bisphosphonate therapy in the past year.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received bisphosphonate therapy in the past year.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

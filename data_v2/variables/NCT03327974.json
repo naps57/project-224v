@@ -1,0 +1,189 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_has_finding_of_major_depressive_episode_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a characterized depressive episode assessed by the clinician.",
+  "when_true": "Set to true if the patient currently has a characterized depressive episode assessed by the clinician.",
+  "when_false": "Set to false if the patient currently does not have a characterized depressive episode assessed by the clinician.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a characterized depressive episode assessed by the clinician.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_madrs_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current MADRS score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current MADRS score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current MADRS score if it is known and documented.",
+  "polarity": "criterion met when > 20"
+ },
+ {
+  "name": "patient_is_starting_or_switching_antidepressant_monotherapy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently starting or switching to a single antidepressant.",
+  "when_true": "Set to true if the patient is currently starting or switching to a single antidepressant.",
+  "when_false": "Set to false if the patient is not currently starting or switching to a single antidepressant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently starting or switching to a single antidepressant.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_able_to_understand_study_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently able to understand the nature, purpose and methods of the study.",
+  "when_true": "Set to true if the patient is currently able to understand the nature, purpose and methods of the study.",
+  "when_false": "Set to false if the patient is not currently able to understand the nature, purpose and methods of the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently able to understand the nature, purpose and methods of the study.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_speaks_french_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently speaks French.",
+  "when_true": "Set to true if the patient currently speaks French.",
+  "when_false": "Set to false if the patient currently does not speak French.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently speaks French.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_able_to_understand_and_conduct_clinical_assessments_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently able to understand and complete the clinical assessments.",
+  "when_true": "Set to true if the patient is currently able to understand and complete the clinical assessments.",
+  "when_false": "Set to false if the patient is not currently able to understand and complete the clinical assessments.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently able to understand and complete the clinical assessments.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_bipolar_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has bipolar disorder.",
+  "when_true": "Set to true if the patient currently has bipolar disorder.",
+  "when_false": "Set to false if the patient currently does not have bipolar disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has bipolar disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_schizophrenia_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has schizophrenia.",
+  "when_true": "Set to true if the patient currently has schizophrenia.",
+  "when_false": "Set to false if the patient currently does not have schizophrenia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has schizophrenia.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_alcohol_or_substance_dependence_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has alcohol or other substance dependence.",
+  "when_true": "Set to true if the patient currently has alcohol or other substance dependence.",
+  "when_false": "Set to false if the patient currently does not have alcohol or other substance dependence.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has alcohol or other substance dependence.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_major_depressive_episode_now@@mixed_psychotic_melancholic_or_catatonic_features",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a depressive episode with mixed, psychotic, melancholic or catatonic features.",
+  "when_true": "Set to true if the patient currently has a depressive episode with mixed, psychotic, melancholic or catatonic features.",
+  "when_false": "Set to false if the patient currently does not have a depressive episode with mixed, psychotic, melancholic or catatonic features.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a depressive episode with mixed, psychotic, melancholic or catatonic features.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_madrs_item_score_at_least_5_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently scores 5 or more on any single MADRS item.",
+  "when_true": "Set to true if the patient currently scores 5 or more on any single MADRS item.",
+  "when_false": "Set to false if the patient currently does not score 5 or more on any single MADRS item.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently scores 5 or more on any single MADRS item.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_under_legal_protection_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently under legal protection (guardianship or curatorship).",
+  "when_true": "Set to true if the patient is currently under legal protection (guardianship or curatorship).",
+  "when_false": "Set to false if the patient is not currently under legal protection (guardianship or curatorship).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently under legal protection (guardianship or curatorship).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_in_exclusion_period_from_another_protocol_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently in an exclusion period from another protocol.",
+  "when_true": "Set to true if the patient is currently in an exclusion period from another protocol.",
+  "when_false": "Set to false if the patient is not currently in an exclusion period from another protocol.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently in an exclusion period from another protocol.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_not_affiliated_to_social_security_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently not affiliated with or a beneficiary of a social security scheme.",
+  "when_true": "Set to true if the patient is currently not affiliated with or a beneficiary of a social security scheme.",
+  "when_false": "Set to false if the patient is not currently not affiliated with or a beneficiary of a social security scheme.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently not affiliated with or a beneficiary of a social security scheme.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently breastfeeding.",
+  "when_true": "Set to true if the patient is currently breastfeeding.",
+  "when_false": "Set to false if the patient is not currently breastfeeding.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently breastfeeding.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

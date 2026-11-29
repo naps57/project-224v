@@ -1,0 +1,15 @@
+{"cohorts": [],
+ "vars": {
+  "patient_is_undergoing_laparoscopic_gastric_bypass_now": "is currently undergoing laparoscopic gastric bypass surgery",
+  "patient_is_included_in_scandinavian_obesity_surgery_registry_now": "is currently included in the Scandinavian Obesity Surgery Registry",
+  "patient_is_undergoing_other_bariatric_procedure_now": "is currently undergoing a bariatric procedure other than laparoscopic gastric bypass",
+  "patient_is_undergoing_revisional_bariatric_surgery_now": "is currently undergoing revisional bariatric surgery",
+  "patient_is_lost_to_follow_up_now": "is lost to follow-up"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_is_undergoing_laparoscopic_gastric_bypass_now"], ["O", "patient_is_included_in_scandinavian_obesity_surgery_registry_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_is_undergoing_other_bariatric_procedure_now)"], ["O", "(not patient_is_undergoing_revisional_bariatric_surgery_now)"]]},
+  {"c": [["O", "(not patient_is_lost_to_follow_up_now)"]]}
+ ]}

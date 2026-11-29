@@ -1,0 +1,233 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_differentiated_thyroid_carcinoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has differentiated thyroid cancer (papillary, follicular or Hurthle cell).",
+  "when_true": "Set to true if the patient currently has differentiated thyroid cancer (papillary, follicular or Hurthle cell).",
+  "when_false": "Set to false if the patient currently does not have differentiated thyroid cancer (papillary, follicular or Hurthle cell).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has differentiated thyroid cancer (papillary, follicular or Hurthle cell).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_thyroid_carcinoma_now@@aggressive_histological_subtype",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an aggressive thyroid cancer subtype (poorly differentiated, tall or columnar cell, diffuse sclerosing, or with an anaplastic component).",
+  "when_true": "Set to true if the patient currently has an aggressive thyroid cancer subtype (poorly differentiated, tall or columnar cell, diffuse sclerosing, or with an anaplastic component).",
+  "when_false": "Set to false if the patient currently does not have an aggressive thyroid cancer subtype (poorly differentiated, tall or columnar cell, diffuse sclerosing, or with an anaplastic component).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an aggressive thyroid cancer subtype (poorly differentiated, tall or columnar cell, diffuse sclerosing, or with an anaplastic component).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_thyroid_carcinoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has thyroid cancer.",
+  "when_true": "Set to true if the patient currently has thyroid cancer.",
+  "when_false": "Set to false if the patient currently does not have thyroid cancer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has thyroid cancer.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_undergone_total_thyroidectomy_inthehistory@@complete_r0_resection",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has had a total thyroidectomy with complete (R0) tumor resection.",
+  "when_true": "Set to true if the patient has had a total thyroidectomy with complete (R0) tumor resection.",
+  "when_false": "Set to false if the patient does not have had a total thyroidectomy with complete (R0) tumor resection.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had a total thyroidectomy with complete (R0) tumor resection.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_time_since_total_thyroidectomy_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's time since total thyroidectomy in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's time since total thyroidectomy in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's time since total thyroidectomy in months if it is known and documented.",
+  "polarity": "criterion met when >= 2"
+ },
+ {
+  "name": "patient_has_finding_of_low_risk_thyroid_cancer_tnm_stage_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has low-risk disease: pT1amN0/Nx with summed lesion size above 1 cm and up to 2 cm, or pT1bN0/Nx (TNM 2010).",
+  "when_true": "Set to true if the patient currently has low-risk disease: pT1amN0/Nx with summed lesion size above 1 cm and up to 2 cm, or pT1bN0/Nx (TNM 2010).",
+  "when_false": "Set to false if the patient currently does not have low-risk disease: pT1amN0/Nx with summed lesion size above 1 cm and up to 2 cm, or pT1bN0/Nx (TNM 2010).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has low-risk disease: pT1amN0/Nx with summed lesion size above 1 cm and up to 2 cm, or pT1bN0/Nx (TNM 2010).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_postoperative_neck_ultrasound_without_suspicious_lateral_nodes_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a postoperative neck ultrasound (2-5 months after surgery) without abnormal lateral lymph nodes, or with no abnormal cytology and aspirate thyroglobulin up to 10 ng/mL.",
+  "when_true": "Set to true if the patient currently has a postoperative neck ultrasound (2-5 months after surgery) without abnormal lateral lymph nodes, or with no abnormal cytology and aspirate thyroglobulin up to 10 ng/mL.",
+  "when_false": "Set to false if the patient currently does not have a postoperative neck ultrasound (2-5 months after surgery) without abnormal lateral lymph nodes, or with no abnormal cytology and aspirate thyroglobulin up to 10 ng/mL.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a postoperative neck ultrasound (2-5 months after surgery) without abnormal lateral lymph nodes, or with no abnormal cytology and aspirate thyroglobulin up to 10 ng/mL.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_ecog_performance_status_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current performance status.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current performance status is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current performance status if it is known and documented.",
+  "polarity": "criterion met when <= 1"
+ },
+ {
+  "name": "patient_is_able_to_be_followed_annually_for_5_years_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient can currently be followed up annually for 5 years.",
+  "when_true": "Set to true if the patient can currently be followed up annually for 5 years.",
+  "when_false": "Set to false if the patient cannot currently be followed up annually for 5 years.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient can currently be followed up annually for 5 years.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_undergone_total_thyroidectomy_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has had a total thyroidectomy.",
+  "when_true": "Set to true if the patient has had a total thyroidectomy.",
+  "when_false": "Set to false if the patient does not have had a total thyroidectomy.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had a total thyroidectomy.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_tnm_stage_excluded_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has cancer classified pT1a unifocal, pT1N1, pT2, pT3, pT4 or N1 (TNM 2010).",
+  "when_true": "Set to true if the patient currently has cancer classified pT1a unifocal, pT1N1, pT2, pT3, pT4 or N1 (TNM 2010).",
+  "when_false": "Set to false if the patient currently does not have cancer classified pT1a unifocal, pT1N1, pT2, pT3, pT4 or N1 (TNM 2010).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has cancer classified pT1a unifocal, pT1N1, pT2, pT3, pT4 or N1 (TNM 2010).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_distant_metastasis_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has known distant metastasis.",
+  "when_true": "Set to true if the patient currently has known distant metastasis.",
+  "when_false": "Set to false if the patient currently does not have known distant metastasis.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has known distant metastasis.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_abnormal_postoperative_neck_ultrasound_lateral_compartments_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an abnormal postoperative neck ultrasound of the lateral lymph node compartments.",
+  "when_true": "Set to true if the patient currently has an abnormal postoperative neck ultrasound of the lateral lymph node compartments.",
+  "when_false": "Set to false if the patient currently does not have an abnormal postoperative neck ultrasound of the lateral lymph node compartments.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an abnormal postoperative neck ultrasound of the lateral lymph node compartments.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplastic_disease_now@@other_not_in_remission_2_years",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has another malignancy not in remission for at least 2 years (other than in situ cervical or basal cell skin cancer).",
+  "when_true": "Set to true if the patient currently has another malignancy not in remission for at least 2 years (other than in situ cervical or basal cell skin cancer).",
+  "when_false": "Set to false if the patient currently does not have another malignancy not in remission for at least 2 years (other than in situ cervical or basal cell skin cancer).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another malignancy not in remission for at least 2 years (other than in situ cervical or basal cell skin cancer).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_drug_affecting_thyroid_function_inthepast8weeks",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has recently taken drugs affecting thyroid function, including radiocontrast injection in the past 8 weeks.",
+  "when_true": "Set to true if the patient has recently taken drugs affecting thyroid function, including radiocontrast injection in the past 8 weeks.",
+  "when_false": "Set to false if the patient does not have recently taken drugs affecting thyroid function, including radiocontrast injection in the past 8 weeks.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has recently taken drugs affecting thyroid function, including radiocontrast injection in the past 8 weeks.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_radioactive_iodine_therapy_or_scan_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had radioactive iodine treatment or a radioactive iodine whole-body scan.",
+  "when_true": "Set to true if the patient has had radioactive iodine treatment or a radioactive iodine whole-body scan.",
+  "when_false": "Set to false if the patient does not have had radioactive iodine treatment or a radioactive iodine whole-body scan.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had radioactive iodine treatment or a radioactive iodine whole-body scan.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently breastfeeding.",
+  "when_true": "Set to true if the patient is currently breastfeeding.",
+  "when_false": "Set to false if the patient is not currently breastfeeding.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently breastfeeding.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_disorder_compromising_consent_or_compliance_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a disorder that may compromise the ability to consent or comply with study procedures.",
+  "when_true": "Set to true if the patient currently has a disorder that may compromise the ability to consent or comply with study procedures.",
+  "when_false": "Set to false if the patient currently does not have a disorder that may compromise the ability to consent or comply with study procedures.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a disorder that may compromise the ability to consent or comply with study procedures.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplastic_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of malignant neoplastic disease now.",
+  "when_true": "Set to true if the patient has has diagnosis of malignant neoplastic disease now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of malignant neoplastic disease now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of malignant neoplastic disease now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

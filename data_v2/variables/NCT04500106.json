@@ -1,0 +1,112 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has advanced Parkinson's disease.",
+  "when_true": "Set to true if the patient currently has advanced Parkinson's disease.",
+  "when_false": "Set to false if the patient currently does not have advanced Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has advanced Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_eligible_for_levodopa_carbidopa_intestinal_gel_therapy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently eligible for levodopa-carbidopa intestinal gel per the local label.",
+  "when_true": "Set to true if the patient is currently eligible for levodopa-carbidopa intestinal gel per the local label.",
+  "when_false": "Set to false if the patient is not currently eligible for levodopa-carbidopa intestinal gel per the local label.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently eligible for levodopa-carbidopa intestinal gel per the local label.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_completed_lcig_titration_with_peg_j_and_discharge_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is a formerly LCIG-naive participant who completed in-hospital titration, has a PEG-J placed and was discharged.",
+  "when_true": "Set to true if the patient is a formerly LCIG-naive participant who completed in-hospital titration, has a PEG-J placed and was discharged.",
+  "when_false": "Set to false if the patient is not a formerly LCIG-naive participant who completed in-hospital titration, has a PEG-J placed and was discharged.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is a formerly LCIG-naive participant who completed in-hospital titration, has a PEG-J placed and was discharged.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_investigator_decision_to_treat_with_lcig_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has an investigator decision to treat with LCIG made before being approached for the study.",
+  "when_true": "Set to true if the patient has an investigator decision to treat with LCIG made before being approached for the study.",
+  "when_false": "Set to false if the patient does not have an investigator decision to treat with LCIG made before being approached for the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has an investigator decision to treat with LCIG made before being approached for the study.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_owns_videoconferencing_device_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently owns a videoconferencing-capable phone, tablet or laptop.",
+  "when_true": "Set to true if the patient currently owns a videoconferencing-capable phone, tablet or laptop.",
+  "when_false": "Set to false if the patient currently does not own a videoconferencing-capable phone, tablet or laptop.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently owns a videoconferencing-capable phone, tablet or laptop.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_able_to_use_video_functionality_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently willing and able to use the device's video functions.",
+  "when_true": "Set to true if the patient is currently willing and able to use the device's video functions.",
+  "when_false": "Set to false if the patient is not currently willing and able to use the device's video functions.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently willing and able to use the device's video functions.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_contraindication_to_lcig_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a contraindication to LCIG per the local label.",
+  "when_true": "Set to true if the patient currently has a contraindication to LCIG per the local label.",
+  "when_false": "Set to false if the patient currently does not have a contraindication to LCIG per the local label.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a contraindication to LCIG per the local label.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_lacks_caregiver_support_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently lacks caregiver support.",
+  "when_true": "Set to true if the patient currently lacks caregiver support.",
+  "when_false": "Set to false if the patient currently does not lack caregiver support.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently lacks caregiver support.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_participating_in_another_interventional_trial_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking part in another interventional clinical trial.",
+  "when_true": "Set to true if the patient is currently taking part in another interventional clinical trial.",
+  "when_false": "Set to false if the patient is not currently taking part in another interventional clinical trial.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking part in another interventional clinical trial.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_lacks_motivation_or_language_skills_for_questionnaires_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently lacks the motivation or language skills to complete the study questionnaires.",
+  "when_true": "Set to true if the patient currently lacks the motivation or language skills to complete the study questionnaires.",
+  "when_false": "Set to false if the patient currently does not lack the motivation or language skills to complete the study questionnaires.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently lacks the motivation or language skills to complete the study questionnaires.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has major depressive disorder.",
+  "when_true": "Set to true if the patient currently has major depressive disorder.",
+  "when_false": "Set to false if the patient currently does not have major depressive disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has major depressive disorder.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_normal_or_corrected_vision_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has normal or corrected-to-normal vision.",
+  "when_true": "Set to true if the patient currently has normal or corrected-to-normal vision.",
+  "when_false": "Set to false if the patient currently does not have normal or corrected-to-normal vision.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has normal or corrected-to-normal vision.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ }
+]

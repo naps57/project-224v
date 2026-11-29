@@ -1,0 +1,24 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now": "currently has papillary thyroid cancer",
+  "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now@@pathologically_confirmed": "currently has pathologically diagnosed papillary thyroid cancer",
+  "patient_has_finding_of_negative_cervical_lymph_nodes_now": "currently has negative cervical lymph nodes on pre- or intraoperative evaluation",
+  "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now@@incidental_after_hemithyroidectomy_requiring_completion_thyroidectomy": "currently has papillary thyroid cancer found incidentally after hemithyroidectomy and needing completion thyroidectomy",
+  "patient_has_undergone_therapeutic_lymph_node_dissection_now@@one_stage": "is having a one-stage therapeutic lymph node dissection",
+  "patient_has_undergone_operation_on_thyroid_gland_inthehistory": "has had previous thyroid surgery",
+  "patient_has_incomplete_follow_up_information_now": "has incomplete follow-up information",
+  "patient_has_incomplete_histopathology_report_now": "has an incomplete histopathology report",
+  "patient_asa_physical_status_class_value_recorded_now": ["Real", "current ASA physical status class"]
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_papillary_thyroid_carcinoma_now@@pathologically_confirmed"]]},
+  {"c": [["O", "patient_has_finding_of_negative_cervical_lymph_nodes_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_papillary_thyroid_carcinoma_now@@incidental_after_hemithyroidectomy_requiring_completion_thyroidectomy)"]]},
+  {"c": [["O", "(not patient_has_undergone_therapeutic_lymph_node_dissection_now@@one_stage)"]]},
+  {"c": [["O", "(not patient_has_undergone_operation_on_thyroid_gland_inthehistory)"]]},
+  {"c": [["O", "(not patient_has_incomplete_follow_up_information_now)"]]},
+  {"c": [["O", "(not patient_has_incomplete_histopathology_report_now)"]]},
+  {"c": [["O", "(not (> patient_asa_physical_status_class_value_recorded_now 3.0))"]]}
+ ]}

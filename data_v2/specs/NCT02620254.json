@@ -1,0 +1,9 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_mastocytosis_now": "currently has mastocytosis (systemic or cutaneous, any subtype)",
+  "patient_is_willing_and_able_to_provide_online_informed_consent_now": "is currently willing and able to give written online informed consent"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_mastocytosis_now"], ["N", "patient_is_willing_and_able_to_provide_online_informed_consent_now"]]}
+ ],
+ "exclusion": []}

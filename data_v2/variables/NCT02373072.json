@@ -1,0 +1,123 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has idiopathic Parkinson's disease.",
+  "when_true": "Set to true if the patient currently has idiopathic Parkinson's disease.",
+  "when_false": "Set to false if the patient currently does not have idiopathic Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has idiopathic Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_levodopa_responsiveness_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently responsive to levodopa.",
+  "when_true": "Set to true if the patient is currently responsive to levodopa.",
+  "when_false": "Set to false if the patient is not currently responsive to levodopa.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently responsive to levodopa.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_hoehn_and_yahr_stage_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current Hoehn and Yahr stage.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current Hoehn and Yahr stage is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current Hoehn and Yahr stage if it is known and documented.",
+  "polarity": "criterion met when >= 2"
+ },
+ {
+  "name": "patient_has_finding_of_motor_fluctuations_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has motor fluctuations.",
+  "when_true": "Set to true if the patient currently has motor fluctuations.",
+  "when_false": "Set to false if the patient currently does not have motor fluctuations.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has motor fluctuations.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_taking_levodopa_containing_product_now@@stable",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently on a stable daily levodopa dose.",
+  "when_true": "Set to true if the patient is currently on a stable daily levodopa dose.",
+  "when_false": "Set to false if the patient is not currently on a stable daily levodopa dose.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently on a stable daily levodopa dose.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_levodopa_daily_dose_value_recorded_now_withunit_mg",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current daily levodopa dose in mg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current daily levodopa dose in mg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current daily levodopa dose in mg if it is known and documented.",
+  "polarity": "criterion met when >= 300"
+ },
+ {
+  "name": "patient_sex_is_female_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is female.",
+  "when_true": "Set to true if the patient is female.",
+  "when_false": "Set to false if the patient is not female.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is female.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_childbearing_potential_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has childbearing potential.",
+  "when_true": "Set to true if the patient currently has childbearing potential.",
+  "when_false": "Set to false if the patient currently does not have childbearing potential.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has childbearing potential.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_taking_levodopa_containing_product_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking levodopa.",
+  "when_true": "Set to true if the patient is currently taking levodopa.",
+  "when_false": "Set to false if the patient is not currently taking levodopa.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking levodopa.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_troublesome_dyskinesia_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of troublesome dyskinesias.",
+  "when_true": "Set to true if the patient has a history of troublesome dyskinesias.",
+  "when_false": "Set to false if the patient does not have a history of troublesome dyskinesias.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of troublesome dyskinesias.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_surgical_intervention_for_parkinson_disease_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had surgery for Parkinson's disease.",
+  "when_true": "Set to true if the patient has had surgery for Parkinson's disease.",
+  "when_false": "Set to false if the patient does not have had surgery for Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had surgery for Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

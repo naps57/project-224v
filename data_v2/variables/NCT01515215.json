@@ -1,0 +1,222 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now@@confirmed_by_scid",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has major depressive disorder confirmed by the SCID-IV.",
+  "when_true": "Set to true if the patient currently has major depressive disorder confirmed by the SCID-IV.",
+  "when_false": "Set to false if the patient currently does not have major depressive disorder confirmed by the SCID-IV.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has major depressive disorder confirmed by the SCID-IV.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_number_of_failed_or_not_tolerated_adequate_antidepressant_trials_value_recorded_now",
+  "type": "Int",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's number of adequate antidepressant trials (sufficient dose, at least 6 weeks) that failed or were not tolerated.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's number of adequate antidepressant trials (sufficient dose, at least 6 weeks) that failed or were not tolerated is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's number of adequate antidepressant trials (sufficient dose, at least 6 weeks) that failed or were not tolerated if it is known and documented.",
+  "polarity": "criterion met when >= 2"
+ },
+ {
+  "name": "patient_hamilton_depression_rating_scale_17_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current HAM-D17 score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current HAM-D17 score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current HAM-D17 score if it is known and documented.",
+  "polarity": "criterion met when >= 20"
+ },
+ {
+  "name": "patient_has_started_or_increased_psychoactive_therapy_inthepast4weeks",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has started or increased any psychoactive therapy in the past 4 weeks.",
+  "when_true": "Set to true if the patient has started or increased any psychoactive therapy in the past 4 weeks.",
+  "when_false": "Set to false if the patient does not have started or increased any psychoactive therapy in the past 4 weeks.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has started or increased any psychoactive therapy in the past 4 weeks.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has major depressive disorder.",
+  "when_true": "Set to true if the patient currently has major depressive disorder.",
+  "when_false": "Set to false if the patient currently does not have major depressive disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has major depressive disorder.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_substance_dependence_inthepast6months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had DSM-IV substance dependence in the past 6 months.",
+  "when_true": "Set to true if the patient has had DSM-IV substance dependence in the past 6 months.",
+  "when_false": "Set to false if the patient does not have had DSM-IV substance dependence in the past 6 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had DSM-IV substance dependence in the past 6 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_substance_abuse_inthepast1months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had substance abuse in the past month.",
+  "when_true": "Set to true if the patient has had substance abuse in the past month.",
+  "when_false": "Set to false if the patient does not have had substance abuse in the past month.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had substance abuse in the past month.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_medical_or_neurologic_illness_now@@major_unstable",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a major unstable medical or neurologic illness.",
+  "when_true": "Set to true if the patient currently has a major unstable medical or neurologic illness.",
+  "when_false": "Set to false if the patient currently does not have a major unstable medical or neurologic illness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a major unstable medical or neurologic illness.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_seizure_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of seizures.",
+  "when_true": "Set to true if the patient has a history of seizures.",
+  "when_false": "Set to false if the patient does not have a history of seizures.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of seizures.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_suicidal_or_homicidal_ideation_now@@acute",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently acutely suicidal or homicidal.",
+  "when_true": "Set to true if the patient is currently acutely suicidal or homicidal.",
+  "when_false": "Set to false if the patient is not currently acutely suicidal or homicidal.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently acutely suicidal or homicidal.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_metal_implant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has metal implants.",
+  "when_true": "Set to true if the patient currently has metal implants.",
+  "when_false": "Set to false if the patient currently does not have metal implants.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has metal implants.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_psychosurgery_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has had psychosurgery.",
+  "when_true": "Set to true if the patient has had psychosurgery.",
+  "when_false": "Set to false if the patient does not have had psychosurgery.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had psychosurgery.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_borderline_personality_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has borderline personality disorder by SCID-II.",
+  "when_true": "Set to true if the patient currently has borderline personality disorder by SCID-II.",
+  "when_false": "Set to false if the patient currently does not have borderline personality disorder by SCID-II.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has borderline personality disorder by SCID-II.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_antisocial_personality_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has antisocial personality disorder by SCID-II.",
+  "when_true": "Set to true if the patient currently has antisocial personality disorder by SCID-II.",
+  "when_false": "Set to false if the patient currently does not have antisocial personality disorder by SCID-II.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has antisocial personality disorder by SCID-II.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_lorazepam_equivalent_daily_dose_value_recorded_inthepast4weeks_withunit_mg",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's daily lorazepam-equivalent dose now or in the past 4 weeks in mg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's daily lorazepam-equivalent dose now or in the past 4 weeks in mg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's daily lorazepam-equivalent dose now or in the past 4 weeks in mg if it is known and documented.",
+  "polarity": "criterion met when > 2"
+ },
+ {
+  "name": "patient_has_undergone_electroconvulsive_therapy_in_current_episode",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has received ECT during the current depressive episode.",
+  "when_true": "Set to true if the patient has received ECT during the current depressive episode.",
+  "when_false": "Set to false if the patient does not have received ECT during the current depressive episode.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received ECT during the current depressive episode.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_medical_or_neurologic_illness_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of medical or neurologic illness now.",
+  "when_true": "Set to true if the patient has has finding of medical or neurologic illness now.",
+  "when_false": "Set to false if the patient does not have has finding of medical or neurologic illness now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of medical or neurologic illness now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_suicidal_or_homicidal_ideation_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of suicidal or homicidal ideation now.",
+  "when_true": "Set to true if the patient has has finding of suicidal or homicidal ideation now.",
+  "when_false": "Set to false if the patient does not have has finding of suicidal or homicidal ideation now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of suicidal or homicidal ideation now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

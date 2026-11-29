@@ -1,0 +1,28 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has idiopathic Parkinson's disease",
+  "patient_hoehn_and_yahr_stage_value_recorded_now": ["Real", "current Hoehn and Yahr score"],
+  "patient_is_willing_to_refrain_from_driving_now": "is currently willing to take part and not drive while taking the study drug",
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_hypersensitivity_to_zolpidem_now": "currently has hypersensitivity to zolpidem tartrate",
+  "patient_has_diagnosis_of_obstructive_sleep_apnea_now": "currently has obstructive sleep apnoea",
+  "patient_has_diagnosis_of_myasthenia_gravis_now": "currently has myasthenia gravis",
+  "patient_has_diagnosis_of_hepatic_insufficiency_now@@severe": "currently has severe hepatic insufficiency",
+  "patient_has_finding_of_respiratory_depression_now@@acute_or_severe": "currently has acute or severe respiratory depression",
+  "patient_has_diagnosis_of_psychotic_disorder_now": "currently has a psychotic illness",
+  "patient_is_unable_or_unwilling_to_consent_now": "is currently unable or unwilling to give informed consent",
+  "patient_is_taking_central_nervous_system_depressant_now": "is currently taking CNS depressants",
+  "patient_is_taking_cyp3a4_inhibitor_or_inducer_now": "is currently taking cytochrome P450 (CYP3A4) inhibitors or inducers",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently breastfeeding",
+  "patient_has_finding_of_alcohol_or_substance_abuse_inthehistory": "has a history of alcohol or substance abuse",
+  "patient_is_employed_in_driving_or_heavy_machinery_role_now": "is currently employed in a role involving driving or operating heavy machinery",
+  "patient_is_participating_in_another_interventional_trial_now": "is currently taking part in another interventional clinical trial"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_parkinson_disease_now"], ["O", "(>= patient_hoehn_and_yahr_stage_value_recorded_now 2.5)"], ["N", "patient_is_willing_to_refrain_from_driving_now"], ["O", "(and (>= patient_age_value_recorded_now_in_years 40.0) (<= patient_age_value_recorded_now_in_years 80.0))"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (or patient_has_hypersensitivity_to_zolpidem_now patient_has_diagnosis_of_obstructive_sleep_apnea_now patient_has_diagnosis_of_myasthenia_gravis_now patient_has_diagnosis_of_hepatic_insufficiency_now@@severe patient_has_finding_of_respiratory_depression_now@@acute_or_severe patient_has_diagnosis_of_psychotic_disorder_now))"]]},
+  {"c": [["O", "(not patient_is_unable_or_unwilling_to_consent_now)"], ["O", "(not patient_is_taking_central_nervous_system_depressant_now)"], ["O", "(not patient_is_taking_cyp3a4_inhibitor_or_inducer_now)"], ["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"], ["O", "(not patient_has_finding_of_alcohol_or_substance_abuse_inthehistory)"], ["O", "(not patient_is_employed_in_driving_or_heavy_machinery_role_now)"], ["O", "(not patient_is_participating_in_another_interventional_trial_now)"]]}
+ ]}

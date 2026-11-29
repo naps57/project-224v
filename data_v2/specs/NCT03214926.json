@@ -1,0 +1,18 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now@@self_reported": "currently reports a diagnosis of Parkinson's disease",
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has Parkinson's disease",
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_mds_updrs_part_iii_score_value_recorded_now": ["Real", "current MDS-UPDRS part III score"],
+  "patient_montreal_cognitive_assessment_score_value_recorded_now": ["Real", "current MoCA score"],
+  "patient_is_unable_to_wear_or_operate_google_glass_now": "is currently unable to wear or operate Google Glass"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_parkinson_disease_now@@self_reported"]]},
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (> patient_mds_updrs_part_iii_score_value_recorded_now 57.0))"]]},
+  {"c": [["O", "(not (< patient_montreal_cognitive_assessment_score_value_recorded_now 21.0))"]]},
+  {"c": [["O", "(not patient_is_unable_to_wear_or_operate_google_glass_now)"]]}
+ ]}

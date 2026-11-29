@@ -1,0 +1,31 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_finding_of_healthy_now@@medically": "is currently medically healthy apart from depression",
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_diagnosis_of_major_depressive_disorder_now": "currently has major depressive disorder",
+  "patient_has_diagnosis_of_major_depressive_disorder_now@@primary_without_psychotic_features": "currently has a primary diagnosis of major depressive disorder without psychotic features",
+  "patient_is_undergoing_antidepressant_therapy_now": "is currently receiving antidepressant therapy",
+  "patient_major_depressive_episode_duration_value_recorded_now_withunit_weeks": ["Real", "duration of the current major depressive episode in weeks"],
+  "patient_has_finding_of_inadequate_response_to_antidepressant_now": "currently has an inadequate response to antidepressant treatment in this episode",
+  "patient_has_diagnosis_of_mental_disorder_now@@other_than_major_depressive_disorder": "currently has another psychiatric disorder",
+  "patient_is_using_tobacco_product_now": "currently uses tobacco products",
+  "patient_has_finding_of_alcohol_abuse_or_dependence_now": "currently has alcohol abuse or dependence",
+  "patient_has_finding_of_substance_abuse_or_dependence_now": "currently has substance abuse or dependence",
+  "patient_is_taking_monoamine_oxidase_inhibitor_inthepast10weeks": "has taken a monoamine oxidase inhibitor in the past 10 weeks",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently breastfeeding",
+  "patient_has_finding_of_clinically_significant_abnormality_on_tests_or_examination_now": "currently has clinically significant abnormalities on laboratory tests, ECG, or physical or neurologic examination"
+ },
+ "inclusion": [
+  {"c": [["O", "patient_has_finding_of_healthy_now@@medically"], ["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 65.0))"]]},
+  {"c": [["P", "patient_has_diagnosis_of_major_depressive_disorder_now@@primary_without_psychotic_features"]]},
+  {"c": [["P", "patient_is_undergoing_antidepressant_therapy_now"], ["O", "(>= patient_major_depressive_episode_duration_value_recorded_now_withunit_weeks 8.0)"], ["O", "patient_has_finding_of_inadequate_response_to_antidepressant_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_mental_disorder_now@@other_than_major_depressive_disorder)"]]},
+  {"c": [["O", "(not patient_is_using_tobacco_product_now)"]]},
+  {"c": [["O", "(not (or patient_has_finding_of_alcohol_abuse_or_dependence_now patient_has_finding_of_substance_abuse_or_dependence_now))"]]},
+  {"c": [["O", "(not patient_is_taking_monoamine_oxidase_inhibitor_inthepast10weeks)"]]},
+  {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]},
+  {"c": [["O", "(not patient_has_finding_of_clinically_significant_abnormality_on_tests_or_examination_now)"]]}
+ ]}

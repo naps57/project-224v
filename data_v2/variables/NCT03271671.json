@@ -1,0 +1,233 @@
+[
+ {
+  "name": "patient_respiratory_rate_value_recorded_now_withunit_per_minute",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current respiratory rate per minute.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current respiratory rate per minute is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current respiratory rate per minute if it is known and documented.",
+  "polarity": "criterion met when > 30"
+ },
+ {
+  "name": "patient_arterial_paco2_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current arterial PaCO2 in mmHg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current arterial PaCO2 in mmHg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current arterial PaCO2 in mmHg if it is known and documented.",
+  "polarity": "criterion met when > 45"
+ },
+ {
+  "name": "patient_arterial_ph_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current arterial pH.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current arterial pH is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current arterial pH if it is known and documented.",
+  "polarity": "criterion met when < 7.35"
+ },
+ {
+  "name": "patient_pao2_fio2_ratio_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current PaO2/FiO2 ratio.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current PaO2/FiO2 ratio is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current PaO2/FiO2 ratio if it is known and documented.",
+  "polarity": "criterion met when < 300"
+ },
+ {
+  "name": "patient_has_finding_of_accessory_muscle_use_or_paradoxical_respiration_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently uses accessory respiratory muscles or has paradoxical breathing.",
+  "when_true": "Set to true if the patient currently uses accessory respiratory muscles or has paradoxical breathing.",
+  "when_false": "Set to false if the patient currently does not use accessory respiratory muscles or has paradoxical breathing.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently uses accessory respiratory muscles or has paradoxical breathing.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when < 18"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current systolic blood pressure in mmHg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current systolic blood pressure in mmHg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current systolic blood pressure in mmHg if it is known and documented.",
+  "polarity": "criterion met when < 90"
+ },
+ {
+  "name": "patient_glasgow_coma_scale_score_value_recorded_now",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current Glasgow coma scale score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current Glasgow coma scale score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current Glasgow coma scale score if it is known and documented.",
+  "polarity": "criterion met when < 8"
+ },
+ {
+  "name": "patient_airway_care_score_value_recorded_now",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current airway care score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current airway care score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current airway care score if it is known and documented.",
+  "polarity": "criterion met when >= 12"
+ },
+ {
+  "name": "patient_has_finding_of_abnormality_precluding_noninvasive_ventilation_interface_fit_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a problem preventing a proper NIV interface fit (agitation, non-cooperation, facial trauma, burns, surgery or anatomical abnormality).",
+  "when_true": "Set to true if the patient currently has a problem preventing a proper NIV interface fit (agitation, non-cooperation, facial trauma, burns, surgery or anatomical abnormality).",
+  "when_false": "Set to false if the patient currently does not have a problem preventing a proper NIV interface fit (agitation, non-cooperation, facial trauma, burns, surgery or anatomical abnormality).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a problem preventing a proper NIV interface fit (agitation, non-cooperation, facial trauma, burns, surgery or anatomical abnormality).",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_artificial_airway_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an artificial airway such as a tracheostomy tube or T-tube.",
+  "when_true": "Set to true if the patient currently has an artificial airway such as a tracheostomy tube or T-tube.",
+  "when_false": "Set to false if the patient currently does not have an artificial airway such as a tracheostomy tube or T-tube.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an artificial airway such as a tracheostomy tube or T-tube.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_contraindication_to_gastric_tube_insertion_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a contraindication to a naso- or orogastric tube.",
+  "when_true": "Set to true if the patient currently has a contraindication to a naso- or orogastric tube.",
+  "when_false": "Set to false if the patient currently does not have a contraindication to a naso- or orogastric tube.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a contraindication to a naso- or orogastric tube.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_number_of_organ_failures_value_recorded_now",
+  "type": "Int",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current number of organ failures.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current number of organ failures is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current number of organ failures if it is known and documented.",
+  "polarity": "criterion met when > 2"
+ },
+ {
+  "name": "patient_is_unwilling_to_undergo_nasogastric_catheter_placement_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unwilling to have a nasogastric catheter placed.",
+  "when_true": "Set to true if the patient is currently unwilling to have a nasogastric catheter placed.",
+  "when_false": "Set to false if the patient is not currently unwilling to have a nasogastric catheter placed.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unwilling to have a nasogastric catheter placed.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_phrenic_nerve_lesion_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a known phrenic nerve lesion.",
+  "when_true": "Set to true if the patient currently has a known phrenic nerve lesion.",
+  "when_false": "Set to false if the patient currently does not have a known phrenic nerve lesion.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a known phrenic nerve lesion.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_diaphragmatic_weakness_now@@suspected",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has suspected diaphragmatic weakness.",
+  "when_true": "Set to true if the patient currently has suspected diaphragmatic weakness.",
+  "when_false": "Set to false if the patient currently does not have suspected diaphragmatic weakness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has suspected diaphragmatic weakness.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_undergoing_home_noninvasive_ventilation_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently on home NIV therapy for chronic respiratory failure.",
+  "when_true": "Set to true if the patient is currently on home NIV therapy for chronic respiratory failure.",
+  "when_false": "Set to false if the patient is not currently on home NIV therapy for chronic respiratory failure.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently on home NIV therapy for chronic respiratory failure.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_noninvasive_ventilation_duration_for_current_illness_value_recorded_now_withunit_hours",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's hours of NIV already applied for the current illness.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's hours of NIV already applied for the current illness is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's hours of NIV already applied for the current illness if it is known and documented.",
+  "polarity": "criterion met when > 1"
+ },
+ {
+  "name": "patient_has_failed_to_provide_informed_consent_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has not provided informed consent.",
+  "when_true": "Set to true if the patient has not provided informed consent.",
+  "when_false": "Set to false if the patient does not have not provided informed consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has not provided informed consent.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_diaphragmatic_weakness_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of diaphragmatic weakness now.",
+  "when_true": "Set to true if the patient has has finding of diaphragmatic weakness now.",
+  "when_false": "Set to false if the patient does not have has finding of diaphragmatic weakness now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of diaphragmatic weakness now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

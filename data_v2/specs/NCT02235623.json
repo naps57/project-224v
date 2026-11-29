@@ -1,0 +1,27 @@
+{"cohorts": [],
+ "vars": {
+  "patient_sex_is_male_now": "is male",
+  "patient_age_value_recorded_now_withunit_months": ["Real", "current age in months"],
+  "patient_has_diagnosis_of_undescended_testis_now@@unilateral_non_palpable": "currently has a unilateral non-palpable testis",
+  "patient_has_diagnosis_of_undescended_testis_now": "currently has an undescended testis",
+  "patient_is_undergoing_diagnostic_laparoscopy_now": "is currently undergoing diagnostic laparoscopy",
+  "patient_has_finding_of_abdominal_undescended_testis_at_laparoscopy_now": "currently has an abdominal undescended testis found at laparoscopy",
+  "patient_has_finding_of_fowler_stephens_orchiopexy_appropriate_now": "currently has findings for which a Fowler-Stephens orchiopexy is appropriate",
+  "patient_has_diagnosis_of_bilateral_cryptorchidism_now": "currently has bilateral cryptorchidism",
+  "patient_has_finding_of_solitary_testis_now": "currently has a solitary testis",
+  "patient_has_finding_of_testis_reaching_contralateral_internal_ring_without_vessel_division_now": "currently has an intra-abdominal testis that reaches the contralateral internal ring with minimal mobilization without dividing the spermatic vessels",
+  "patient_is_selected_for_single_stage_primary_orchidopexy_by_surgeon_now": "is currently selected by the attending surgeon for single-stage primary orchidopexy"
+ },
+ "inclusion": [
+  {"c": [["O", "patient_sex_is_male_now"], ["O", "(and (>= patient_age_value_recorded_now_withunit_months 4.0) (<= patient_age_value_recorded_now_withunit_months 36.0))"]]},
+  {"c": [["P", "patient_has_diagnosis_of_undescended_testis_now@@unilateral_non_palpable"], ["O", "patient_is_undergoing_diagnostic_laparoscopy_now"], ["O", "patient_has_finding_of_abdominal_undescended_testis_at_laparoscopy_now"], ["O", "patient_has_finding_of_fowler_stephens_orchiopexy_appropriate_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (> patient_age_value_recorded_now_withunit_months 36.0))"]]},
+  {"c": [["O", "(not (< patient_age_value_recorded_now_withunit_months 4.0))"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_bilateral_cryptorchidism_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_solitary_testis_now)"]]},
+  {"c": [["O", "(not (not patient_has_finding_of_fowler_stephens_orchiopexy_appropriate_now))"]]},
+  {"c": [["O", "(not patient_has_finding_of_testis_reaching_contralateral_internal_ring_without_vessel_division_now)"]]},
+  {"c": [["C", "(not patient_is_selected_for_single_stage_primary_orchidopexy_by_surgeon_now)"]]}
+ ]}

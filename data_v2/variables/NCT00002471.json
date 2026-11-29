@@ -1,0 +1,156 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_undifferentiated_non_hodgkin_lymphoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has undifferentiated nonlymphoblastic non-Hodgkin lymphoma (Burkitt or non-Burkitt).",
+  "when_true": "Set to true if the patient currently has undifferentiated nonlymphoblastic non-Hodgkin lymphoma (Burkitt or non-Burkitt).",
+  "when_false": "Set to false if the patient currently does not have undifferentiated nonlymphoblastic non-Hodgkin lymphoma (Burkitt or non-Burkitt).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has undifferentiated nonlymphoblastic non-Hodgkin lymphoma (Burkitt or non-Burkitt).",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_undifferentiated_non_hodgkin_lymphoma_now@@newly_diagnosed",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has newly diagnosed undifferentiated nonlymphoblastic non-Hodgkin lymphoma.",
+  "when_true": "Set to true if the patient currently has newly diagnosed undifferentiated nonlymphoblastic non-Hodgkin lymphoma.",
+  "when_false": "Set to false if the patient currently does not have newly diagnosed undifferentiated nonlymphoblastic non-Hodgkin lymphoma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has newly diagnosed undifferentiated nonlymphoblastic non-Hodgkin lymphoma.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_diffuse_large_cell_lymphoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has large cell lymphoma.",
+  "when_true": "Set to true if the patient currently has large cell lymphoma.",
+  "when_false": "Set to false if the patient currently does not have large cell lymphoma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has large cell lymphoma.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_diffuse_large_cell_lymphoma_now@@newly_diagnosed_with_central_nervous_system_involvement",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has newly diagnosed large cell lymphoma with central nervous system involvement.",
+  "when_true": "Set to true if the patient currently has newly diagnosed large cell lymphoma with central nervous system involvement.",
+  "when_false": "Set to false if the patient currently does not have newly diagnosed large cell lymphoma with central nervous system involvement.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has newly diagnosed large cell lymphoma with central nervous system involvement.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_non_hodgkin_lymphoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has non-Hodgkin lymphoma.",
+  "when_true": "Set to true if the patient currently has non-Hodgkin lymphoma.",
+  "when_false": "Set to false if the patient currently does not have non-Hodgkin lymphoma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has non-Hodgkin lymphoma.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_non_hodgkin_lymphoma_now@@recurrent",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has recurrent non-Hodgkin lymphoma.",
+  "when_true": "Set to true if the patient currently has recurrent non-Hodgkin lymphoma.",
+  "when_false": "Set to false if the patient currently does not have recurrent non-Hodgkin lymphoma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has recurrent non-Hodgkin lymphoma.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_acute_lymphoblastic_leukemia_french_american_british_l3_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has L3 (mature B-cell) acute lymphoblastic leukemia.",
+  "when_true": "Set to true if the patient currently has L3 (mature B-cell) acute lymphoblastic leukemia.",
+  "when_false": "Set to false if the patient currently does not have L3 (mature B-cell) acute lymphoblastic leukemia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has L3 (mature B-cell) acute lymphoblastic leukemia.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_b_cell_leukemia_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has B-cell leukemia.",
+  "when_true": "Set to true if the patient currently has B-cell leukemia.",
+  "when_false": "Set to false if the patient currently does not have B-cell leukemia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has B-cell leukemia.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_lactate_dehydrogenase_at_least_500_old_method_or_2000_new_method_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has lactate dehydrogenase of at least 500 IU/L by the old method or at least 2,000 IU/L by the new method.",
+  "when_true": "Set to true if the patient currently has lactate dehydrogenase of at least 500 IU/L by the old method or at least 2,000 IU/L by the new method.",
+  "when_false": "Set to false if the patient currently does not have lactate dehydrogenase of at least 500 IU/L by the old method or at least 2,000 IU/L by the new method.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has lactate dehydrogenase of at least 500 IU/L by the old method or at least 2,000 IU/L by the new method.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_bone_marrow_lymphoblast_value_recorded_now_withunit_percent",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current percentage of lymphoblasts in the bone marrow.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current percentage of lymphoblasts in the bone marrow is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current percentage of lymphoblasts in the bone marrow if it is known and documented.",
+  "polarity": "criterion met when > 5"
+ },
+ {
+  "name": "patient_has_finding_of_lymphoblasts_on_cerebrospinal_fluid_cytospin_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has lymphoblasts on cerebrospinal fluid cytospin.",
+  "when_true": "Set to true if the patient currently has lymphoblasts on cerebrospinal fluid cytospin.",
+  "when_false": "Set to false if the patient currently does not have lymphoblasts on cerebrospinal fluid cytospin.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has lymphoblasts on cerebrospinal fluid cytospin.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_intracranial_mass_on_computed_tomography_or_magnetic_resonance_imaging_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intracranial mass on CT or MRI.",
+  "when_true": "Set to true if the patient currently has an intracranial mass on CT or MRI.",
+  "when_false": "Set to false if the patient currently does not have an intracranial mass on CT or MRI.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intracranial mass on CT or MRI.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_central_nervous_system_involvement_by_lymphoma_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has central nervous system involvement by the disease.",
+  "when_true": "Set to true if the patient currently has central nervous system involvement by the disease.",
+  "when_false": "Set to false if the patient currently does not have central nervous system involvement by the disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has central nervous system involvement by the disease.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_undergone_therapy_for_disease_other_than_non_hodgkin_lymphoma_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has had prior therapy for a disease other than non-Hodgkin lymphoma.",
+  "when_true": "Set to true if the patient has had prior therapy for a disease other than non-Hodgkin lymphoma.",
+  "when_false": "Set to false if the patient does not have had prior therapy for a disease other than non-Hodgkin lymphoma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had prior therapy for a disease other than non-Hodgkin lymphoma.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

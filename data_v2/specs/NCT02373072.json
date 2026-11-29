@@ -1,0 +1,25 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has idiopathic Parkinson's disease",
+  "patient_has_finding_of_levodopa_responsiveness_now": "is currently responsive to levodopa",
+  "patient_hoehn_and_yahr_stage_value_recorded_now": ["Real", "current Hoehn and Yahr stage"],
+  "patient_has_finding_of_motor_fluctuations_now": "currently has motor fluctuations",
+  "patient_is_taking_levodopa_containing_product_now@@stable": "is currently on a stable daily levodopa dose",
+  "patient_is_taking_levodopa_containing_product_now": "is currently taking levodopa",
+  "patient_levodopa_daily_dose_value_recorded_now_withunit_mg": ["Real", "current daily levodopa dose in mg"],
+  "patient_sex_is_female_now": "is female",
+  "patient_has_childbearing_potential_now": "currently has childbearing potential",
+  "patient_has_finding_of_troublesome_dyskinesia_inthehistory": "has a history of troublesome dyskinesias",
+  "patient_has_undergone_surgical_intervention_for_parkinson_disease_inthehistory": "has had surgery for Parkinson's disease"
+ },
+ "inclusion": [
+  {"aux": ["(=> patient_has_finding_of_levodopa_responsiveness_now patient_has_diagnosis_of_parkinson_disease_now)"], "c": [["P", "patient_has_finding_of_levodopa_responsiveness_now"]]},
+  {"c": [["O", "(and (>= patient_hoehn_and_yahr_stage_value_recorded_now 2.0) (<= patient_hoehn_and_yahr_stage_value_recorded_now 3.0))"]]},
+  {"c": [["O", "patient_has_finding_of_motor_fluctuations_now"]]},
+  {"c": [["O", "patient_is_taking_levodopa_containing_product_now@@stable"], ["O", "(>= patient_levodopa_daily_dose_value_recorded_now_withunit_mg 300.0)"]]},
+  {"c": [["O", "(not (and patient_sex_is_female_now patient_has_childbearing_potential_now))"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_finding_of_troublesome_dyskinesia_inthehistory)"]]},
+  {"c": [["O", "(not patient_has_undergone_surgical_intervention_for_parkinson_disease_inthehistory)"]]}
+ ]}

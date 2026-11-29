@@ -1,0 +1,36 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has a diagnosis of Parkinson's disease (including juvenile parkinsonism)",
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_finding_of_psychiatric_symptom_now": "currently has psychiatric symptoms such as confusion, hallucination, delusion, excitement, delirium or abnormal behaviour",
+  "patient_has_finding_of_symptomatic_orthostatic_hypotension_now": "currently has subjective symptoms from orthostatic hypotension",
+  "patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg": ["Real", "current systolic blood pressure in mmHg"],
+  "patient_has_diagnosis_of_heart_disease_now@@severe": "currently has severe cardiac disease",
+  "patient_has_diagnosis_of_kidney_disease_now@@severe": "currently has severe renal disease",
+  "patient_has_diagnosis_of_liver_disease_now@@severe": "currently has severe hepatic disease",
+  "patient_has_diagnosis_of_epilepsy_inthehistory": "has a current or past history of epilepsy",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_possibly_pregnant_now": "is possibly pregnant",
+  "patient_is_breastfeeding_now": "is currently lactating",
+  "patient_has_undergone_administration_of_investigational_product_inthepast6months": "has received another investigational product in the past 6 months, or is receiving one now",
+  "patient_is_incompetent_to_give_consent_now": "is currently judged incompetent to give consent",
+  "patient_is_judged_ineligible_by_investigator_now": "is currently judged ineligible by the investigator"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_parkinson_disease_now"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 20.0)"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_finding_of_psychiatric_symptom_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_symptomatic_orthostatic_hypotension_now)"]]},
+  {"c": [["O", "(not (< patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg 100.0))"]]},
+  {"c": [["O", "(not (or patient_has_diagnosis_of_heart_disease_now@@severe patient_has_diagnosis_of_kidney_disease_now@@severe patient_has_diagnosis_of_liver_disease_now@@severe))"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_epilepsy_inthehistory)"]]},
+  {"aux": ["(=> patient_is_pregnant_now patient_is_possibly_pregnant_now)"], "c": [["O", "(not (or patient_is_possibly_pregnant_now patient_is_breastfeeding_now))"]]},
+  {"c": [["O", "(not patient_has_undergone_administration_of_investigational_product_inthepast6months)"]]},
+  {"c": [["O", "(not patient_is_incompetent_to_give_consent_now)"]]},
+  {"c": [["C", "(not patient_is_judged_ineligible_by_investigator_now)"]]}
+ ]}

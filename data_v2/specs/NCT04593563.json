@@ -1,0 +1,26 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_given_written_informed_consent_now": "has signed the informed consent form",
+  "patient_age_value_recorded_now_in_years": ["Real", "age at screening in years"],
+  "patient_has_diagnosis_of_major_depressive_disorder_now": "currently meets DSM-5 criteria for major depressive disorder (single or recurrent episode) confirmed by MINI 7.0.2",
+  "patient_has_diagnosis_of_major_depressive_disorder_now@@single_episode": "currently has a single-episode major depressive disorder",
+  "patient_major_depressive_episode_duration_value_recorded_now_withunit_months": ["Real", "duration of the current depressive episode in months"],
+  "patient_has_diagnosis_of_malignant_neoplastic_disease_now": "currently has a diagnosed malignant neoplasm (ICD-10 C00-C97)",
+  "patient_hamilton_depression_rating_scale_17_score_value_recorded_now": ["Real", "HAM-D17 score at screening and baseline"],
+  "patient_is_taking_antidepressant_antipsychotic_or_medical_cannabis_now": "is currently taking antidepressant or antipsychotic medication or medical cannabis",
+  "patient_is_able_to_complete_assessments_and_visits_now": "is currently able to complete all assessments unassisted and attend all study visits",
+  "patient_has_capacity_to_consent_now": "currently has capacity to consent"
+ },
+ "inclusion": [
+  {"c": [["N", "patient_has_given_written_informed_consent_now"]]},
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"]]},
+  {"c": [["P", "patient_has_diagnosis_of_major_depressive_disorder_now"], ["O", "(=> patient_has_diagnosis_of_major_depressive_disorder_now@@single_episode (>= patient_major_depressive_episode_duration_value_recorded_now_withunit_months 3.0))"]]},
+  {"c": [["P", "patient_has_diagnosis_of_malignant_neoplastic_disease_now"]]},
+  {"c": [["O", "(>= patient_hamilton_depression_rating_scale_17_score_value_recorded_now 18.0)"]]},
+  {"c": [["O", "(not patient_is_taking_antidepressant_antipsychotic_or_medical_cannabis_now)"]]},
+  {"c": [["O", "patient_is_able_to_complete_assessments_and_visits_now"]]},
+  {"c": [["O", "patient_has_capacity_to_consent_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "true"]]}
+ ]}

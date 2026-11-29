@@ -1,0 +1,156 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_calcium_renal_calculus_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has calcium-based urinary stones.",
+  "when_true": "Set to true if the patient currently has calcium-based urinary stones.",
+  "when_false": "Set to false if the patient currently does not have calcium-based urinary stones.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has calcium-based urinary stones.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 19"
+ },
+ {
+  "name": "patient_has_finding_of_serious_disease_now@@additional",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has another serious disease.",
+  "when_true": "Set to true if the patient currently has another serious disease.",
+  "when_false": "Set to false if the patient currently does not have another serious disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another serious disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_serious_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a serious disease.",
+  "when_true": "Set to true if the patient currently has a serious disease.",
+  "when_false": "Set to false if the patient currently does not have a serious disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a serious disease.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_positive_urine_culture_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a positive urine culture.",
+  "when_true": "Set to true if the patient has a positive urine culture.",
+  "when_false": "Set to false if the patient does not have a positive urine culture.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a positive urine culture.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplastic_disease_now@@active",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has active cancer.",
+  "when_true": "Set to true if the patient currently has active cancer.",
+  "when_false": "Set to false if the patient currently does not have active cancer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has active cancer.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_recurrent_urinary_tract_infection_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has recurrent urinary infections.",
+  "when_true": "Set to true if the patient currently has recurrent urinary infections.",
+  "when_false": "Set to false if the patient currently does not have recurrent urinary infections.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has recurrent urinary infections.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_gross_hematuria_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has gross hematuria.",
+  "when_true": "Set to true if the patient currently has gross hematuria.",
+  "when_false": "Set to false if the patient currently does not have gross hematuria.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has gross hematuria.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_thiazide_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking thiazides.",
+  "when_true": "Set to true if the patient is currently taking thiazides.",
+  "when_false": "Set to false if the patient is not currently taking thiazides.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking thiazides.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_willing_to_stop_thiazide_for_2_weeks_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently willing to stop thiazides for 2 weeks before the study.",
+  "when_true": "Set to true if the patient is currently willing to stop thiazides for 2 weeks before the study.",
+  "when_false": "Set to false if the patient is not currently willing to stop thiazides for 2 weeks before the study.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently willing to stop thiazides for 2 weeks before the study.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_unable_to_provide_informed_consent_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unable to give informed consent.",
+  "when_true": "Set to true if the patient is currently unable to give informed consent.",
+  "when_false": "Set to false if the patient is not currently unable to give informed consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unable to give informed consent.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_refused_by_investigator_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently refused inclusion by the investigator.",
+  "when_true": "Set to true if the patient is currently refused inclusion by the investigator.",
+  "when_false": "Set to false if the patient is not currently refused inclusion by the investigator.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently refused inclusion by the investigator.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_malignant_neoplastic_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has diagnosis of malignant neoplastic disease now.",
+  "when_true": "Set to true if the patient has has diagnosis of malignant neoplastic disease now.",
+  "when_false": "Set to false if the patient does not have has diagnosis of malignant neoplastic disease now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has diagnosis of malignant neoplastic disease now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

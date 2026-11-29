@@ -1,0 +1,134 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_has_diagnosis_of_polycystic_ovary_syndrome_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently meets diagnostic criteria for polycystic ovary syndrome.",
+  "when_true": "Set to true if the patient currently meets diagnostic criteria for polycystic ovary syndrome.",
+  "when_false": "Set to false if the patient currently does not meet diagnostic criteria for polycystic ovary syndrome.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently meets diagnostic criteria for polycystic ovary syndrome.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current body mass index in kg/m2.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current body mass index in kg/m2 is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current body mass index in kg/m2 if it is known and documented.",
+  "polarity": "criterion met when >= 27"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hypertensive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has hypertension.",
+  "when_true": "Set to true if the patient currently has hypertension.",
+  "when_false": "Set to false if the patient currently does not have hypertension.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has hypertension.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_type_2_diabetes_mellitus_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has type 2 diabetes.",
+  "when_true": "Set to true if the patient currently has type 2 diabetes.",
+  "when_false": "Set to false if the patient currently does not have type 2 diabetes.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has type 2 diabetes.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_dyslipidemia_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has dyslipidemia.",
+  "when_true": "Set to true if the patient currently has dyslipidemia.",
+  "when_false": "Set to false if the patient currently does not have dyslipidemia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has dyslipidemia.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_systolic_blood_pressure_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current systolic blood pressure in mmHg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current systolic blood pressure in mmHg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current systolic blood pressure in mmHg if it is known and documented.",
+  "polarity": "criterion met when >= 180"
+ },
+ {
+  "name": "patient_diastolic_blood_pressure_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current diastolic blood pressure in mmHg.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current diastolic blood pressure in mmHg is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current diastolic blood pressure in mmHg if it is known and documented.",
+  "polarity": "criterion met when >= 100"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_breastfeeding_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently lactating.",
+  "when_true": "Set to true if the patient is currently lactating.",
+  "when_false": "Set to false if the patient is not currently lactating.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently lactating.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_sulfonylurea_or_insulin_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently a diabetic using a sulfonylurea or insulin.",
+  "when_true": "Set to true if the patient is currently a diabetic using a sulfonylurea or insulin.",
+  "when_false": "Set to false if the patient is not currently a diabetic using a sulfonylurea or insulin.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently a diabetic using a sulfonylurea or insulin.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_allergy_or_intolerance_to_topiramate_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a known allergy or intolerance to topiramate.",
+  "when_true": "Set to true if the patient currently has a known allergy or intolerance to topiramate.",
+  "when_false": "Set to false if the patient currently does not have a known allergy or intolerance to topiramate.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a known allergy or intolerance to topiramate.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

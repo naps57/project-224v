@@ -1,0 +1,10 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_major_depressive_disorder_now": "currently has major depressive disorder",
+  "patient_has_finding_of_normal_or_corrected_vision_now": "currently has normal or corrected-to-normal vision"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_major_depressive_disorder_now"]]},
+  {"c": [["O", "patient_has_finding_of_normal_or_corrected_vision_now"]]}
+ ],
+ "exclusion": []}

@@ -1,0 +1,68 @@
+[
+ {
+  "name": "patient_has_finding_of_healthy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently healthy, established by medical history, physical examination and clinical judgment.",
+  "when_true": "Set to true if the patient is currently healthy, established by medical history, physical examination and clinical judgment.",
+  "when_false": "Set to false if the patient is not currently healthy, established by medical history, physical examination and clinical judgment.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently healthy, established by medical history, physical examination and clinical judgment.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_age_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in months if it is known and documented.",
+  "polarity": "criterion met when >= 6"
+ },
+ {
+  "name": "patient_has_finding_of_normal_intelligence_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has normal intelligence.",
+  "when_true": "Set to true if the patient currently has normal intelligence.",
+  "when_false": "Set to false if the patient currently does not have normal intelligence.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has normal intelligence.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_undergone_meningococcal_group_a_c_vaccination_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has received group A, C polysaccharide meningococcal vaccine.",
+  "when_true": "Set to true if the patient has received group A, C polysaccharide meningococcal vaccine.",
+  "when_false": "Set to false if the patient does not have received group A, C polysaccharide meningococcal vaccine.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received group A, C polysaccharide meningococcal vaccine.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_haemophilus_influenzae_type_b_vaccination_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has received type b Haemophilus influenzae vaccine.",
+  "when_true": "Set to true if the patient has received type b Haemophilus influenzae vaccine.",
+  "when_false": "Set to false if the patient does not have received type b Haemophilus influenzae vaccine.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received type b Haemophilus influenzae vaccine.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_axillary_temperature_value_recorded_now_withunit_celsius",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current axillary temperature in degrees Celsius.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current axillary temperature in degrees Celsius is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current axillary temperature in degrees Celsius if it is known and documented.",
+  "polarity": "criterion met when < 37"
+ }
+]

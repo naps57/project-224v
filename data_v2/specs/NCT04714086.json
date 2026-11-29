@@ -1,0 +1,52 @@
+{"cohorts": ["Indolent systemic mastocytosis expanded access", "Solid tumor post-trial access for BLU-285-1107 participants"],
+ "vars": {
+  "patient_has_diagnosis_of_indolent_systemic_mastocytosis_now": "currently has a confirmed diagnosis of indolent systemic mastocytosis by WHO criteria",
+  "patient_is_ineligible_for_or_screen_failed_ongoing_trial_now": "is currently ineligible for, or screen-failed from, an ongoing clinical trial",
+  "patient_has_finding_of_aminotransferase_above_3_times_upper_limit_of_normal_not_due_to_mast_cell_infiltration_now": "currently has AST or ALT above 3 times ULN not due to suspected mast cell liver infiltration",
+  "patient_has_finding_of_bilirubin_above_protocol_limit_now": "currently has total bilirubin above 1.5 times ULN (3 times with Gilbert's) not due to mast cell liver infiltration",
+  "patient_has_finding_of_renal_impairment_egfr_below_30_or_creatinine_above_1_5_uln_now": "currently has eGFR below 30 mL/min/1.73 m2 or creatinine above 1.5 times ULN",
+  "patient_platelet_count_value_recorded_now_withunit_per_microliter": ["Real", "current platelet count per microliter"],
+  "patient_has_diagnosis_of_cerebrovascular_accident_or_transient_ischemic_attack_inthepast1years": "has had a stroke or TIA within 1 year before the first dose",
+  "patient_has_finding_of_risk_of_intracranial_bleeding_now": "currently has a known risk or recent (12 months) history of intracranial bleeding",
+  "patient_has_finding_of_primary_brain_malignancy_or_brain_metastases_now": "currently has a primary brain malignancy or brain metastases",
+  "patient_has_finding_of_uncontrolled_cardiovascular_disease_now": "currently has clinically significant uncontrolled cardiovascular disease",
+  "patient_has_childbearing_potential_now": "currently is not postmenopausal or surgically sterile",
+  "patient_is_unwilling_to_use_highly_effective_contraception_now": "is currently unwilling to abstain or use highly effective contraception through 6 weeks after avapritinib",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently breastfeeding",
+  "patient_has_undergone_major_surgery_inthepast14days": "has had a major surgical procedure in the past 14 days",
+  "patient_has_hypersensitivity_to_avapritinib_now": "currently has known hypersensitivity to avapritinib or its excipients",
+  "patient_is_receiving_investigational_agent_now": "is currently receiving an investigational agent in another interventional study",
+  "patient_has_diagnosis_of_other_myeloproliferative_neoplasm_now": "currently has another myeloproliferative neoplasm",
+  "patient_has_received_avapritinib_in_blu_285_1107_with_continued_benefit_now": "has received avapritinib in the BLU-285-1107 trial and continues to benefit"
+ },
+ "inclusion": {
+  "a": [
+   {"c": [["O", "true"]]},
+   {"c": [["O", "true"]]},
+   {"c": [["P", "patient_has_diagnosis_of_indolent_systemic_mastocytosis_now"]]},
+   {"c": [["O", "patient_is_ineligible_for_or_screen_failed_ongoing_trial_now"]]}
+  ],
+  "b": [
+   {"c": [["P", "patient_has_received_avapritinib_in_blu_285_1107_with_continued_benefit_now"]]}
+  ]},
+ "exclusion": {
+  "a": [
+   {"c": [["O", "true"]]},
+   {"c": [["O", "(not patient_has_finding_of_aminotransferase_above_3_times_upper_limit_of_normal_not_due_to_mast_cell_infiltration_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_bilirubin_above_protocol_limit_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_renal_impairment_egfr_below_30_or_creatinine_above_1_5_uln_now)"]]},
+   {"c": [["O", "(not (< patient_platelet_count_value_recorded_now_withunit_per_microliter 100000.0))"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_cerebrovascular_accident_or_transient_ischemic_attack_inthepast1years)"]]},
+   {"c": [["O", "(not patient_has_finding_of_risk_of_intracranial_bleeding_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_primary_brain_malignancy_or_brain_metastases_now)"]]},
+   {"c": [["O", "(not patient_has_finding_of_uncontrolled_cardiovascular_disease_now)"]]},
+   {"c": [["N", "(not (and patient_has_childbearing_potential_now patient_is_unwilling_to_use_highly_effective_contraception_now))"]]},
+   {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]},
+   {"c": [["O", "(not patient_has_undergone_major_surgery_inthepast14days)"]]},
+   {"c": [["O", "(not patient_has_hypersensitivity_to_avapritinib_now)"]]},
+   {"c": [["O", "(not patient_is_receiving_investigational_agent_now)"]]},
+   {"c": [["O", "(not patient_has_diagnosis_of_other_myeloproliferative_neoplasm_now)"]]}
+  ],
+  "b": []}
+}

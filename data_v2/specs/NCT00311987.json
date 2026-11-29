@@ -1,0 +1,36 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently lactating",
+  "patient_has_childbearing_potential_now": "currently has reproductive (childbearing or fathering) potential",
+  "patient_is_using_reliable_contraception_now": "is currently using a reliable means of contraception",
+  "patient_has_finding_of_low_density_lipoprotein_cholesterol_above_ncep_goal_now": "currently has LDL cholesterol above the NCEP ATP III goal for their risk category",
+  "patient_has_finding_of_coronary_heart_disease_or_equivalent_risk_category_now": "is currently in the coronary heart disease or coronary heart disease equivalent risk category, with an LDL goal below 100 mg/dL",
+  "patient_low_density_lipoprotein_cholesterol_value_recorded_now_withunit_mg_per_dl": ["Real", "current baseline LDL cholesterol in mg/dL"],
+  "patient_triglyceride_value_recorded_now_withunit_mg_per_dl": ["Real", "current baseline triglyceride level in mg/dL"],
+  "patient_has_finding_of_thyroid_function_tests_normal_now": "currently has normal thyroid function tests (total T3, total T4 and TSH)",
+  "patient_hemoglobin_a1c_value_recorded_now_withunit_percent": ["Real", "current hemoglobin A1c in percent"],
+  "patient_has_diagnosis_of_diabetes_mellitus_now": "currently has diabetes mellitus",
+  "patient_is_on_stable_oral_hypoglycemic_or_insulin_regimen_now": "is currently on a stable oral hypoglycemic or insulin regimen",
+  "patient_is_taking_lipid_modifying_agent_now": "is currently taking lipid modification pharmacotherapy",
+  "patient_is_taking_lipid_modifying_agent_now@@stable_including_statin_for_at_least_2_weeks": "has been on stable lipid modification pharmacotherapy including a statin for at least 2 weeks",
+  "patient_is_taking_statin_now@@at_least_half_maximal_dose": "is currently taking at least half of the maximal statin dose",
+  "patient_has_finding_of_intolerance_to_statin_now": "currently has statin intolerance that prevents reaching those doses",
+  "patient_is_able_to_give_informed_consent_now": "is currently able to give informed consent"
+ },
+ "inclusion": [
+  {"c": [["O", "true"]]},
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"]]},
+  {"c": [["O", "(not patient_is_pregnant_now)"], ["O", "(not patient_is_breastfeeding_now)"], ["N", "(=> patient_has_childbearing_potential_now patient_is_using_reliable_contraception_now)"]]},
+  {"c": [["P", "patient_has_finding_of_low_density_lipoprotein_cholesterol_above_ncep_goal_now"]]},
+  {"c": [["O", "patient_has_finding_of_coronary_heart_disease_or_equivalent_risk_category_now"]]},
+  {"c": [["O", "(and (>= patient_low_density_lipoprotein_cholesterol_value_recorded_now_withunit_mg_per_dl 100.0) (<= patient_low_density_lipoprotein_cholesterol_value_recorded_now_withunit_mg_per_dl 160.0))"], ["O", "(and (>= patient_triglyceride_value_recorded_now_withunit_mg_per_dl 100.0) (<= patient_triglyceride_value_recorded_now_withunit_mg_per_dl 500.0))"]]},
+  {"c": [["O", "patient_has_finding_of_thyroid_function_tests_normal_now"]]},
+  {"c": [["O", "(< patient_hemoglobin_a1c_value_recorded_now_withunit_percent 8.5)"], ["O", "(=> patient_has_diagnosis_of_diabetes_mellitus_now patient_is_on_stable_oral_hypoglycemic_or_insulin_regimen_now)"]]},
+  {"c": [["O", "patient_is_taking_lipid_modifying_agent_now@@stable_including_statin_for_at_least_2_weeks"], ["O", "(or patient_is_taking_statin_now@@at_least_half_maximal_dose patient_has_finding_of_intolerance_to_statin_now)"]]},
+  {"c": [["N", "patient_is_able_to_give_informed_consent_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "true"]]}
+ ]}

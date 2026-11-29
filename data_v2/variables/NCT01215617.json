@@ -1,0 +1,101 @@
+[
+ {
+  "name": "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current body mass index in kg/m2.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current body mass index in kg/m2 is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current body mass index in kg/m2 if it is known and documented.",
+  "polarity": "criterion met when >= 30"
+ },
+ {
+  "name": "patient_apnea_hypopnea_index_value_recorded_now_withunit_events_per_hour",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current apnea-hypopnea index in events per hour.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current apnea-hypopnea index in events per hour is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current apnea-hypopnea index in events per hour if it is known and documented.",
+  "polarity": "criterion met when > 10"
+ },
+ {
+  "name": "patient_has_finding_of_comorbidity_now@@significant",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a significant comorbidity.",
+  "when_true": "Set to true if the patient currently has a significant comorbidity.",
+  "when_false": "Set to false if the patient currently does not have a significant comorbidity.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a significant comorbidity.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_able_to_exercise_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently able to exercise.",
+  "when_true": "Set to true if the patient is currently able to exercise.",
+  "when_false": "Set to false if the patient is not currently able to exercise.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently able to exercise.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_comorbidity_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a comorbidity.",
+  "when_true": "Set to true if the patient currently has a comorbidity.",
+  "when_false": "Set to false if the patient currently does not have a comorbidity.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a comorbidity.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_unable_to_exercise_due_to_musculoskeletal_condition_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unable to exercise because of a musculoskeletal condition.",
+  "when_true": "Set to true if the patient is currently unable to exercise because of a musculoskeletal condition.",
+  "when_false": "Set to false if the patient is not currently unable to exercise because of a musculoskeletal condition.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unable to exercise because of a musculoskeletal condition.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_ischemic_heart_disease_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has known ischemic cardiovascular disease.",
+  "when_true": "Set to true if the patient currently has known ischemic cardiovascular disease.",
+  "when_false": "Set to false if the patient currently does not have known ischemic cardiovascular disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has known ischemic cardiovascular disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_drug_abuse_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently abuses drugs.",
+  "when_true": "Set to true if the patient currently abuses drugs.",
+  "when_false": "Set to false if the patient currently does not abuse drugs.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently abuses drugs.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_mental_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a mental illness.",
+  "when_true": "Set to true if the patient currently has a mental illness.",
+  "when_false": "Set to false if the patient currently does not have a mental illness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a mental illness.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

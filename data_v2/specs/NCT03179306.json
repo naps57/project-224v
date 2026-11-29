@@ -1,0 +1,8 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_deidentified_images_and_data_in_nci_cervical_studies_now": "has de-identified cervical images and clinical data in the NCI studies"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_deidentified_images_and_data_in_nci_cervical_studies_now"]]}
+ ],
+ "exclusion": []}

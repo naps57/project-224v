@@ -1,0 +1,34 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_diagnosis_of_major_depressive_disorder_now@@unipolar": "currently has unipolar major depression",
+  "patient_has_diagnosis_of_major_depressive_disorder_now": "currently has major depression",
+  "patient_madrs_score_value_recorded_now": ["Real", "current MADRS score"],
+  "patient_cane_score_value_recorded_now": ["Real", "current Camberwell Assessment of Need for the Elderly (CANE) unmet-need score"],
+  "patient_has_capacity_to_provide_written_consent_now": "currently has capacity to give written consent",
+  "patient_has_working_knowledge_of_english_now": "currently has a working knowledge of English",
+  "patient_has_diagnosis_of_psychotic_depression_now": "currently has psychotic depression",
+  "patient_has_finding_of_suicidal_ideation_now@@active": "currently has active suicidal ideation",
+  "patient_has_diagnosis_of_antisocial_personality_disorder_now": "currently has antisocial personality disorder by DSM-IV",
+  "patient_mini_mental_state_examination_score_value_recorded_now": ["Real", "current MMSE score"],
+  "patient_has_diagnosis_of_dementia_now": "currently has a clinical diagnosis of dementia by DSM-IV",
+  "patient_is_receiving_specialist_psychiatric_care_now": "is currently receiving specialist psychiatric care",
+  "patient_has_finding_of_acute_or_severe_medical_illness_inthepast3months": "has had an acute or severe medical illness (delirium, metastatic cancer, decompensated cardiac, liver or kidney failure, major surgery, stroke or myocardial infarction) in the past 3 months",
+  "patient_is_taking_depression_inducing_drug_now": "is currently taking a drug that often causes depression, such as steroids, reserpine, alpha-methyldopa, tamoxifen or vincristine"
+ },
+ "inclusion": [
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 60.0)"]]},
+  {"c": [["P", "patient_has_diagnosis_of_major_depressive_disorder_now@@unipolar"]]},
+  {"c": [["O", "(>= patient_madrs_score_value_recorded_now 18.0)"]]},
+  {"c": [["O", "(> patient_cane_score_value_recorded_now 0.0)"]]},
+  {"c": [["O", "patient_has_capacity_to_provide_written_consent_now"]]},
+  {"c": [["O", "patient_has_working_knowledge_of_english_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_psychotic_depression_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_suicidal_ideation_now@@active)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_antisocial_personality_disorder_now)"]]},
+  {"c": [["O", "(not (< patient_mini_mental_state_examination_score_value_recorded_now 24.0))"], ["O", "(not patient_has_diagnosis_of_dementia_now)"]]},
+  {"c": [["O", "(not patient_is_receiving_specialist_psychiatric_care_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_acute_or_severe_medical_illness_inthepast3months)"], ["O", "(not patient_is_taking_depression_inducing_drug_now)"]]}
+ ]}

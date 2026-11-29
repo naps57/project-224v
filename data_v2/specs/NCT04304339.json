@@ -1,0 +1,24 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_respiratory_rate_value_recorded_now_withunit_per_minute": ["Real", "current respiratory rate per minute"],
+  "patient_has_finding_of_paradoxical_abdominal_motion_now": "currently has paradoxical motion of the abdomen",
+  "patient_has_finding_of_intercostal_retraction_now": "currently has intercostal retraction",
+  "patient_arterial_paco2_value_recorded_now_withunit_mm_hg": ["Real", "PaCO2 before or within 12 hours after ICU admission (stated threshold 45)"],
+  "patient_has_refused_informed_consent_now": "refuses to give informed consent",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_dying_now": "is currently dying"
+ },
+ "inclusion": [
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"], ["O", "(or (>= patient_respiratory_rate_value_recorded_now_withunit_per_minute 25.0) patient_has_finding_of_paradoxical_abdominal_motion_now patient_has_finding_of_intercostal_retraction_now)"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["P", "(> patient_arterial_paco2_value_recorded_now_withunit_mm_hg 45.0)"]]}
+ ],
+ "exclusion": [
+  {"c": [["C", "(not patient_has_refused_informed_consent_now)"]]},
+  {"c": [["O", "(not patient_is_pregnant_now)"]]},
+  {"c": [["O", "(not (< patient_age_value_recorded_now_in_years 18.0))"]]},
+  {"c": [["O", "(not patient_is_dying_now)"]]}
+ ]}

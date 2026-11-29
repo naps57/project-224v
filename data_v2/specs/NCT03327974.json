@@ -1,0 +1,40 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_finding_of_major_depressive_episode_now": "currently has a characterized depressive episode assessed by the clinician",
+  "patient_madrs_score_value_recorded_now": ["Real", "current MADRS score"],
+  "patient_is_starting_or_switching_antidepressant_monotherapy_now": "is currently starting or switching to a single antidepressant",
+  "patient_has_given_written_informed_consent_now": "has signed informed consent",
+  "patient_is_able_to_understand_study_now": "is currently able to understand the nature, purpose and methods of the study",
+  "patient_speaks_french_now": "currently speaks French",
+  "patient_is_able_to_understand_and_conduct_clinical_assessments_now": "is currently able to understand and complete the clinical assessments",
+  "patient_has_diagnosis_of_bipolar_disorder_now": "currently has bipolar disorder",
+  "patient_has_diagnosis_of_schizophrenia_now": "currently has schizophrenia",
+  "patient_has_finding_of_alcohol_or_substance_dependence_now": "currently has alcohol or other substance dependence",
+  "patient_has_finding_of_major_depressive_episode_now@@mixed_psychotic_melancholic_or_catatonic_features": "currently has a depressive episode with mixed, psychotic, melancholic or catatonic features",
+  "patient_has_finding_of_madrs_item_score_at_least_5_now": "currently scores 5 or more on any single MADRS item",
+  "patient_is_under_legal_protection_now": "is currently under legal protection (guardianship or curatorship)",
+  "patient_is_in_exclusion_period_from_another_protocol_now": "is currently in an exclusion period from another protocol",
+  "patient_is_not_affiliated_to_social_security_now": "is currently not affiliated with or a beneficiary of a social security scheme",
+  "patient_is_pregnant_now": "is currently pregnant",
+  "patient_is_breastfeeding_now": "is currently breastfeeding"
+ },
+ "inclusion": [
+  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 65.0))"]]},
+  {"c": [["P", "patient_has_finding_of_major_depressive_episode_now"]]},
+  {"c": [["O", "(> patient_madrs_score_value_recorded_now 20.0)"]]},
+  {"c": [["O", "patient_is_starting_or_switching_antidepressant_monotherapy_now"]]},
+  {"c": [["N", "patient_has_given_written_informed_consent_now"]]},
+  {"c": [["O", "patient_is_able_to_understand_study_now"]]},
+  {"c": [["O", "patient_speaks_french_now"]]},
+  {"c": [["O", "patient_is_able_to_understand_and_conduct_clinical_assessments_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (or patient_has_diagnosis_of_bipolar_disorder_now patient_has_diagnosis_of_schizophrenia_now patient_has_finding_of_alcohol_or_substance_dependence_now))"]]},
+  {"c": [["O", "(not patient_has_finding_of_major_depressive_episode_now@@mixed_psychotic_melancholic_or_catatonic_features)"]]},
+  {"c": [["O", "(not patient_has_finding_of_madrs_item_score_at_least_5_now)"]]},
+  {"c": [["O", "(not patient_is_under_legal_protection_now)"]]},
+  {"c": [["O", "(not patient_is_in_exclusion_period_from_another_protocol_now)"]]},
+  {"c": [["O", "(not patient_is_not_affiliated_to_social_security_now)"]]},
+  {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"]]}
+ ]}

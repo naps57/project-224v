@@ -1,0 +1,101 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_has_finding_of_healthy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently a healthy adult volunteer.",
+  "when_true": "Set to true if the patient is currently a healthy adult volunteer.",
+  "when_false": "Set to false if the patient is not currently a healthy adult volunteer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently a healthy adult volunteer.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_sex_is_female_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is female.",
+  "when_true": "Set to true if the patient is female.",
+  "when_false": "Set to false if the patient is not female.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is female.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_childbearing_potential_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has childbearing potential.",
+  "when_true": "Set to true if the patient currently has childbearing potential.",
+  "when_false": "Set to false if the patient currently does not have childbearing potential.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has childbearing potential.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_concomitant_illness_now@@significant",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a significant concomitant illness.",
+  "when_true": "Set to true if the patient currently has a significant concomitant illness.",
+  "when_false": "Set to false if the patient currently does not have a significant concomitant illness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a significant concomitant illness.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_allergy_to_gold_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an allergy to gold.",
+  "when_true": "Set to true if the patient currently has an allergy to gold.",
+  "when_false": "Set to false if the patient currently does not have an allergy to gold.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an allergy to gold.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_immunosuppression_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has immunosuppression due to disease or treatment.",
+  "when_true": "Set to true if the patient currently has immunosuppression due to disease or treatment.",
+  "when_false": "Set to false if the patient currently does not have immunosuppression due to disease or treatment.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has immunosuppression due to disease or treatment.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_influenza_vaccination_in_2005_or_2006",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient had an influenza vaccination in 2005 or 2006.",
+  "when_true": "Set to true if the patient had an influenza vaccination in 2005 or 2006.",
+  "when_false": "Set to false if the patient did not have an influenza vaccination in 2005 or 2006.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient had an influenza vaccination in 2005 or 2006.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_concomitant_illness_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a concomitant illness.",
+  "when_true": "Set to true if the patient currently has a concomitant illness.",
+  "when_false": "Set to false if the patient currently does not have a concomitant illness.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a concomitant illness.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

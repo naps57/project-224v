@@ -1,0 +1,12 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_is_approved_for_gastric_bypass_surgery_now": "is currently approved for gastric bypass surgery"
+ },
+ "inclusion": [
+  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 18.0) (<= patient_age_value_recorded_now_in_years 65.0))"]]},
+  {"c": [["P", "patient_is_approved_for_gastric_bypass_surgery_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not (not patient_is_approved_for_gastric_bypass_surgery_now))"]]}
+ ]}

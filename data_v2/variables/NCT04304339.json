@@ -1,0 +1,90 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_respiratory_rate_value_recorded_now_withunit_per_minute",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current respiratory rate per minute.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current respiratory rate per minute is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current respiratory rate per minute if it is known and documented.",
+  "polarity": "criterion met when >= 25"
+ },
+ {
+  "name": "patient_has_finding_of_paradoxical_abdominal_motion_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has paradoxical motion of the abdomen.",
+  "when_true": "Set to true if the patient currently has paradoxical motion of the abdomen.",
+  "when_false": "Set to false if the patient currently does not have paradoxical motion of the abdomen.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has paradoxical motion of the abdomen.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_finding_of_intercostal_retraction_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has intercostal retraction.",
+  "when_true": "Set to true if the patient currently has intercostal retraction.",
+  "when_false": "Set to false if the patient currently does not have intercostal retraction.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has intercostal retraction.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_arterial_paco2_value_recorded_now_withunit_mm_hg",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's PaCO2 before or within 12 hours after ICU admission (stated threshold 45).",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's PaCO2 before or within 12 hours after ICU admission (stated threshold 45) is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's PaCO2 before or within 12 hours after ICU admission (stated threshold 45) if it is known and documented.",
+  "polarity": "criterion met when > 45"
+ },
+ {
+  "name": "patient_has_refused_informed_consent_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient refuses to give informed consent.",
+  "when_true": "Set to true if the patient refuses to give informed consent.",
+  "when_false": "Set to false if the patient does not refuse to give informed consent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient refuses to give informed consent.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_dying_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently dying.",
+  "when_true": "Set to true if the patient is currently dying.",
+  "when_false": "Set to false if the patient is not currently dying.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently dying.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

@@ -1,0 +1,41 @@
+;; ===================== QUALIFIER LINKER =====================
+;; Rule: add (qualifier => stem) only when BOTH are Bool; remove (stem => qualifier); drop ill-typed implications.
+;; Added_aux=0 Removed_reverse=0 Removed_illtyped=0 Skipped_nonbool_pairs=0
+;; =============================================================
+
+;; Declarations/definitions (original + any auto-added Bool stems)
+(declare-const patient_has_finding_of_satisfactory_colposcopy_now Bool)
+(declare-const patient_is_pregnant_now Bool)
+(declare-const patient_is_breastfeeding_now Bool)
+(declare-const patient_has_finding_of_immunosuppression_now Bool)
+(declare-const patient_has_undergone_therapeutic_hpv_vaccination_inthehistory Bool)
+(declare-const patient_has_finding_of_hepatitis_c_hepatitis_b_or_hiv_positive_now Bool)
+(declare-const patient_has_undergone_transfusion_of_blood_product_inthepast3months Bool)
+(declare-const patient_has_undergone_licensed_vaccine_administration_inthepast2weeks Bool)
+(declare-const patient_has_participated_in_investigational_trial_inthepast30days Bool)
+(declare-const patient_has_diagnosis_of_cardiac_pre_excitation_syndrome_now Bool)
+(declare-const patient_has_finding_of_seizure_inthepast5years Bool)
+(declare-const patient_has_finding_of_skin_lesion_or_implant_near_vaccination_site_now Bool)
+(declare-const patient_has_electronic_medical_implant_now Bool)
+(declare-const patient_has_finding_of_drug_or_alcohol_use_interfering_with_adherence_now Bool)
+(declare-const patient_has_finding_of_tendency_for_severe_hemorrhage_after_trauma_now Bool)
+(declare-const patient_is_prisoner_or_compulsorily_detained_now Bool)
+(declare-const patient_has_finding_of_condition_limiting_evaluation_per_investigator_now Bool)
+
+;; Other kept assertions
+(assert (! (not (not patient_has_finding_of_satisfactory_colposcopy_now)) :named REQ0_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (or patient_is_pregnant_now patient_is_breastfeeding_now)) :named REQ1_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_immunosuppression_now) :named REQ2_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_undergone_therapeutic_hpv_vaccination_inthehistory) :named REQ3_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_hepatitis_c_hepatitis_b_or_hiv_positive_now) :named REQ4_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_undergone_transfusion_of_blood_product_inthepast3months) :named REQ5_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_undergone_licensed_vaccine_administration_inthepast2weeks) :named REQ6_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_participated_in_investigational_trial_inthepast30days) :named REQ7_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_diagnosis_of_cardiac_pre_excitation_syndrome_now) :named REQ8_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_seizure_inthepast5years) :named REQ9_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_skin_lesion_or_implant_near_vaccination_site_now) :named REQ10_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_electronic_medical_implant_now) :named REQ11_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_drug_or_alcohol_use_interfering_with_adherence_now) :named REQ12_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_tendency_for_severe_hemorrhage_after_trauma_now) :named REQ13_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_is_prisoner_or_compulsorily_detained_now) :named REQ14_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_condition_limiting_evaluation_per_investigator_now) :named REQ15_COMPONENT0_CAN_ALWAYS_GO_FROM_SATISFIED_TO_NOTSATISFIED))

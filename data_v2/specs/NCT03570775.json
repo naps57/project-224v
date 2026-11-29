@@ -1,0 +1,17 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_finding_of_neonatal_hyperbilirubinemia_requiring_phototherapy_now": "currently has hyperbilirubinemia requiring phototherapy by American Academy of Pediatrics guidelines",
+  "patient_birth_weight_value_recorded_withunit_grams": ["Real", "birth weight in grams"],
+  "patient_has_parental_informed_consent_now": "has signed informed consent from the parents",
+  "patient_has_diagnosis_of_pemphigus_scalded_skin_or_burns_now": "currently has pemphigus, scalded skin or burns that make phototherapy difficult",
+  "patient_requires_transfer_to_another_institution_now": "currently requires transfer to another institution by their health insurer"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_finding_of_neonatal_hyperbilirubinemia_requiring_phototherapy_now"]]},
+  {"c": [["O", "(> patient_birth_weight_value_recorded_withunit_grams 2000.0)"]]},
+  {"c": [["N", "patient_has_parental_informed_consent_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_pemphigus_scalded_skin_or_burns_now)"]]},
+  {"c": [["C", "(not patient_requires_transfer_to_another_institution_now)"]]}
+ ]}

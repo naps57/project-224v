@@ -1,0 +1,16 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_paget_disease_of_bone_now": "currently has Paget's disease of bone",
+  "patient_has_diagnosis_of_paget_disease_of_bone_now@@monostotic": "currently has monostotic Paget's disease of bone",
+  "patient_has_diagnosis_of_paget_disease_of_bone_now@@confirmed_by_radiography_and_bone_scintigraphy": "currently has Paget's disease of bone confirmed by plain X-rays and bone scintigraphy",
+  "patient_has_finding_of_bone_pain_now@@due_to_paget_disease": "currently has bone pain caused by Paget's disease",
+  "patient_has_finding_of_bone_pain_now": "currently has bone pain",
+  "patient_is_undergoing_bisphosphonate_therapy_inthepast1years": "has received bisphosphonate therapy in the past year"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_paget_disease_of_bone_now@@monostotic"], ["O", "patient_has_diagnosis_of_paget_disease_of_bone_now@@confirmed_by_radiography_and_bone_scintigraphy"]]},
+  {"c": [["O", "patient_has_finding_of_bone_pain_now@@due_to_paget_disease"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_is_undergoing_bisphosphonate_therapy_inthepast1years)"]]}
+ ]}

@@ -1,0 +1,16 @@
+{
+ "nct": "NCT04304339",
+ "title": "Hypercapnic Acute Respiratory Failure in the ICU : the YETI Study",
+ "conditions": [
+  "Hypercapnia",
+  "Acute Respiratory Failure",
+  "Intensive Care Unit Syndrome"
+ ],
+ "phase": "",
+ "brief_summary": "Hypercapnia is a frequent clinical situation defined as an elevation of the partial pressure of carbon dioxide (PaCO2) above 45 mmHg. Several physiopathological parameters such as respiratory minute volume, dead space volume or CO2 production influence the PaCO2. Therefore, hypercapnia can affect the time of various diseases.~Available epidemiological data regarding hypercapnia are from studies investigating the efficacy of non-invasive ventilation (NIV), with different population cohorts. However, their interpretation must be cautious given the heterogeneity in patient case-mix and results.~Then, whether hypercapnia is a common reason for intensive care unit (ICU) admission, epidemiological data is scarce and heterogeneous. The aim of this study is to investigate the epidemiological, clinical determinants and outcomes of patients admitted to ICU with hypercapnic respiratory failure.",
+ "inclusion_criteria": "inclusion criteria: \n\n patients \u226518 years old presenting with at least of the following items : \n\n respiratory rate \u2265 25/min, \n\n paradoxical motion of the abdomen, \n\n intercostal retraction AND \n\n a PaCO2 > 45 cm H20 before ICU admission or within the 12 hours following ICU admission. \n\n ",
+ "exclusion_criteria": ": \n\n Refusal to give informed consent, \n\n pregnancy, \n\n < 18 years patient, \n\n dying patient",
+ "cohorts": [
+  ""
+ ]
+}

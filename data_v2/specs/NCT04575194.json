@@ -1,0 +1,25 @@
+{"cohorts": [],
+ "vars": {
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": ["Real", "current body mass index in kg/m2"],
+  "patient_has_diagnosis_of_dyslipidemia_now": "currently has dyslipidemia",
+  "patient_has_diagnosis_of_hypertensive_disorder_now": "currently has hypertension",
+  "patient_has_diagnosis_of_obstructive_sleep_apnea_now": "currently has obstructive sleep apnea",
+  "patient_has_finding_of_fatty_liver_now": "currently has fatty liver infiltration",
+  "patient_has_finding_of_prediabetes_now": "currently has prediabetes",
+  "patient_has_contraindication_to_liraglutide_or_naltrexone_bupropion_now": "currently has a clinical contraindication to liraglutide or naltrexone/bupropion",
+  "patient_has_undergone_bariatric_surgery_inthehistory": "has had bariatric surgery",
+  "patient_has_diagnosis_of_type_2_diabetes_mellitus_now": "currently has type 2 diabetes",
+  "patient_has_diagnosis_of_malignant_neoplastic_disease_now@@active": "currently has an active malignancy",
+  "patient_is_taking_weight_affecting_medication_now": "is currently taking medication that affects weight, such as corticosteroids or phenothiazines"
+ },
+ "inclusion": [
+  {"c": [["O", "(>= patient_age_value_recorded_now_in_years 18.0)"], ["P", "(or (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 30.0) (and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 27.0) (or patient_has_diagnosis_of_dyslipidemia_now patient_has_diagnosis_of_hypertensive_disorder_now patient_has_diagnosis_of_obstructive_sleep_apnea_now patient_has_finding_of_fatty_liver_now patient_has_finding_of_prediabetes_now)))"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_contraindication_to_liraglutide_or_naltrexone_bupropion_now)"]]},
+  {"c": [["O", "(not patient_has_undergone_bariatric_surgery_inthehistory)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_type_2_diabetes_mellitus_now)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_malignant_neoplastic_disease_now@@active)"]]},
+  {"c": [["O", "(not patient_is_taking_weight_affecting_medication_now)"]]}
+ ]}

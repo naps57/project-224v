@@ -1,0 +1,101 @@
+[
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 18"
+ },
+ {
+  "name": "patient_has_undergone_nimh_screening_protocol_assessment_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has had a screening assessment under NIMH protocol 01-M-0254 or 17-M-0181.",
+  "when_true": "Set to true if the patient has had a screening assessment under NIMH protocol 01-M-0254 or 17-M-0181.",
+  "when_false": "Set to false if the patient does not have had a screening assessment under NIMH protocol 01-M-0254 or 17-M-0181.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has had a screening assessment under NIMH protocol 01-M-0254 or 17-M-0181.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently meets DSM-IV or DSM-5 criteria for major depression, single episode or recurrent.",
+  "when_true": "Set to true if the patient currently meets DSM-IV or DSM-5 criteria for major depression, single episode or recurrent.",
+  "when_false": "Set to false if the patient currently does not meet DSM-IV or DSM-5 criteria for major depression, single episode or recurrent.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently meets DSM-IV or DSM-5 criteria for major depression, single episode or recurrent.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_major_depressive_episode_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a major depressive episode.",
+  "when_true": "Set to true if the patient currently has a major depressive episode.",
+  "when_false": "Set to false if the patient currently does not have a major depressive episode.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a major depressive episode.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_major_depressive_episode_duration_value_recorded_now_withunit_weeks",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's duration of the current major depressive episode in weeks.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's duration of the current major depressive episode in weeks is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's duration of the current major depressive episode in weeks if it is known and documented.",
+  "polarity": "criterion met when >= 2"
+ },
+ {
+  "name": "patient_madrs_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's baseline MADRS score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's baseline MADRS score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's baseline MADRS score if it is known and documented.",
+  "polarity": "criterion met when >= 20"
+ },
+ {
+  "name": "patient_young_mania_rating_scale_score_value_recorded_now",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's baseline YMRS score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's baseline YMRS score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's baseline YMRS score if it is known and documented.",
+  "polarity": "criterion met when < 12"
+ },
+ {
+  "name": "patient_number_of_failed_adequate_antidepressant_trials_value_recorded_now",
+  "type": "Int",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's number of adequate antidepressant trials (ATHF, including ECT) without response, now or in the past.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's number of adequate antidepressant trials (ATHF, including ECT) without response, now or in the past is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's number of adequate antidepressant trials (ATHF, including ECT) without response, now or in the past if it is known and documented.",
+  "polarity": "criterion met when >= 1"
+ },
+ {
+  "name": "patient_has_finding_of_healthy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently a healthy volunteer.",
+  "when_true": "Set to true if the patient is currently a healthy volunteer.",
+  "when_false": "Set to false if the patient is not currently a healthy volunteer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently a healthy volunteer.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ }
+]

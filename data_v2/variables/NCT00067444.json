@@ -1,0 +1,167 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a diagnosis of major depressive disorder.",
+  "when_true": "Set to true if the patient currently has a diagnosis of major depressive disorder.",
+  "when_false": "Set to false if the patient currently does not have a diagnosis of major depressive disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a diagnosis of major depressive disorder.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_major_depressive_episode_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a major depressive episode.",
+  "when_true": "Set to true if the patient currently has a major depressive episode.",
+  "when_false": "Set to false if the patient currently does not have a major depressive episode.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a major depressive episode.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_major_depressive_episode_duration_value_recorded_now_withunit_months",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's duration of the current major depressive episode in months.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's duration of the current major depressive episode in months is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's duration of the current major depressive episode in months if it is known and documented.",
+  "polarity": "criterion met when >= 2"
+ },
+ {
+  "name": "patient_age_value_recorded_now_in_years",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current age in years.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current age in years is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current age in years if it is known and documented.",
+  "polarity": "criterion met when >= 60"
+ },
+ {
+  "name": "patient_has_primary_diagnosis_other_than_major_depressive_disorder_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a primary psychiatric diagnosis other than major depressive disorder.",
+  "when_true": "Set to true if the patient currently has a primary psychiatric diagnosis other than major depressive disorder.",
+  "when_false": "Set to false if the patient currently does not have a primary psychiatric diagnosis other than major depressive disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a primary psychiatric diagnosis other than major depressive disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_schizophrenia_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of schizophrenia.",
+  "when_true": "Set to true if the patient has a history of schizophrenia.",
+  "when_false": "Set to false if the patient does not have a history of schizophrenia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of schizophrenia.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_schizoaffective_disorder_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of schizoaffective disorder.",
+  "when_true": "Set to true if the patient has a history of schizoaffective disorder.",
+  "when_false": "Set to false if the patient does not have a history of schizoaffective disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of schizoaffective disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_bipolar_disorder_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of bipolar disorder.",
+  "when_true": "Set to true if the patient has a history of bipolar disorder.",
+  "when_false": "Set to false if the patient does not have a history of bipolar disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of bipolar disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_dementia_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of dementia.",
+  "when_true": "Set to true if the patient has a history of dementia.",
+  "when_false": "Set to false if the patient does not have a history of dementia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of dementia.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_brief_depressive_episode_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of brief depressive episodes lasting less than 8 weeks.",
+  "when_true": "Set to true if the patient has a history of brief depressive episodes lasting less than 8 weeks.",
+  "when_false": "Set to false if the patient does not have a history of brief depressive episodes lasting less than 8 weeks.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of brief depressive episodes lasting less than 8 weeks.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_psychotherapy_inthepast12weeks",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has received formal psychotherapy in the past 12 weeks.",
+  "when_true": "Set to true if the patient has received formal psychotherapy in the past 12 weeks.",
+  "when_false": "Set to false if the patient does not have received formal psychotherapy in the past 12 weeks.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received formal psychotherapy in the past 12 weeks.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_suicidal_thoughts_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently suicidal.",
+  "when_true": "Set to true if the patient is currently suicidal.",
+  "when_false": "Set to false if the patient is not currently suicidal.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently suicidal.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_electroconvulsive_therapy_inthepast6months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has received electroconvulsive therapy in the past 6 months.",
+  "when_true": "Set to true if the patient has received electroconvulsive therapy in the past 6 months.",
+  "when_false": "Set to false if the patient does not have received electroconvulsive therapy in the past 6 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received electroconvulsive therapy in the past 6 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_transcranial_magnetic_stimulation_inthepast6months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has received transcranial magnetic stimulation in the past 6 months.",
+  "when_true": "Set to true if the patient has received transcranial magnetic stimulation in the past 6 months.",
+  "when_false": "Set to false if the patient does not have received transcranial magnetic stimulation in the past 6 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has received transcranial magnetic stimulation in the past 6 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_seizure_disorder_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of a seizure disorder.",
+  "when_true": "Set to true if the patient has a history of a seizure disorder.",
+  "when_false": "Set to false if the patient does not have a history of a seizure disorder.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of a seizure disorder.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has a clinical diagnosis of idiopathic Parkinson's disease.",
+  "when_true": "Set to true if the patient currently has a clinical diagnosis of idiopathic Parkinson's disease.",
+  "when_false": "Set to false if the patient currently does not have a clinical diagnosis of idiopathic Parkinson's disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a clinical diagnosis of idiopathic Parkinson's disease.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_number_of_cardinal_parkinsonian_symptoms_value_recorded_now",
+  "type": "Int",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's current number of cardinal Parkinson's disease symptoms.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current number of cardinal Parkinson's disease symptoms is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current number of cardinal Parkinson's disease symptoms if it is known and documented.",
+  "polarity": "criterion met when >= 2"
+ },
+ {
+  "name": "patient_has_finding_of_motor_function_non_disabling_per_patient_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently regards their motor functions as non-disabling.",
+  "when_true": "Set to true if the patient currently regards their motor functions as non-disabling.",
+  "when_false": "Set to false if the patient currently does not regard their motor functions as non-disabling.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently regards their motor functions as non-disabling.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_has_finding_of_atypical_parkinsonism_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history, signs or symptoms suggesting atypical parkinsonism.",
+  "when_true": "Set to true if the patient has a history, signs or symptoms suggesting atypical parkinsonism.",
+  "when_false": "Set to false if the patient does not have a history, signs or symptoms suggesting atypical parkinsonism.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history, signs or symptoms suggesting atypical parkinsonism.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_secondary_parkinsonism_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history, signs or symptoms suggesting secondary parkinsonism.",
+  "when_true": "Set to true if the patient has a history, signs or symptoms suggesting secondary parkinsonism.",
+  "when_false": "Set to false if the patient does not have a history, signs or symptoms suggesting secondary parkinsonism.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history, signs or symptoms suggesting secondary parkinsonism.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_dyskinesia_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has a history of dyskinesia.",
+  "when_true": "Set to true if the patient has a history of dyskinesia.",
+  "when_false": "Set to false if the patient does not have a history of dyskinesia.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of dyskinesia.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_exposed_to_entacapone_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has used entacapone, now or before.",
+  "when_true": "Set to true if the patient has used entacapone, now or before.",
+  "when_false": "Set to false if the patient does not have used entacapone, now or before.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has used entacapone, now or before.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_exposed_to_tolcapone_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has used tolcapone, now or before.",
+  "when_true": "Set to true if the patient has used tolcapone, now or before.",
+  "when_false": "Set to false if the patient does not have used tolcapone, now or before.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has used tolcapone, now or before.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_parkinson_disease_now@@unstable_requiring_levodopa_regimen",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has unstable Parkinson's disease requiring or receiving levodopa regimens.",
+  "when_true": "Set to true if the patient currently has unstable Parkinson's disease requiring or receiving levodopa regimens.",
+  "when_false": "Set to false if the patient currently does not have unstable Parkinson's disease requiring or receiving levodopa regimens.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has unstable Parkinson's disease requiring or receiving levodopa regimens.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_levodopa_decarboxylase_inhibitor_controlled_or_extended_release_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking a controlled-release or extended-release levodopa/decarboxylase inhibitor formulation.",
+  "when_true": "Set to true if the patient is currently taking a controlled-release or extended-release levodopa/decarboxylase inhibitor formulation.",
+  "when_false": "Set to false if the patient is not currently taking a controlled-release or extended-release levodopa/decarboxylase inhibitor formulation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking a controlled-release or extended-release levodopa/decarboxylase inhibitor formulation.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

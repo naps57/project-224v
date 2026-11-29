@@ -1,0 +1,15 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_participated_in_dopamine_transporter_imaging_elldopa_study_inthehistory": "has taken part in the earlier dopamine transporter imaging study of Parkinson's disease progression (ELLDOPA beta-CIT SPECT substudy)",
+  "patient_is_unable_to_sign_informed_consent_and_participate_in_all_procedures_now": "is currently unable to sign informed consent and take part in all study procedures",
+  "patient_mini_mental_state_examination_score_value_recorded_now": ["Real", "current Mini-Mental State Examination score"],
+  "patient_is_pregnant_now": "is currently pregnant"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_participated_in_dopamine_transporter_imaging_elldopa_study_inthehistory"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_is_unable_to_sign_informed_consent_and_participate_in_all_procedures_now)"]]},
+  {"c": [["O", "(not (< patient_mini_mental_state_examination_score_value_recorded_now 25.0))"]]},
+  {"c": [["O", "(not patient_is_pregnant_now)"]]}
+ ]}

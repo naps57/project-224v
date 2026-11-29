@@ -1,0 +1,46 @@
+[
+ {
+  "name": "patient_has_participated_in_dopamine_transporter_imaging_elldopa_study_inthehistory",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient has taken part in the earlier dopamine transporter imaging study of Parkinson's disease progression (ELLDOPA beta-CIT SPECT substudy).",
+  "when_true": "Set to true if the patient has taken part in the earlier dopamine transporter imaging study of Parkinson's disease progression (ELLDOPA beta-CIT SPECT substudy).",
+  "when_false": "Set to false if the patient does not have taken part in the earlier dopamine transporter imaging study of Parkinson's disease progression (ELLDOPA beta-CIT SPECT substudy).",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has taken part in the earlier dopamine transporter imaging study of Parkinson's disease progression (ELLDOPA beta-CIT SPECT substudy).",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_unable_to_sign_informed_consent_and_participate_in_all_procedures_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently unable to sign informed consent and take part in all study procedures.",
+  "when_true": "Set to true if the patient is currently unable to sign informed consent and take part in all study procedures.",
+  "when_false": "Set to false if the patient is not currently unable to sign informed consent and take part in all study procedures.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently unable to sign informed consent and take part in all study procedures.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_mini_mental_state_examination_score_value_recorded_now",
+  "type": "Real",
+  "side": "exclusion",
+  "meaning": "Numeric value indicating the patient's current Mini-Mental State Examination score.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's current Mini-Mental State Examination score is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's current Mini-Mental State Examination score if it is known and documented.",
+  "polarity": "criterion met when < 25"
+ },
+ {
+  "name": "patient_is_pregnant_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient is currently pregnant.",
+  "when_true": "Set to true if the patient is currently pregnant.",
+  "when_false": "Set to false if the patient is not currently pregnant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently pregnant.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

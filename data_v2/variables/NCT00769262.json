@@ -1,0 +1,145 @@
+[
+ {
+  "name": "patient_is_preterm_infant_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is a live-born preterm infant.",
+  "when_true": "Set to true if the patient is a live-born preterm infant.",
+  "when_false": "Set to false if the patient is not a live-born preterm infant.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is a live-born preterm infant.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_gestational_age_at_birth_value_recorded_withunit_weeks",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's gestational age at birth in weeks.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's gestational age at birth in weeks is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's gestational age at birth in weeks if it is known and documented.",
+  "polarity": "criterion met when >= 26"
+ },
+ {
+  "name": "patient_requires_thermoregulatory_support_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently requires thermoregulatory support.",
+  "when_true": "Set to true if the patient currently requires thermoregulatory support.",
+  "when_false": "Set to false if the patient currently does not require thermoregulatory support.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently requires thermoregulatory support.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_able_to_take_feeds_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently able to take feeds.",
+  "when_true": "Set to true if the patient is currently able to take feeds.",
+  "when_false": "Set to false if the patient is not currently able to take feeds.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently able to take feeds.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_presumed_able_to_take_oral_feeds_inthefuture",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is presumed to be able to take oral feeds in the future.",
+  "when_true": "Set to true if the patient is presumed to be able to take oral feeds in the future.",
+  "when_false": "Set to false if the patient is not presumed to be able to take oral feeds in the future.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is presumed to be able to take oral feeds in the future.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_is_unable_to_have_enteral_feeds_inthefuture",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient will not be able to have enteral feeds.",
+  "when_true": "Set to true if the patient will not be able to have enteral feeds.",
+  "when_false": "Set to false if the patient will not not be able to have enteral feeds.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient will not be able to have enteral feeds.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disorder_of_endocrine_system_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an endocrine disease.",
+  "when_true": "Set to true if the patient currently has an endocrine disease.",
+  "when_false": "Set to false if the patient currently does not have an endocrine disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an endocrine disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_congenital_anomaly_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a congenital anomaly.",
+  "when_true": "Set to true if the patient currently has a congenital anomaly.",
+  "when_false": "Set to false if the patient currently does not have a congenital anomaly.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a congenital anomaly.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_intraventricular_hemorrhage_grade_3_or_4_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has grade 3 or 4 intraventricular hemorrhage.",
+  "when_true": "Set to true if the patient currently has grade 3 or 4 intraventricular hemorrhage.",
+  "when_false": "Set to false if the patient currently does not have grade 3 or 4 intraventricular hemorrhage.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has grade 3 or 4 intraventricular hemorrhage.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_neurologic_disability_now@@severe",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has another severe neurologic disability.",
+  "when_true": "Set to true if the patient currently has another severe neurologic disability.",
+  "when_false": "Set to false if the patient currently does not have another severe neurologic disability.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another severe neurologic disability.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_requires_long_term_sedation_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently requires long-term sedation.",
+  "when_true": "Set to true if the patient currently requires long-term sedation.",
+  "when_false": "Set to false if the patient currently does not require long-term sedation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently requires long-term sedation.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_died_within_7_days_of_birth",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient died within 7 days of birth.",
+  "when_true": "Set to true if the patient died within 7 days of birth.",
+  "when_false": "Set to false if the patient does not died within 7 days of birth.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient died within 7 days of birth.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_finding_of_neurologic_disability_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has has finding of neurologic disability now.",
+  "when_true": "Set to true if the patient has has finding of neurologic disability now.",
+  "when_false": "Set to false if the patient does not have has finding of neurologic disability now.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has has finding of neurologic disability now.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ }
+]

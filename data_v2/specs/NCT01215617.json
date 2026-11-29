@@ -1,0 +1,24 @@
+{"cohorts": [],
+ "vars": {
+  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": ["Real", "current body mass index in kg/m2"],
+  "patient_apnea_hypopnea_index_value_recorded_now_withunit_events_per_hour": ["Real", "current apnea-hypopnea index in events per hour"],
+  "patient_has_finding_of_comorbidity_now@@significant": "currently has a significant comorbidity",
+  "patient_has_finding_of_comorbidity_now": "currently has a comorbidity",
+  "patient_is_able_to_exercise_now": "is currently able to exercise",
+  "patient_is_unable_to_exercise_due_to_musculoskeletal_condition_now": "is currently unable to exercise because of a musculoskeletal condition",
+  "patient_has_diagnosis_of_ischemic_heart_disease_now": "currently has known ischemic cardiovascular disease",
+  "patient_has_finding_of_drug_abuse_now": "currently abuses drugs",
+  "patient_has_diagnosis_of_mental_disorder_now": "currently has a mental illness"
+ },
+ "inclusion": [
+  {"c": [["P", "(>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 30.0)"]]},
+  {"c": [["O", "(> patient_apnea_hypopnea_index_value_recorded_now_withunit_events_per_hour 10.0)"]]},
+  {"c": [["O", "(not patient_has_finding_of_comorbidity_now@@significant)"]]},
+  {"c": [["O", "patient_is_able_to_exercise_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_is_unable_to_exercise_due_to_musculoskeletal_condition_now)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_ischemic_heart_disease_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_drug_abuse_now)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_mental_disorder_now)"]]}
+ ]}

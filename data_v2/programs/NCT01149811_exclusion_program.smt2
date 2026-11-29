@@ -1,0 +1,53 @@
+;; ===================== QUALIFIER LINKER =====================
+;; Rule: add (qualifier => stem) only when BOTH are Bool; remove (stem => qualifier); drop ill-typed implications.
+;; Added_aux=1 Removed_reverse=0 Removed_illtyped=0 Skipped_nonbool_pairs=0
+;; =============================================================
+
+;; Declarations/definitions (original + any auto-added Bool stems)
+(declare-const patient_sex_is_female_now Bool)
+(declare-const patient_has_participated_in_investigational_drug_trial_inthepast3months Bool)
+(declare-const patient_has_immediate_family_member_who_is_investigator_or_sponsor_employee_now Bool)
+(declare-const patient_has_finding_of_clinically_significant_condition_jeopardizing_safety_inthehistory Bool)
+(declare-const patient_serum_creatinine_value_recorded_now_withunit_mg_per_dl Real)
+(declare-const patient_serum_creatinine_upper_limit_of_normal_value_withunit_mg_per_dl Real)
+(declare-const patient_aspartate_aminotransferase_value_recorded_now_withunit_u_per_l Real)
+(declare-const patient_aspartate_aminotransferase_upper_limit_of_normal_value_withunit_u_per_l Real)
+(declare-const patient_alanine_aminotransferase_value_recorded_now_withunit_u_per_l Real)
+(declare-const patient_alanine_aminotransferase_upper_limit_of_normal_value_withunit_u_per_l Real)
+(declare-const patient_has_finding_of_second_or_third_degree_atrioventricular_block_now Bool)
+(declare-const patient_has_diagnosis_of_sick_sinus_syndrome_now Bool)
+(declare-const patient_has_diagnosis_of_atrial_fibrillation_now Bool)
+(declare-const patient_has_diagnosis_of_atrial_flutter_now Bool)
+(declare-const patient_has_diagnosis_of_angina_pectoris_now@@severe_or_unstable Bool)
+(declare-const patient_has_diagnosis_of_congestive_heart_failure_now Bool)
+(declare-const patient_has_diagnosis_of_myocardial_infarction_inthepast3months Bool)
+(declare-const patient_qrs_duration_value_recorded_now_withunit_msec Real)
+(declare-const patient_pr_interval_value_recorded_now_withunit_msec Real)
+(declare-const patient_corrected_qt_interval_value_recorded_now_withunit_msec Real)
+(declare-const patient_sex_is_male_now Bool)
+(declare-const patient_is_at_immediate_risk_of_hospitalization_now Bool)
+(declare-const patient_has_finding_of_clinically_important_abnormality_on_examination_or_tests_now Bool)
+(declare-const patient_is_taking_disallowed_medication_that_cannot_be_discontinued_now Bool)
+(declare-const patient_has_diagnosis_of_substance_abuse_now Bool)
+(declare-const patient_has_finding_of_alcohol_or_drug_abuse_inthepast2years Bool)
+(declare-const patient_has_positive_urine_drug_screen_now Bool)
+(declare-const patient_has_allergy_to_fipamezole_or_excipients_now Bool)
+(declare-const patient_has_diagnosis_of_angina_pectoris_now Bool)
+
+;; AUTO auxiliary (qualifier => stem) links [Bool→Bool]
+(assert (! (=> patient_has_diagnosis_of_angina_pectoris_now@@severe_or_unstable patient_has_diagnosis_of_angina_pectoris_now) :named AUTO_AUXILIARY_QUAL_IMPLIES_STEM_0))
+
+;; Other kept assertions
+(assert (! (not patient_has_participated_in_investigational_drug_trial_inthepast3months) :named REQ0_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_immediate_family_member_who_is_investigator_or_sponsor_employee_now) :named REQ1_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_clinically_significant_condition_jeopardizing_safety_inthehistory) :named REQ2_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (>= patient_serum_creatinine_value_recorded_now_withunit_mg_per_dl (* 1.5 patient_serum_creatinine_upper_limit_of_normal_value_withunit_mg_per_dl))) :named REQ3_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (or (>= patient_aspartate_aminotransferase_value_recorded_now_withunit_u_per_l (* 1.5 patient_aspartate_aminotransferase_upper_limit_of_normal_value_withunit_u_per_l)) (>= patient_alanine_aminotransferase_value_recorded_now_withunit_u_per_l (* 1.5 patient_alanine_aminotransferase_upper_limit_of_normal_value_withunit_u_per_l)))) :named REQ4_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (or patient_has_finding_of_second_or_third_degree_atrioventricular_block_now patient_has_diagnosis_of_sick_sinus_syndrome_now patient_has_diagnosis_of_atrial_fibrillation_now patient_has_diagnosis_of_atrial_flutter_now patient_has_diagnosis_of_angina_pectoris_now@@severe_or_unstable patient_has_diagnosis_of_congestive_heart_failure_now patient_has_diagnosis_of_myocardial_infarction_inthepast3months)) :named REQ5_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (or (> patient_qrs_duration_value_recorded_now_withunit_msec 110.0) (> patient_pr_interval_value_recorded_now_withunit_msec 230.0) (and patient_sex_is_male_now (>= patient_corrected_qt_interval_value_recorded_now_withunit_msec 450.0)) (and patient_sex_is_female_now (>= patient_corrected_qt_interval_value_recorded_now_withunit_msec 470.0)))) :named REQ5_COMPONENT1_OTHER_REQUIREMENTS))
+(assert (! (not patient_is_at_immediate_risk_of_hospitalization_now) :named REQ6_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_finding_of_clinically_important_abnormality_on_examination_or_tests_now) :named REQ7_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_is_taking_disallowed_medication_that_cannot_be_discontinued_now) :named REQ8_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (or patient_has_diagnosis_of_substance_abuse_now patient_has_finding_of_alcohol_or_drug_abuse_inthepast2years)) :named REQ9_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_positive_urine_drug_screen_now) :named REQ10_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not patient_has_allergy_to_fipamezole_or_excipients_now) :named REQ11_COMPONENT0_OTHER_REQUIREMENTS))

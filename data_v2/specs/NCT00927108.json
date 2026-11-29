@@ -1,0 +1,23 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_undergone_craniotomy_now@@elective": "is having an elective craniotomy",
+  "patient_has_undergone_ventriculostomy_now@@elective": "is having elective ventriculostomy surgery",
+  "patient_has_undergone_biopsy_of_muscle_or_nerve_now@@elective": "is having an elective muscle or nerve biopsy",
+  "patient_has_undergone_craniectomy_now@@emergency_for_life_threatening_condition": "is having an emergency craniectomy for a life-threatening condition such as brain herniation or head injury",
+  "patient_has_undergone_craniotomy_now": "is having a craniotomy",
+  "patient_has_undergone_ventriculostomy_now": "is having a ventriculostomy",
+  "patient_has_undergone_biopsy_of_muscle_or_nerve_now": "is having a muscle or nerve biopsy",
+  "patient_has_undergone_craniectomy_now": "is having a craniectomy",
+  "patient_has_diagnosis_of_infection_of_central_nervous_system_now": "currently has a central nervous system infection (tuberculous, bacterial, viral or fungal)",
+  "patient_has_diagnosis_of_neoplasm_of_central_nervous_system_now": "currently has a central nervous system tumor, malignancy or metastasis"
+ },
+ "inclusion": [
+  {"c": [["P", "(or patient_has_undergone_craniotomy_now@@elective patient_has_undergone_ventriculostomy_now@@elective patient_has_undergone_biopsy_of_muscle_or_nerve_now@@elective patient_has_undergone_craniectomy_now@@emergency_for_life_threatening_condition)"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]},
+  {"c": [["O", "true"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_infection_of_central_nervous_system_now)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_neoplasm_of_central_nervous_system_now)"]]}
+ ]}

@@ -1,0 +1,46 @@
+[
+ {
+  "name": "patient_has_finding_of_neonatal_hyperbilirubinemia_requiring_phototherapy_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has hyperbilirubinemia requiring phototherapy by American Academy of Pediatrics guidelines.",
+  "when_true": "Set to true if the patient currently has hyperbilirubinemia requiring phototherapy by American Academy of Pediatrics guidelines.",
+  "when_false": "Set to false if the patient currently does not have hyperbilirubinemia requiring phototherapy by American Academy of Pediatrics guidelines.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has hyperbilirubinemia requiring phototherapy by American Academy of Pediatrics guidelines.",
+  "when_value": null,
+  "polarity": "criterion met when true"
+ },
+ {
+  "name": "patient_birth_weight_value_recorded_withunit_grams",
+  "type": "Real",
+  "side": "inclusion",
+  "meaning": "Numeric value indicating the patient's birth weight in grams.",
+  "when_true": null,
+  "when_false": null,
+  "when_unknown": "Set to null if the patient's birth weight in grams is unknown, not documented, or cannot be determined.",
+  "when_value": "Set to the patient's birth weight in grams if it is known and documented.",
+  "polarity": "criterion met when > 2000"
+ },
+ {
+  "name": "patient_has_diagnosis_of_pemphigus_scalded_skin_or_burns_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has pemphigus, scalded skin or burns that make phototherapy difficult.",
+  "when_true": "Set to true if the patient currently has pemphigus, scalded skin or burns that make phototherapy difficult.",
+  "when_false": "Set to false if the patient currently does not have pemphigus, scalded skin or burns that make phototherapy difficult.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has pemphigus, scalded skin or burns that make phototherapy difficult.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_requires_transfer_to_another_institution_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently requires transfer to another institution by their health insurer.",
+  "when_true": "Set to true if the patient currently requires transfer to another institution by their health insurer.",
+  "when_false": "Set to false if the patient currently does not require transfer to another institution by their health insurer.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently requires transfer to another institution by their health insurer.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ }
+]

@@ -1,0 +1,28 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has advanced Parkinson's disease",
+  "patient_is_eligible_for_levodopa_carbidopa_intestinal_gel_therapy_now": "is currently eligible for levodopa-carbidopa intestinal gel per the local label",
+  "patient_has_completed_lcig_titration_with_peg_j_and_discharge_now": "is a formerly LCIG-naive participant who completed in-hospital titration, has a PEG-J placed and was discharged",
+  "patient_has_investigator_decision_to_treat_with_lcig_now": "has an investigator decision to treat with LCIG made before being approached for the study",
+  "patient_owns_videoconferencing_device_now": "currently owns a videoconferencing-capable phone, tablet or laptop",
+  "patient_is_able_to_use_video_functionality_now": "is currently willing and able to use the device's video functions",
+  "patient_has_caregiver_willing_to_consent_now": "currently has a caregiver willing to give written informed consent",
+  "patient_has_contraindication_to_lcig_now": "currently has a contraindication to LCIG per the local label",
+  "patient_lacks_caregiver_support_now": "currently lacks caregiver support",
+  "patient_is_participating_in_another_interventional_trial_now": "is currently taking part in another interventional clinical trial",
+  "patient_lacks_motivation_or_language_skills_for_questionnaires_now": "currently lacks the motivation or language skills to complete the study questionnaires"
+ },
+ "inclusion": [
+  {"aux": ["(=> patient_is_eligible_for_levodopa_carbidopa_intestinal_gel_therapy_now patient_has_diagnosis_of_parkinson_disease_now)"], "c": [["P", "patient_is_eligible_for_levodopa_carbidopa_intestinal_gel_therapy_now"]]},
+  {"c": [["O", "patient_has_completed_lcig_titration_with_peg_j_and_discharge_now"]]},
+  {"c": [["O", "patient_has_investigator_decision_to_treat_with_lcig_now"]]},
+  {"c": [["O", "patient_owns_videoconferencing_device_now"]]},
+  {"c": [["O", "patient_is_able_to_use_video_functionality_now"]]},
+  {"c": [["N", "patient_has_caregiver_willing_to_consent_now"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_contraindication_to_lcig_now)"]]},
+  {"c": [["O", "(not patient_lacks_caregiver_support_now)"]]},
+  {"c": [["O", "(not patient_is_participating_in_another_interventional_trial_now)"]]},
+  {"c": [["O", "(not patient_lacks_motivation_or_language_skills_for_questionnaires_now)"]]}
+ ]}

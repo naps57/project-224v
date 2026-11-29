@@ -1,0 +1,31 @@
+{"cohorts": [],
+ "vars": {
+  "patient_has_diagnosis_of_parkinson_disease_now": "currently has primary Parkinson's disease by the 2015 MDS criteria",
+  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_has_diagnosis_of_heart_disease_now@@severe": "currently has severe heart dysfunction",
+  "patient_has_finding_of_liver_dysfunction_now": "currently has liver dysfunction",
+  "patient_has_finding_of_kidney_dysfunction_now": "currently has kidney dysfunction",
+  "patient_has_finding_of_cognitive_dysfunction_now@@severe": "currently has severe cognitive dysfunction",
+  "patient_has_finding_of_anxiety_or_depression_now@@severe": "currently has severe anxiety or depression",
+  "patient_has_diagnosis_of_mental_disorder_inthehistory": "has a history of mental illness",
+  "patient_has_diagnosis_of_cerebral_infarction_or_transient_ischemic_attack_inthepast3months": "has had a cerebral infarction or ischemic attack in the past 3 months",
+  "patient_has_diagnosis_of_acute_myocardial_infarction_or_acute_coronary_syndrome_inthepast3months": "has had an acute myocardial infarction or acute coronary syndrome in the past 3 months",
+  "patient_has_diagnosis_of_parkinson_plus_syndrome_now": "currently has a Parkinson-plus syndrome",
+  "patient_is_taking_drug_improving_cerebral_circulation_or_neural_excitability_now": "is taking drugs that improve cerebral blood circulation or increase nervous system excitability"
+ },
+ "inclusion": [
+  {"c": [["P", "patient_has_diagnosis_of_parkinson_disease_now"]]},
+  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 55.0) (<= patient_age_value_recorded_now_in_years 65.0))"]]}
+ ],
+ "exclusion": [
+  {"c": [["O", "(not patient_has_diagnosis_of_heart_disease_now@@severe)"]]},
+  {"c": [["O", "(not patient_has_finding_of_liver_dysfunction_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_kidney_dysfunction_now)"]]},
+  {"c": [["O", "(not patient_has_finding_of_cognitive_dysfunction_now@@severe)"]]},
+  {"c": [["O", "(not patient_has_finding_of_anxiety_or_depression_now@@severe)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_mental_disorder_inthehistory)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_cerebral_infarction_or_transient_ischemic_attack_inthepast3months)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_acute_myocardial_infarction_or_acute_coronary_syndrome_inthepast3months)"]]},
+  {"c": [["O", "(not patient_has_diagnosis_of_parkinson_plus_syndrome_now)"]]},
+  {"c": [["O", "(not patient_is_taking_drug_improving_cerebral_circulation_or_neural_excitability_now)"]]}
+ ]}
