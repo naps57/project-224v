@@ -22,15 +22,92 @@
   "polarity": "criterion met when >= 25"
  },
  {
-  "name": "patient_has_finding_of_healthy_or_stable_controlled_chronic_condition_now",
+  "name": "patient_has_diagnosis_of_hypertensive_disorder_now",
   "type": "Bool",
   "side": "inclusion",
-  "meaning": "Boolean indicating whether the patient is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
-  "when_true": "Set to true if the patient is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
-  "when_false": "Set to false if the patient is not currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
-  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI.",
+  "meaning": "Boolean indicating whether the patient currently has hypertension.",
+  "when_true": "Set to true if the patient currently has hypertension.",
+  "when_false": "Set to false if the patient currently does not have hypertension.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has hypertension.",
   "when_value": null,
-  "polarity": "criterion met when true"
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hypertensive_disorder_now@@controlled_on_consistent_medication_for_6_months",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has hypertension controlled by a consistent dose of medication for at least six months.",
+  "when_true": "Set to true if the patient currently has hypertension controlled by a consistent dose of medication for at least six months.",
+  "when_false": "Set to false if the patient currently does not have hypertension controlled by a consistent dose of medication for at least six months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has hypertension controlled by a consistent dose of medication for at least six months.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_taking_anticoagulant_now@@chronic_consistent_dose",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently on a chronic, consistent dose of blood-thinning medication.",
+  "when_true": "Set to true if the patient is currently on a chronic, consistent dose of blood-thinning medication.",
+  "when_false": "Set to false if the patient is not currently on a chronic, consistent dose of blood-thinning medication.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently on a chronic, consistent dose of blood-thinning medication.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_is_taking_anticoagulant_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient is currently taking blood-thinning medication.",
+  "when_true": "Set to true if the patient is currently taking blood-thinning medication.",
+  "when_false": "Set to false if the patient is not currently taking blood-thinning medication.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking blood-thinning medication.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_type_2_diabetes_mellitus_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has type 2 diabetes.",
+  "when_true": "Set to true if the patient currently has type 2 diabetes.",
+  "when_false": "Set to false if the patient currently does not have type 2 diabetes.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has type 2 diabetes.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_type_2_diabetes_mellitus_now@@diet_controlled",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has diet-controlled type 2 diabetes.",
+  "when_true": "Set to true if the patient currently has diet-controlled type 2 diabetes.",
+  "when_false": "Set to false if the patient currently does not have diet-controlled type 2 diabetes.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has diet-controlled type 2 diabetes.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hypercholesterolemia_now",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has high blood cholesterol.",
+  "when_true": "Set to true if the patient currently has high blood cholesterol.",
+  "when_false": "Set to false if the patient currently does not have high blood cholesterol.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has high blood cholesterol.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_hypercholesterolemia_now@@statin_controlled",
+  "type": "Bool",
+  "side": "inclusion",
+  "meaning": "Boolean indicating whether the patient currently has statin-controlled high blood cholesterol.",
+  "when_true": "Set to true if the patient currently has statin-controlled high blood cholesterol.",
+  "when_false": "Set to false if the patient currently does not have statin-controlled high blood cholesterol.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has statin-controlled high blood cholesterol.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
  },
  {
   "name": "patient_is_undergoing_treatment_for_heart_disease_or_cancer_now",

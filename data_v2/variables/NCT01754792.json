@@ -88,17 +88,6 @@
   "polarity": "criterion met when false"
  },
  {
-  "name": "patient_has_finding_of_untreated_heart_liver_thyroid_or_kidney_disease_now",
-  "type": "Bool",
-  "side": "exclusion",
-  "meaning": "Boolean indicating whether the patient currently has untreated heart, liver, thyroid or kidney disease.",
-  "when_true": "Set to true if the patient currently has untreated heart, liver, thyroid or kidney disease.",
-  "when_false": "Set to false if the patient currently does not have untreated heart, liver, thyroid or kidney disease.",
-  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has untreated heart, liver, thyroid or kidney disease.",
-  "when_value": null,
-  "polarity": "criterion met when false"
- },
- {
   "name": "patient_has_diagnosis_of_neoplastic_disease_now",
   "type": "Bool",
   "side": "exclusion",
@@ -130,6 +119,94 @@
   "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient is currently taking drugs that influence inflammation or insulin sensitivity (NSAIDs, corticosteroids, anti-TNF alpha).",
   "when_value": null,
   "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_heart_now@@untreated",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has untreated heart disease.",
+  "when_true": "Set to true if the patient currently has untreated heart disease.",
+  "when_false": "Set to false if the patient currently does not have untreated heart disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has untreated heart disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_liver_now@@untreated",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has untreated liver disease.",
+  "when_true": "Set to true if the patient currently has untreated liver disease.",
+  "when_false": "Set to false if the patient currently does not have untreated liver disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has untreated liver disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_thyroid_gland_now@@untreated",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has untreated thyroid disease.",
+  "when_true": "Set to true if the patient currently has untreated thyroid disease.",
+  "when_false": "Set to false if the patient currently does not have untreated thyroid disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has untreated thyroid disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_kidney_now@@untreated",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has untreated kidney disease.",
+  "when_true": "Set to true if the patient currently has untreated kidney disease.",
+  "when_false": "Set to false if the patient currently does not have untreated kidney disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has untreated kidney disease.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_heart_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has heart disease.",
+  "when_true": "Set to true if the patient currently has heart disease.",
+  "when_false": "Set to false if the patient currently does not have heart disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has heart disease.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_kidney_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has kidney disease.",
+  "when_true": "Set to true if the patient currently has kidney disease.",
+  "when_false": "Set to false if the patient currently does not have kidney disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has kidney disease.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_liver_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has liver disease.",
+  "when_true": "Set to true if the patient currently has liver disease.",
+  "when_false": "Set to false if the patient currently does not have liver disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has liver disease.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
+ },
+ {
+  "name": "patient_has_diagnosis_of_disease_of_thyroid_gland_now",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has thyroid disease.",
+  "when_true": "Set to true if the patient currently has thyroid disease.",
+  "when_false": "Set to false if the patient currently does not have thyroid disease.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has thyroid disease.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
  },
  {
   "name": "patient_is_taking_insulin_containing_product_now",

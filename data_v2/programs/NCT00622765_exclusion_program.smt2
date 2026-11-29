@@ -12,7 +12,6 @@
 (declare-const patient_is_taking_glucose_lowering_prescription_drug_now Bool)
 (declare-const patient_is_exposed_to_r256918_inthehistory Bool)
 (declare-const patient_has_contraindication_or_hypersensitivity_to_r256918_now Bool)
-(declare-const patient_has_undergone_weight_reducing_diet_or_anti_obesity_drug_inthepast3months Bool)
 (declare-const patient_has_undergone_administration_of_investigational_product_inthepast1months Bool)
 (declare-const patient_has_finding_of_liver_impairment_inthehistory Bool)
 (declare-const patient_has_finding_of_renal_impairment_inthehistory Bool)
@@ -34,6 +33,9 @@
 (declare-const patient_has_finding_of_seizure_inthehistory Bool)
 (declare-const patient_has_diagnosis_of_disorder_of_central_nervous_system_inthehistory@@significant Bool)
 (declare-const patient_has_diagnosis_of_mental_disorder_inthehistory@@significant Bool)
+(declare-const patient_has_undergone_weight_reducing_diet_inthepast3months Bool)
+(declare-const patient_is_taking_anti_obesity_agent_inthepast3months Bool)
+(declare-const patient_is_taking_anti_obesity_agent_inthehistory Bool)
 (declare-const patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory Bool)
 (declare-const patient_has_diagnosis_of_disorder_of_central_nervous_system_inthehistory Bool)
 (declare-const patient_has_diagnosis_of_disorder_of_digestive_system_inthehistory Bool)
@@ -41,6 +43,9 @@
 (declare-const patient_has_diagnosis_of_malignant_neoplastic_disease_inthepast5years Bool)
 (declare-const patient_has_diagnosis_of_mental_disorder_inthehistory Bool)
 (declare-const patient_has_undergone_major_gastrointestinal_surgery_inthehistory Bool)
+
+;; Existing auxiliary assertions
+(assert (! (=> patient_is_taking_anti_obesity_agent_inthepast3months patient_is_taking_anti_obesity_agent_inthehistory) :named REQ4_AUXILIARY0))
 
 ;; AUTO auxiliary (qualifier => stem) links [Bool→Bool]
 (assert (! (=> patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory@@significant patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory) :named AUTO_AUXILIARY_QUAL_IMPLIES_STEM_0))
@@ -56,7 +61,7 @@
 (assert (! (not (or patient_has_diagnosis_of_anorexia_nervosa_inthehistory patient_has_diagnosis_of_bulimia_nervosa_inthehistory patient_has_diagnosis_of_binge_eating_disorder_inthehistory)) :named REQ1_COMPONENT0_OTHER_REQUIREMENTS))
 (assert (! (not (or patient_has_diagnosis_of_diabetes_mellitus_now patient_is_taking_glucose_lowering_prescription_drug_now)) :named REQ2_COMPONENT0_OTHER_REQUIREMENTS))
 (assert (! (not (or patient_is_exposed_to_r256918_inthehistory patient_has_contraindication_or_hypersensitivity_to_r256918_now)) :named REQ3_COMPONENT0_OTHER_REQUIREMENTS))
-(assert (! (not patient_has_undergone_weight_reducing_diet_or_anti_obesity_drug_inthepast3months) :named REQ4_COMPONENT0_OTHER_REQUIREMENTS))
+(assert (! (not (or patient_has_undergone_weight_reducing_diet_inthepast3months patient_is_taking_anti_obesity_agent_inthepast3months)) :named REQ4_COMPONENT0_OTHER_REQUIREMENTS))
 (assert (! (not patient_has_undergone_administration_of_investigational_product_inthepast1months) :named REQ5_COMPONENT0_OTHER_REQUIREMENTS))
 (assert (! (not (or patient_has_finding_of_liver_impairment_inthehistory patient_has_finding_of_renal_impairment_inthehistory)) :named REQ6_COMPONENT0_OTHER_REQUIREMENTS))
 (assert (! (not (or patient_has_diagnosis_of_human_immunodeficiency_virus_infection_inthehistory patient_has_finding_of_hepatitis_c_antibody_positive_now patient_has_finding_of_hepatitis_b_serology_positive_now)) :named REQ7_COMPONENT0_OTHER_REQUIREMENTS))

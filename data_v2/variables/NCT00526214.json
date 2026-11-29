@@ -66,17 +66,6 @@
   "polarity": "criterion met when false"
  },
  {
-  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary",
-  "type": "Bool",
-  "side": "exclusion",
-  "meaning": "Boolean indicating whether the patient currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
-  "when_true": "Set to true if the patient currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
-  "when_false": "Set to false if the patient currently does not have a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
-  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture.",
-  "when_value": null,
-  "polarity": "criterion met when false"
- },
- {
   "name": "patient_is_taking_antithrombotic_agent_inthehistory",
   "type": "Bool",
   "side": "exclusion",
@@ -117,6 +106,50 @@
   "when_true": "Set to true if the patient currently has another physical condition that the neurologist or physician judges makes participation difficult.",
   "when_false": "Set to false if the patient currently does not have another physical condition that the neurologist or physician judges makes participation difficult.",
   "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has another physical condition that the neurologist or physician judges makes participation difficult.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_trauma",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intracerebral hemorrhage caused by trauma.",
+  "when_true": "Set to true if the patient currently has an intracerebral hemorrhage caused by trauma.",
+  "when_false": "Set to false if the patient currently does not have an intracerebral hemorrhage caused by trauma.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intracerebral hemorrhage caused by trauma.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_aneurysm_rupture",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intracerebral hemorrhage caused by aneurysm rupture.",
+  "when_true": "Set to true if the patient currently has an intracerebral hemorrhage caused by aneurysm rupture.",
+  "when_false": "Set to false if the patient currently does not have an intracerebral hemorrhage caused by aneurysm rupture.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intracerebral hemorrhage caused by aneurysm rupture.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_other_secondary_cause",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has an intracerebral hemorrhage from another secondary cause, such as a vascular malformation.",
+  "when_true": "Set to true if the patient currently has an intracerebral hemorrhage from another secondary cause, such as a vascular malformation.",
+  "when_false": "Set to false if the patient currently does not have an intracerebral hemorrhage from another secondary cause, such as a vascular malformation.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has an intracerebral hemorrhage from another secondary cause, such as a vascular malformation.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient currently has a secondary (non-spontaneous) intracerebral hemorrhage.",
+  "when_true": "Set to true if the patient currently has a secondary (non-spontaneous) intracerebral hemorrhage.",
+  "when_false": "Set to false if the patient currently does not have a secondary (non-spontaneous) intracerebral hemorrhage.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient currently has a secondary (non-spontaneous) intracerebral hemorrhage.",
   "when_value": null,
   "polarity": "criterion met when false"
  }

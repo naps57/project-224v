@@ -1,26 +1,97 @@
-{"cohorts": [],
+{
+ "cohorts": [],
  "vars": {
   "patient_has_diagnosis_of_intracerebral_hemorrhage_now": "currently has an intracerebral hemorrhage",
   "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@spontaneous": "currently has a spontaneous intracerebral hemorrhage",
   "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@documented_by_computed_tomography_within_24_hours_of_symptom_onset": "currently has an intracerebral hemorrhage documented by CT within 24 hours of symptom onset",
   "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@supratentorial": "currently has a supratentorial intracerebral hemorrhage",
-  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
+  "patient_age_value_recorded_now_in_years": [
+   "Real",
+   "current age in years"
+  ],
   "patient_has_surgical_evacuation_of_hematoma_planned_inthefuture24hours": "has surgical evacuation of the hematoma planned within 24 hours",
-  "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary": "currently has a secondary intracerebral hemorrhage, such as from trauma or aneurysm rupture",
   "patient_is_taking_antithrombotic_agent_inthehistory": "has previously taken antithrombotic agents",
   "patient_is_taking_non_steroidal_anti_inflammatory_agent_inthehistory": "has previously taken NSAIDs",
   "patient_is_pregnant_now": "is currently pregnant",
-  "patient_has_finding_of_condition_making_participation_difficult_per_physician_now": "currently has another physical condition that the neurologist or physician judges makes participation difficult"
+  "patient_has_finding_of_condition_making_participation_difficult_per_physician_now": "currently has another physical condition that the neurologist or physician judges makes participation difficult",
+  "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_trauma": "currently has an intracerebral hemorrhage caused by trauma",
+  "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_aneurysm_rupture": "currently has an intracerebral hemorrhage caused by aneurysm rupture",
+  "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_other_secondary_cause": "currently has an intracerebral hemorrhage from another secondary cause, such as a vascular malformation",
+  "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary": "currently has a secondary (non-spontaneous) intracerebral hemorrhage"
  },
  "inclusion": [
-  {"c": [["P", "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@spontaneous"], ["O", "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@documented_by_computed_tomography_within_24_hours_of_symptom_onset"]]},
-  {"c": [["O", "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@supratentorial"]]},
-  {"c": [["O", "(> patient_age_value_recorded_now_in_years 17.0)"]]}
+  {
+   "c": [
+    [
+     "P",
+     "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@spontaneous"
+    ],
+    [
+     "O",
+     "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@documented_by_computed_tomography_within_24_hours_of_symptom_onset"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "patient_has_diagnosis_of_intracerebral_hemorrhage_now@@supratentorial"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(> patient_age_value_recorded_now_in_years 17.0)"
+    ]
+   ]
+  }
  ],
  "exclusion": [
-  {"c": [["O", "(not patient_has_surgical_evacuation_of_hematoma_planned_inthefuture24hours)"]]},
-  {"c": [["O", "(not patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary)"]]},
-  {"c": [["O", "(not (or patient_is_taking_antithrombotic_agent_inthehistory patient_is_taking_non_steroidal_anti_inflammatory_agent_inthehistory))"]]},
-  {"c": [["O", "(not patient_is_pregnant_now)"]]},
-  {"c": [["C", "(not patient_has_finding_of_condition_making_participation_difficult_per_physician_now)"]]}
- ]}
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_surgical_evacuation_of_hematoma_planned_inthefuture24hours)"
+    ]
+   ]
+  },
+  {
+   "aux": [
+    "(=> (or patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_trauma patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_aneurysm_rupture patient_has_diagnosis_of_intracerebral_hemorrhage_now@@due_to_other_secondary_cause) patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary)"
+   ],
+   "c": [
+    [
+     "O",
+     "(not patient_has_diagnosis_of_intracerebral_hemorrhage_now@@secondary)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_is_taking_antithrombotic_agent_inthehistory patient_is_taking_non_steroidal_anti_inflammatory_agent_inthehistory))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_is_pregnant_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "C",
+     "(not patient_has_finding_of_condition_making_participation_difficult_per_physician_now)"
+    ]
+   ]
+  }
+ ]
+}

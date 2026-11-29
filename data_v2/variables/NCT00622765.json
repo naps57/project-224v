@@ -198,17 +198,6 @@
   "polarity": "criterion met when false"
  },
  {
-  "name": "patient_has_undergone_weight_reducing_diet_or_anti_obesity_drug_inthepast3months",
-  "type": "Bool",
-  "side": "exclusion",
-  "meaning": "Boolean indicating whether the patient has been on a weight-reducing diet or taken drugs to treat obesity in the past 3 months.",
-  "when_true": "Set to true if the patient has been on a weight-reducing diet or taken drugs to treat obesity in the past 3 months.",
-  "when_false": "Set to false if the patient does not have been on a weight-reducing diet or taken drugs to treat obesity in the past 3 months.",
-  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has been on a weight-reducing diet or taken drugs to treat obesity in the past 3 months.",
-  "when_value": null,
-  "polarity": "criterion met when false"
- },
- {
   "name": "patient_has_undergone_administration_of_investigational_product_inthepast1months",
   "type": "Bool",
   "side": "exclusion",
@@ -438,6 +427,39 @@
   "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has a history of significant psychiatric disorder, including schizophrenia or psychosis.",
   "when_value": null,
   "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_has_undergone_weight_reducing_diet_inthepast3months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has been on a weight-reducing diet in the past 3 months.",
+  "when_true": "Set to true if the patient has been on a weight-reducing diet in the past 3 months.",
+  "when_false": "Set to false if the patient does not have been on a weight-reducing diet in the past 3 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has been on a weight-reducing diet in the past 3 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_anti_obesity_agent_inthepast3months",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has taken drugs to treat obesity in the past 3 months.",
+  "when_true": "Set to true if the patient has taken drugs to treat obesity in the past 3 months.",
+  "when_false": "Set to false if the patient does not have taken drugs to treat obesity in the past 3 months.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has taken drugs to treat obesity in the past 3 months.",
+  "when_value": null,
+  "polarity": "criterion met when false"
+ },
+ {
+  "name": "patient_is_taking_anti_obesity_agent_inthehistory",
+  "type": "Bool",
+  "side": "exclusion",
+  "meaning": "Boolean indicating whether the patient has taken drugs to treat obesity at some time.",
+  "when_true": "Set to true if the patient has taken drugs to treat obesity at some time.",
+  "when_false": "Set to false if the patient does not have taken drugs to treat obesity at some time.",
+  "when_unknown": "Set to null if it is unknown, not documented, or cannot be determined whether the patient has taken drugs to treat obesity at some time.",
+  "when_value": null,
+  "polarity": "part of a compound criterion"
  },
  {
   "name": "patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory",

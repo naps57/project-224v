@@ -1,14 +1,20 @@
-{"cohorts": [],
+{
+ "cohorts": [],
  "vars": {
   "patient_is_able_to_consent_and_follow_directions_in_english_now": "is currently able to give written consent and follow study directions in English",
-  "patient_age_value_recorded_now_in_years": ["Real", "current age in years"],
-  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": ["Real", "current body mass index in kg/m2"],
+  "patient_age_value_recorded_now_in_years": [
+   "Real",
+   "current age in years"
+  ],
+  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": [
+   "Real",
+   "current body mass index in kg/m2"
+  ],
   "patient_is_taking_cranberry_product_now": "is currently taking cranberries or cranberry-containing products or supplements",
   "patient_is_willing_to_stop_cranberry_products_now": "is currently willing to stop cranberry products for the study",
   "patient_is_taking_probiotic_or_polyphenol_supplement_now": "is currently taking probiotic, polyphenol or flavonoid supplements",
   "patient_is_willing_to_stop_probiotic_or_polyphenol_supplement_now": "is currently willing to stop those supplements for the study",
   "patient_is_able_to_maintain_consistent_diet_and_lifestyle_now": "is currently able to keep consistent diet and lifestyle habits",
-  "patient_has_finding_of_healthy_or_stable_controlled_chronic_condition_now": "is currently healthy and non-institutionalized, or has only stable, well-controlled chronic conditions accepted by the PI",
   "patient_is_willing_to_provide_fasting_blood_and_24_hour_urine_now": "is currently willing and able to provide fasting blood and 24-hour urine samples",
   "patient_is_able_to_attend_four_visits_now": "is currently able to attend four visits at the study laboratory",
   "patient_is_willing_to_receive_seasonal_influenza_vaccination_now": "is currently willing to receive the 2020-21 seasonal influenza vaccine",
@@ -17,24 +23,151 @@
   "patient_is_unable_to_provide_blood_or_24_hour_urine_sample_now": "is currently unable to provide a venous blood or 24-hour urine sample",
   "patient_is_unable_or_unwilling_to_consent_now": "is currently unable or unwilling to give written informed consent",
   "patient_has_allergy_to_cranberry_inthehistory": "has a history of allergic reactions to cranberry products",
-  "patient_has_undergone_2020_21_influenza_vaccination_inthehistory": "has already received the 2020-21 seasonal influenza vaccine"
+  "patient_has_undergone_2020_21_influenza_vaccination_inthehistory": "has already received the 2020-21 seasonal influenza vaccine",
+  "patient_has_finding_of_healthy_now": "is currently healthy and non-institutionalized",
+  "patient_has_diagnosis_of_hypertensive_disorder_now": "currently has hypertension",
+  "patient_has_diagnosis_of_hypertensive_disorder_now@@controlled_on_consistent_medication_for_6_months": "currently has hypertension controlled by a consistent dose of medication for at least six months",
+  "patient_is_taking_anticoagulant_now@@chronic_consistent_dose": "is currently on a chronic, consistent dose of blood-thinning medication",
+  "patient_is_taking_anticoagulant_now": "is currently taking blood-thinning medication",
+  "patient_has_diagnosis_of_type_2_diabetes_mellitus_now": "currently has type 2 diabetes",
+  "patient_has_diagnosis_of_type_2_diabetes_mellitus_now@@diet_controlled": "currently has diet-controlled type 2 diabetes",
+  "patient_has_diagnosis_of_hypercholesterolemia_now": "currently has high blood cholesterol",
+  "patient_has_diagnosis_of_hypercholesterolemia_now@@statin_controlled": "currently has statin-controlled high blood cholesterol"
  },
  "inclusion": [
-  {"c": [["N", "patient_is_able_to_consent_and_follow_directions_in_english_now"]]},
-  {"c": [["O", "(and (>= patient_age_value_recorded_now_in_years 40.0) (<= patient_age_value_recorded_now_in_years 80.0))"]]},
-  {"c": [["P", "(and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 25.0) (<= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 40.0))"]]},
-  {"c": [["N", "(=> patient_is_taking_cranberry_product_now patient_is_willing_to_stop_cranberry_products_now)"]]},
-  {"c": [["N", "(=> patient_is_taking_probiotic_or_polyphenol_supplement_now patient_is_willing_to_stop_probiotic_or_polyphenol_supplement_now)"]]},
-  {"c": [["N", "patient_is_able_to_maintain_consistent_diet_and_lifestyle_now"]]},
-  {"c": [["O", "patient_has_finding_of_healthy_or_stable_controlled_chronic_condition_now"]]},
-  {"c": [["N", "patient_is_willing_to_provide_fasting_blood_and_24_hour_urine_now"]]},
-  {"c": [["N", "patient_is_able_to_attend_four_visits_now"]]},
-  {"c": [["N", "patient_is_willing_to_receive_seasonal_influenza_vaccination_now"]]}
+  {
+   "c": [
+    [
+     "N",
+     "patient_is_able_to_consent_and_follow_directions_in_english_now"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(and (>= patient_age_value_recorded_now_in_years 40.0) (<= patient_age_value_recorded_now_in_years 80.0))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "P",
+     "(and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 25.0) (<= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 40.0))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "(=> patient_is_taking_cranberry_product_now patient_is_willing_to_stop_cranberry_products_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "(=> patient_is_taking_probiotic_or_polyphenol_supplement_now patient_is_willing_to_stop_probiotic_or_polyphenol_supplement_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "patient_is_able_to_maintain_consistent_diet_and_lifestyle_now"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(=> patient_has_diagnosis_of_hypertensive_disorder_now patient_has_diagnosis_of_hypertensive_disorder_now@@controlled_on_consistent_medication_for_6_months)"
+    ],
+    [
+     "O",
+     "(=> patient_is_taking_anticoagulant_now patient_is_taking_anticoagulant_now@@chronic_consistent_dose)"
+    ],
+    [
+     "O",
+     "(=> patient_has_diagnosis_of_type_2_diabetes_mellitus_now patient_has_diagnosis_of_type_2_diabetes_mellitus_now@@diet_controlled)"
+    ],
+    [
+     "O",
+     "(=> patient_has_diagnosis_of_hypercholesterolemia_now patient_has_diagnosis_of_hypercholesterolemia_now@@statin_controlled)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "patient_is_willing_to_provide_fasting_blood_and_24_hour_urine_now"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "patient_is_able_to_attend_four_visits_now"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "patient_is_willing_to_receive_seasonal_influenza_vaccination_now"
+    ]
+   ]
+  }
  ],
  "exclusion": [
-  {"c": [["O", "(not (or patient_is_undergoing_treatment_for_heart_disease_or_cancer_now patient_has_finding_of_medically_complicated_condition_now))"]]},
-  {"c": [["O", "(not patient_is_unable_to_provide_blood_or_24_hour_urine_sample_now)"]]},
-  {"c": [["O", "(not patient_is_unable_or_unwilling_to_consent_now)"]]},
-  {"c": [["O", "(not patient_has_allergy_to_cranberry_inthehistory)"]]},
-  {"c": [["O", "(not patient_has_undergone_2020_21_influenza_vaccination_inthehistory)"]]}
- ]}
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_is_undergoing_treatment_for_heart_disease_or_cancer_now patient_has_finding_of_medically_complicated_condition_now))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_is_unable_to_provide_blood_or_24_hour_urine_sample_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_is_unable_or_unwilling_to_consent_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_allergy_to_cranberry_inthehistory)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_undergone_2020_21_influenza_vaccination_inthehistory)"
+    ]
+   ]
+  }
+ ]
+}

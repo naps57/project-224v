@@ -1,15 +1,25 @@
-{"cohorts": [],
+{
+ "cohorts": [],
  "vars": {
-  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": ["Real", "body mass index at screening in kg/m2"],
+  "patient_body_mass_index_value_recorded_now_withunit_kg_per_m2": [
+   "Real",
+   "body mass index at screening in kg/m2"
+  ],
   "patient_has_diagnosis_of_hypertensive_disorder_now": "currently has hypertension",
   "patient_has_diagnosis_of_hypertensive_disorder_now@@controlled": "currently has controlled hypertension (diastolic below 100 and systolic below 160 mmHg on antihypertensive drugs)",
   "patient_has_diagnosis_of_dyslipidemia_now": "currently has treated or untreated dyslipidemia",
   "patient_has_finding_of_stable_dose_of_antihypertensive_or_lipid_lowering_drugs_for_2_months_now": "has been on stable doses of their antihypertensive and lipid-lowering drugs for at least 2 months",
   "patient_is_taking_antihypertensive_or_lipid_lowering_agent_now": "is currently taking antihypertensive or lipid-lowering drugs",
-  "patient_weight_change_value_recorded_inthepast3months_withunit_kg": ["Real", "absolute body weight change over the past 3 months in kg"],
+  "patient_weight_change_value_recorded_inthepast3months_withunit_kg": [
+   "Real",
+   "absolute body weight change over the past 3 months in kg"
+  ],
   "patient_eats_breakfast_and_dinner_daily_now": "currently eats breakfast and dinner every day",
   "patient_is_able_to_swallow_capsule_now": "is currently able to swallow an intact 17.5 mm capsule with water",
-  "patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl": ["Real", "fasting plasma glucose at screening in mg/dL"],
+  "patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl": [
+   "Real",
+   "fasting plasma glucose at screening in mg/dL"
+  ],
   "patient_sex_is_female_now": "is female",
   "patient_is_postmenopausal_now": "is currently postmenopausal",
   "patient_is_surgically_sterile_now": "is currently surgically incapable of childbearing",
@@ -23,7 +33,6 @@
   "patient_is_taking_glucose_lowering_prescription_drug_now": "is currently taking glucose-lowering prescription drugs",
   "patient_is_exposed_to_r256918_inthehistory": "has been exposed to R256918 before",
   "patient_has_contraindication_or_hypersensitivity_to_r256918_now": "currently has a known contraindication or hypersensitivity to R256918",
-  "patient_has_undergone_weight_reducing_diet_or_anti_obesity_drug_inthepast3months": "has been on a weight-reducing diet or taken drugs to treat obesity in the past 3 months",
   "patient_has_undergone_administration_of_investigational_product_inthepast1months": "has received an investigational drug or device in the past month",
   "patient_has_finding_of_liver_impairment_inthehistory": "has a history or evidence of liver impairment",
   "patient_has_finding_of_renal_impairment_inthehistory": "has a history or evidence of renal impairment",
@@ -44,35 +53,224 @@
   "patient_has_diagnosis_of_malignant_neoplastic_disease_inthepast5years@@other_than_basal_cell_carcinoma_of_skin_or_cervical_carcinoma_in_situ": "has had a malignancy in the past 5 years other than basal cell skin carcinoma or in situ cervical carcinoma",
   "patient_has_finding_of_seizure_inthehistory": "has a history of seizures",
   "patient_has_diagnosis_of_disorder_of_central_nervous_system_inthehistory@@significant": "has a history of a significant central nervous system disorder",
-  "patient_has_diagnosis_of_mental_disorder_inthehistory@@significant": "has a history of significant psychiatric disorder, including schizophrenia or psychosis"
+  "patient_has_diagnosis_of_mental_disorder_inthehistory@@significant": "has a history of significant psychiatric disorder, including schizophrenia or psychosis",
+  "patient_has_undergone_weight_reducing_diet_inthepast3months": "has been on a weight-reducing diet in the past 3 months",
+  "patient_is_taking_anti_obesity_agent_inthepast3months": "has taken drugs to treat obesity in the past 3 months",
+  "patient_is_taking_anti_obesity_agent_inthehistory": "has taken drugs to treat obesity at some time"
  },
  "inclusion": [
-  {"c": [["P", "(and (< patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 50.0) (or (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 30.0) (and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 27.0) (or patient_has_diagnosis_of_hypertensive_disorder_now@@controlled patient_has_diagnosis_of_dyslipidemia_now))))"],
-         ["O", "(=> patient_is_taking_antihypertensive_or_lipid_lowering_agent_now patient_has_finding_of_stable_dose_of_antihypertensive_or_lipid_lowering_drugs_for_2_months_now)"]]},
-  {"c": [["O", "(<= patient_weight_change_value_recorded_inthepast3months_withunit_kg 5.0)"]]},
-  {"c": [["O", "patient_eats_breakfast_and_dinner_daily_now"]]},
-  {"c": [["O", "patient_is_able_to_swallow_capsule_now"]]},
-  {"c": [["O", "(< patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl 126.0)"]]},
-  {"c": [["N", "(=> (and patient_sex_is_female_now (not patient_is_postmenopausal_now) (not patient_is_surgically_sterile_now) patient_is_sexually_active_now) patient_is_using_effective_contraception_now)"]]}
+  {
+   "c": [
+    [
+     "P",
+     "(and (< patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 50.0) (or (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 30.0) (and (>= patient_body_mass_index_value_recorded_now_withunit_kg_per_m2 27.0) (or patient_has_diagnosis_of_hypertensive_disorder_now@@controlled patient_has_diagnosis_of_dyslipidemia_now))))"
+    ],
+    [
+     "O",
+     "(=> patient_is_taking_antihypertensive_or_lipid_lowering_agent_now patient_has_finding_of_stable_dose_of_antihypertensive_or_lipid_lowering_drugs_for_2_months_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(<= patient_weight_change_value_recorded_inthepast3months_withunit_kg 5.0)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "patient_eats_breakfast_and_dinner_daily_now"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "patient_is_able_to_swallow_capsule_now"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(< patient_fasting_plasma_glucose_value_recorded_now_withunit_mg_per_dl 126.0)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "N",
+     "(=> (and patient_sex_is_female_now (not patient_is_postmenopausal_now) (not patient_is_surgically_sterile_now) patient_is_sexually_active_now) patient_is_using_effective_contraception_now)"
+    ]
+   ]
+  }
  ],
  "exclusion": [
-  {"c": [["O", "(not patient_has_finding_of_obesity_with_known_cause_inthehistory)"]]},
-  {"c": [["O", "(not (or patient_has_diagnosis_of_anorexia_nervosa_inthehistory patient_has_diagnosis_of_bulimia_nervosa_inthehistory patient_has_diagnosis_of_binge_eating_disorder_inthehistory))"]]},
-  {"c": [["O", "(not (or patient_has_diagnosis_of_diabetes_mellitus_now patient_is_taking_glucose_lowering_prescription_drug_now))"]]},
-  {"c": [["O", "(not (or patient_is_exposed_to_r256918_inthehistory patient_has_contraindication_or_hypersensitivity_to_r256918_now))"]]},
-  {"c": [["O", "(not patient_has_undergone_weight_reducing_diet_or_anti_obesity_drug_inthepast3months)"]]},
-  {"c": [["O", "(not patient_has_undergone_administration_of_investigational_product_inthepast1months)"]]},
-  {"c": [["O", "(not (or patient_has_finding_of_liver_impairment_inthehistory patient_has_finding_of_renal_impairment_inthehistory))"]]},
-  {"c": [["O", "(not (or patient_has_diagnosis_of_human_immunodeficiency_virus_infection_inthehistory patient_has_finding_of_hepatitis_c_antibody_positive_now patient_has_finding_of_hepatitis_b_serology_positive_now))"]]},
-  {"c": [["O", "(not patient_has_diagnosis_of_disorder_of_digestive_system_inthehistory@@clinically_significant)"]]},
-  {"c": [["O", "(not patient_has_undergone_major_gastrointestinal_surgery_inthehistory@@other_than_appendectomy_or_uncomplicated_cholecystectomy)"]]},
-  {"c": [["O", "(not patient_has_undergone_bariatric_surgery_inthehistory)"]]},
-  {"c": [["O", "(not patient_has_undergone_liposuction_inthepast3months)"]]},
-  {"c": [["O", "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"], ["C", "(not patient_is_planning_pregnancy_during_study_now)"]]},
-  {"c": [["O", "(not (or patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory@@significant patient_has_diagnosis_of_hypertensive_disorder_inthehistory@@significant))"]]},
-  {"c": [["O", "(not patient_has_finding_of_thyroid_stimulating_hormone_level_elevated_now)"]]},
-  {"c": [["O", "(not patient_has_finding_of_significant_change_in_smoking_habits_inthepast3months)"]]},
-  {"c": [["O", "(not patient_has_diagnosis_of_malignant_neoplastic_disease_inthepast5years@@other_than_basal_cell_carcinoma_of_skin_or_cervical_carcinoma_in_situ)"]]},
-  {"c": [["O", "(not (or patient_has_finding_of_seizure_inthehistory patient_has_diagnosis_of_disorder_of_central_nervous_system_inthehistory@@significant))"]]},
-  {"c": [["O", "(not patient_has_diagnosis_of_mental_disorder_inthehistory@@significant)"]]}
- ]}
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_finding_of_obesity_with_known_cause_inthehistory)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_diagnosis_of_anorexia_nervosa_inthehistory patient_has_diagnosis_of_bulimia_nervosa_inthehistory patient_has_diagnosis_of_binge_eating_disorder_inthehistory))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_diagnosis_of_diabetes_mellitus_now patient_is_taking_glucose_lowering_prescription_drug_now))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_is_exposed_to_r256918_inthehistory patient_has_contraindication_or_hypersensitivity_to_r256918_now))"
+    ]
+   ]
+  },
+  {
+   "aux": [
+    "(=> patient_is_taking_anti_obesity_agent_inthepast3months patient_is_taking_anti_obesity_agent_inthehistory)"
+   ],
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_undergone_weight_reducing_diet_inthepast3months patient_is_taking_anti_obesity_agent_inthepast3months))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_undergone_administration_of_investigational_product_inthepast1months)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_finding_of_liver_impairment_inthehistory patient_has_finding_of_renal_impairment_inthehistory))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_diagnosis_of_human_immunodeficiency_virus_infection_inthehistory patient_has_finding_of_hepatitis_c_antibody_positive_now patient_has_finding_of_hepatitis_b_serology_positive_now))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_diagnosis_of_disorder_of_digestive_system_inthehistory@@clinically_significant)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_undergone_major_gastrointestinal_surgery_inthehistory@@other_than_appendectomy_or_uncomplicated_cholecystectomy)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_undergone_bariatric_surgery_inthehistory)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_undergone_liposuction_inthepast3months)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_is_pregnant_now patient_is_breastfeeding_now))"
+    ],
+    [
+     "C",
+     "(not patient_is_planning_pregnancy_during_study_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_diagnosis_of_disorder_of_cardiovascular_system_inthehistory@@significant patient_has_diagnosis_of_hypertensive_disorder_inthehistory@@significant))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_finding_of_thyroid_stimulating_hormone_level_elevated_now)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_finding_of_significant_change_in_smoking_habits_inthepast3months)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_diagnosis_of_malignant_neoplastic_disease_inthepast5years@@other_than_basal_cell_carcinoma_of_skin_or_cervical_carcinoma_in_situ)"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not (or patient_has_finding_of_seizure_inthehistory patient_has_diagnosis_of_disorder_of_central_nervous_system_inthehistory@@significant))"
+    ]
+   ]
+  },
+  {
+   "c": [
+    [
+     "O",
+     "(not patient_has_diagnosis_of_mental_disorder_inthehistory@@significant)"
+    ]
+   ]
+  }
+ ]
+}
