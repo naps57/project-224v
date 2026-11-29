@@ -54,7 +54,7 @@ def print_gap(agent, baseline, gap, redrawn_gaps):
             at_most_zero = at_most_zero + 1
         if redrawn_gap >= 0:
             at_least_zero = at_least_zero + 1
-    p_value = 2 * min(1.0, at_most_zero, at_least_zero) / len(redrawn_gaps)
+    p_value = min(1.0, 2 * min(at_most_zero, at_least_zero) / len(redrawn_gaps))
     print(agent, "vs", baseline + ":", gap, "(95% range", low, "to", str(high) + "),", "p =", p_value)
 
 
