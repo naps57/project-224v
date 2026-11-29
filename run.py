@@ -102,7 +102,7 @@ def main():
     if not os.path.exists(folder):
         os.makedirs(folder)
 
-    # bootstrap: each redraw picks num_patients patients at random (with repeats); every agent uses the same ones
+    # bootstrap: each redraw picks num_patients patients at random (with repeats)- every agent uses the same ones
     redraws = np.random.default_rng(0).integers(0, num_patients, size=(2000, num_patients))
 
     print(split, "split,", who, "patient,", budget, "questions")
