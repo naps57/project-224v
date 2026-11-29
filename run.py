@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, "src")
 
-from baselines.policies import greedy_smt, no_questions
+from baselines.policies import greedy_smt
 from smt_trial_matching import llm_only
 from smt_trial_matching.llm import load_match, patients
 from smt_trial_matching.interview import LLMPatient
@@ -19,9 +19,7 @@ def interview(patient, trials, agent, who, budget):
     if agent == "llm_only":
         return llm_only.interview(patient, trials, budget)
 
-    if agent == "no_questions":
-        policy = no_questions
-    elif agent == "greedy_smt":
+    if agent == "greedy_smt":
         policy = greedy_smt
     elif agent == "ours":
         policy = ours
@@ -36,20 +34,9 @@ def interview(patient, trials, agent, who, budget):
         return log
 
 
-def verdicts_at(log, num_questions):
-    # the verdicts after this many questions if the agent stopped early, its last verdicts count
-    turns = log["turns"]
-    if num_questions == 0:
-        return log["initial_verdicts"]
-    if len(turns) == 0:
-        return log["initial_verdicts"]
-    if num_questions > len(turns):
-        num_questions = len(turns)
-    return turns[num_questions - 1]["verdicts"]
-
-
-def count_correct(log, match, num_questions):
-    verdicts = verdicts_at(log, num_questions)
+def count_correct(log, match):
+    # how many of the agent's final verdicts are right
+    verdicts = log["final_verdicts"]
     right = 0
     for trial_id in log["trials"]:
         said_eligible = verdicts[trial_id] == "eligible"
@@ -75,19 +62,17 @@ def print_gap(agent, baseline, gap, redrawn_gaps):
 def main():
     split = "dev"
     who = "llm"
-    budget = 10
+    budget = 10  # questions per patient
     for i in range(len(sys.argv)):
         if sys.argv[i] == "--split":
             split = sys.argv[i + 1]
         if sys.argv[i] == "--patient":
             who = sys.argv[i + 1]
-        if sys.argv[i] == "--budget":
-            budget = int(sys.argv[i + 1])
 
     if who == "llm":
-        agents = ["no_questions", "llm_only", "ours", "greedy_smt"]
+        agents = ["llm_only", "ours", "greedy_smt"]
     else:
-        agents = ["no_questions", "ours", "greedy_smt"]
+        agents = ["ours", "greedy_smt"]
 
     patient_list = patients(split)
     match = load_match()
@@ -120,7 +105,7 @@ def main():
         correct = []
         num_trials = []
         for log in logs:
-            correct.append(count_correct(log, match, budget))
+            correct.append(count_correct(log, match))
             num_trials.append(len(log["trials"]))
 
         total_right = 0
@@ -147,7 +132,7 @@ def main():
         if baseline not in agents:
             continue
         for agent in agents:
-            if agent == baseline or agent == "no_questions":
+            if agent == baseline:
                 continue
             if baseline == "llm_only" and agent != "ours":
                 continue
