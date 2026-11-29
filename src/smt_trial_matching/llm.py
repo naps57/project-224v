@@ -1,6 +1,4 @@
-"""Call the language model, saving every reply on disk so reruns are free and give the same answers."""
-
-from __future__ import annotations
+# Calls Gemini. Every reply is saved in cache/llm/ so running again is free and gives the same answers.
 
 import hashlib
 import json
@@ -11,24 +9,25 @@ TEMPERATURE = 0.0
 CACHE = Path(__file__).resolve().parents[2] / "cache" / "llm"
 
 
-def ask_llm(prompt: str) -> str:
-    """The model's reply to `prompt`, from the cache if this exact call was made before."""
+def ask_llm(prompt):
+    # the file name is a hash of the prompt, so the same prompt always finds the same file
     key = hashlib.sha256(json.dumps([MODEL, TEMPERATURE, prompt]).encode()).hexdigest()
-    path = CACHE / f"{key}.json"
+    path = CACHE / (key + ".json")
     if path.exists():
-        return json.loads(path.read_text())["reply"]
-    reply = _call_gemini(prompt)
+        saved = json.loads(path.read_text())
+        return saved["reply"]
+    reply = call_gemini(prompt)
     CACHE.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"model": MODEL, "prompt": prompt, "reply": reply}, indent=1))
     return reply
 
 
-def _call_gemini(prompt: str) -> str:
-    from google import genai  # imported here so tests and cached runs work without the package or a key
+def call_gemini(prompt):
+    from google import genai  # imported here so you don't need it when everything is cached
 
-    # Reads GEMINI_API_KEY from the environment. A call that takes over 5 minutes is retried, up to 5 tries
-    # (the answer reader's prompts list every open fact, so they can be long).
+    # needs GEMINI_API_KEY set; long prompts can be slow, so wait up to 5 minutes and try 5 times
     retry = genai.types.HttpRetryOptions(attempts=5)
     client = genai.Client(http_options=genai.types.HttpOptions(timeout=300_000, retry_options=retry))
     config = genai.types.GenerateContentConfig(temperature=TEMPERATURE)
-    return client.models.generate_content(model=MODEL, contents=prompt, config=config).text.strip()
+    response = client.models.generate_content(model=MODEL, contents=prompt, config=config)
+    return response.text.strip()

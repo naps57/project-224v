@@ -1,55 +1,63 @@
-"""Read the dataset: gold labels, splits and each patient's candidate trials."""
+# Loading the dataset: gold labels, patient notes, trial variables and the dev/test splits.
 
-from __future__ import annotations
-
-import collections
 import json
-from functools import cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 
-
-@cache
-def _pairs() -> list[dict]:
-    return [json.loads(line) for line in (DATA / "pairs.jsonl").open()]
-
-
-def load_gold() -> dict[tuple[str, str], bool]:
-    """(patient, trial) -> True if the gold label is eligible."""
-    return {(p["qid"], p["nct"]): p["gold"] == "eligible" for p in _pairs()}
+# files we already read, so we only read each one once
+pairs = []
+notes = {}
+variables = {}
 
 
-@cache
-def _notes() -> dict[str, str]:
-    return {p["qid"]: p["text"] for p in map(json.loads, (DATA / "patients.jsonl").open())}
+def load_pairs():
+    if not pairs:
+        with open(DATA / "pairs.jsonl") as f:
+            for line in f:
+                pairs.append(json.loads(line))
+    return pairs
 
 
-def patient_note(qid: str) -> str:
-    """The patient's medical note."""
-    return _notes()[qid]
+def load_gold():
+    # (patient, trial) -> True if the patient is eligible for the trial
+    gold = {}
+    for p in load_pairs():
+        gold[(p["qid"], p["nct"])] = p["gold"] == "eligible"
+    return gold
 
 
-@cache
-def _variables(nct: str) -> dict[str, dict]:
-    return {v["name"]: v for v in json.loads((DATA / "variables" / f"{nct}.json").read_text())}
+def patient_note(qid):
+    if not notes:
+        with open(DATA / "patients.jsonl") as f:
+            for line in f:
+                p = json.loads(line)
+                notes[p["qid"]] = p["text"]
+    return notes[qid]
 
 
-def variable(nct: str, name: str) -> dict | None:
-    """A trial variable's definition: type, meaning, and when it is true, false, unknown or a value."""
-    return _variables(nct).get(name)
+def variable(nct, name):
+    # a trial variable's definition (type, meaning, ...), or None if the trial doesn't have it
+    if nct not in variables:
+        variables[nct] = {}
+        with open(DATA / "variables" / (nct + ".json")) as f:
+            for v in json.load(f):
+                variables[nct][v["name"]] = v
+    return variables[nct].get(name)
 
 
-def load_split(split: str) -> list[str]:
-    """Patient ids of the "dev" or "test" split."""
-    return list(json.loads((DATA / "splits.json").read_text())[split])
-
-
-def patients(split: str) -> list[tuple[str, list[str]]]:
-    """(patient, candidate trials) for the split, in patient-id order."""
-    by: dict[str, list[str]] = collections.defaultdict(list)
-    for p in _pairs():
-        by[p["qid"]].append(p["nct"])
-    keep = set(load_split(split))
-    return [(q, n) for q, n in sorted(by.items()) if q in keep]
+def patients(split):
+    # list of (patient, [their candidate trials]) for "dev" or "test", sorted by patient id
+    with open(DATA / "splits.json") as f:
+        keep = json.load(f)[split]
+    trials = {}
+    for p in load_pairs():
+        if p["qid"] not in trials:
+            trials[p["qid"]] = []
+        trials[p["qid"]].append(p["nct"])
+    result = []
+    for qid in sorted(trials):
+        if qid in keep:
+            result.append((qid, trials[qid]))
+    return result

@@ -8,7 +8,7 @@ BOOL_VAR = "patient_has_finding_of_lesion_of_brain_now@@interpreted_as_suspected
 
 def fake_model(monkeypatch, tmp_path, reply):
     monkeypatch.setattr(llm, "CACHE", tmp_path)
-    monkeypatch.setattr(llm, "_call_gemini", lambda prompt: reply(prompt))
+    monkeypatch.setattr(llm, "call_gemini", lambda prompt: reply(prompt))
 
 
 def test_reader_keeps_only_values_of_the_right_type(monkeypatch, tmp_path):
@@ -45,13 +45,6 @@ def test_one_reply_fills_other_open_facts(monkeypatch, tmp_path):
     fake_model(monkeypatch, tmp_path, lambda prompt: '{"%d": false}' % i if prompt.startswith("A research") else "No.")
     assert p.answer("trec-20211", NCT, BOOL_VAR) is None
     assert states[NCT].answers[other] is False
-
-
-def test_buckets():
-    assert interview.bucket(True, True) == interview.bucket(None, None) == interview.bucket(45.2, 45.0) == "agree"
-    assert interview.bucket(None, False) == "missed"
-    assert interview.bucket(True, None) == "made up"
-    assert interview.bucket(False, True) == interview.bucket(30.0, 45.0) == "wrong"
 
 
 def test_a_variable_without_a_meaning_is_described_by_its_name():

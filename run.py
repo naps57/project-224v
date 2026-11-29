@@ -1,26 +1,14 @@
-"""Run the question-asking agents on the patients and print how accurate each one is.
-
-  uv run python run.py                           # dev patients, LLM patient: no_questions, llm_only, ours, greedy_smt
-  uv run python run.py --ablations               # also ours without value
-  uv run python run.py --split test --confirmed  # test patients
-  uv run python run.py --patient lookup          # answer-key lookup instead of the LLM patient (no API key)
-
-What it does:
-  1. Each agent interviews each patient, up to 10 questions (--budget), using the course staff's
-     conversation loop (smtstate/runner.py). The patient is our LLM patient
-     (src/smt_trial_matching/interview.py) or, with --patient lookup, the staff's answer-key lookup (smtstate/sim.py).
-     Logs, with transcripts for the LLM patient, are saved to runs/<split>_<patient>/.
-  2. After every question, count how many trial verdicts are right. A trial that is still
-     undecided counts as "eligible".
-  3. Print accuracy after 0, 5, 10, ... questions, and the AUC: the area under the accuracy curve
-     from 0 to the budget, on a 0-1 scale.
-  4. Check whether each agent's gap to greedy_smt (and, with --patient llm, to the LLM-only
-     baseline in src/smt_trial_matching/llm_only.py) is real or luck (a bootstrap: re-draw the
-     patients at random 2,000 times and see how much the gap moves).
-
---patient llm (the default) calls Gemini and needs GEMINI_API_KEY.
-With --patient lookup no language model runs and no API key is needed.
-"""
+# Runs every agent on the patients and prints how accurate each one is.
+#
+#   python run.py                       # dev patients, LLM patient
+#   python run.py --split test          # test patients
+#   python run.py --patient lookup      # answer-key lookup instead of the LLM patient (no API key needed)
+#   python run.py --ablations           # also run ours without the value score
+#
+# Each agent asks each patient up to 10 questions using the staff's runner (smtstate/runner.py). After every
+# question we count how many trial verdicts are right (an undecided trial counts as eligible). Then we compare
+# agents with a paired bootstrap: redraw the patients at random 2000 times and see how much the gap moves.
+# Logs go to runs/<split>_<patient>/.
 
 import argparse
 import json
@@ -32,149 +20,178 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from baselines.policies import greedy_smt, no_questions  # noqa: E402
-from smt_trial_matching import llm_only  # noqa: E402
-from smt_trial_matching import policies as ours  # noqa: E402
-from smt_trial_matching.data import load_gold, patients  # noqa: E402
-from smt_trial_matching.interview import LLMPatient  # noqa: E402
-from smtstate.runner import run_patient  # noqa: E402
-from smtstate.sim import AnswerKeySimulator  # noqa: E402
+from baselines.policies import greedy_smt, no_questions
+from smt_trial_matching import llm_only
+from smt_trial_matching.data import load_gold, patients
+from smt_trial_matching.interview import LLMPatient
+from smt_trial_matching.policies import ours, ours_no_value
+from smtstate.runner import run_patient
+from smtstate.sim import AnswerKeySimulator
 
 AGENTS = {
-    "no_questions": no_questions,  # asks nothing: the starting point
-    "llm_only": None,  # Gemini interviews and decides alone, no solver (needs --patient llm)
-    "greedy_smt": greedy_smt,  # the course staff's baseline, the one to beat
-    "ours": ours.value_policy,  # our agent: the question whose answer could settle the most
-    "ours_no_value": ours.value_policy_no_value,  # ours without value: any question that could decide
+    "no_questions": no_questions,  # asks nothing
+    "llm_only": None,  # Gemini on its own, no solver (LLM patient only)
+    "greedy_smt": greedy_smt,  # the staff's baseline
+    "ours": ours,
+    "ours_no_value": ours_no_value,
 }
-REFERENCES = ("greedy_smt", "llm_only")  # every agent is compared with these
-BOOTSTRAP_DRAWS = 2000
-SEED = 0
 
 
 def interview(job):
-    """One agent interviews one patient. Returns the log of the conversation.
-    The patient is the answer-key lookup (perfect communication) or the LLM patient (a real conversation)."""
     patient, trials, agent, who, budget = job
     if agent == "llm_only":
         return llm_only.interview(patient, trials, budget)
-    sim = LLMPatient() if who == "llm" else AnswerKeySimulator("gpt5_oracle")
-    policy = sim.attach(AGENTS[agent]) if who == "llm" else AGENTS[agent]  # lets each reply fill every fact it settles
-    log = run_patient(patient, trials, policy, sim, budget=budget)
-    if who == "llm":
-        log["transcript"] = sim.transcript
+    if who == "lookup":
+        return run_patient(patient, trials, AGENTS[agent], AnswerKeySimulator("gpt5_oracle"), budget=budget)
+    sim = LLMPatient()
+    log = run_patient(patient, trials, sim.attach(AGENTS[agent]), sim, budget=budget)
+    log["transcript"] = sim.transcript
     return log
 
 
 def show_after(budget):
-    """Question counts shown in the table: 0, 5, 10, 20, 30 up to the budget, and the budget itself."""
-    return sorted({k for k in (0, 5, 10, 20, 30) if k < budget} | {budget})
+    # which question counts to print: 0, 5, 10, 20, 30 (up to the budget) and the budget itself
+    shown = []
+    for k in [0, 5, 10, 20, 30]:
+        if k < budget:
+            shown.append(k)
+    shown.append(budget)
+    return shown
 
 
 def verdicts_at(log, k):
-    """The agent's verdicts after k questions. If it stopped early, its last verdicts stand."""
+    # the verdicts after k questions; if the agent stopped early, its last verdicts stand
     turns = log["turns"]
-    if k == 0 or not turns:
+    if k == 0 or len(turns) == 0:
         return log["initial_verdicts"]
-    return turns[min(k, len(turns)) - 1]["verdicts"]
+    if k > len(turns):
+        k = len(turns)
+    return turns[k - 1]["verdicts"]
 
 
 def correct_counts(logs, gold, budget):
-    """For each patient, how many verdicts are right after 0, 1, ..., budget questions.
-    Also returns how many trials each patient has."""
+    # correct[i][k] = how many verdicts are right for patient i after k questions
+    # trials[i] = how many trials patient i has
     correct = []
+    trials = []
     for log in logs:
         row = []
         for k in range(budget + 1):
             verdicts = verdicts_at(log, k)
-            row.append(sum((verdicts[t] == "eligible") == gold[(log["qid"], t)] for t in log["trials"]))
+            right = 0
+            for t in log["trials"]:
+                if (verdicts[t] == "eligible") == gold[(log["qid"], t)]:
+                    right += 1
+            row.append(right)
         correct.append(row)
-    trials = [len(log["trials"]) for log in logs]
+        trials.append(len(log["trials"]))
     return np.array(correct), np.array(trials)
 
 
 def auc(accuracy, budget):
-    """Area under the accuracy curve from 0 to `budget` questions, on a 0-1 scale."""
+    # area under the accuracy curve from 0 to budget questions, scaled to 0-1 (trapezoid rule)
     return np.trapezoid(accuracy, dx=1.0, axis=-1) / budget
 
 
 def describe_gap(gap, redrawn_gaps):
-    """Format a gap as: gap [95% range over the re-draws], p-value."""
+    # the gap, the middle 95% of the redrawn gaps, and a two-sided p-value
     low, high = np.percentile(redrawn_gaps, [2.5, 97.5])
-    p = min(1.0, 2 * min(np.mean(redrawn_gaps <= 0), np.mean(redrawn_gaps >= 0)))
-    p_text = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
-    return f"{gap:+.3f} [{low:+.3f}, {high:+.3f}], {p_text}"
+    p = 2 * min(np.mean(redrawn_gaps <= 0), np.mean(redrawn_gaps >= 0))
+    if p > 1:
+        p = 1.0
+    if p < 0.001:
+        p_text = "p < 0.001"
+    else:
+        p_text = "p = %.3f" % p
+    return "%+.3f [%+.3f, %+.3f], %s" % (gap, low, high, p_text)
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description="Run the agents and print their accuracy.")
+def main():
+    parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--ablations", action="store_true", help="also run ours without value")
-    parser.add_argument("--confirmed", action="store_true", help="required for --split test")
-    parser.add_argument("--patient", choices=["lookup", "llm"], default="llm",
-                        help="lookup = answer key (perfect communication), llm = LLM patient")
-    parser.add_argument("--budget", type=int, default=10, help="most questions per patient")
-    parser.add_argument("--agents", help="comma-separated agents to run instead of the default set")
-    args = parser.parse_args(argv)
-    if args.split == "test" and not args.confirmed:
-        raise SystemExit("the test split needs --confirmed")
+    parser.add_argument("--patient", choices=["llm", "lookup"], default="llm")
+    parser.add_argument("--budget", type=int, default=10)
+    parser.add_argument("--ablations", action="store_true")
+    parser.add_argument("--agents", help="comma-separated list, instead of the default agents")
+    args = parser.parse_args()
 
-    agents = ["no_questions", "llm_only", "ours", "greedy_smt"] if args.patient == "llm" else \
-        ["no_questions", "ours", "greedy_smt"]
     if args.agents:
         agents = args.agents.split(",")
+    elif args.patient == "llm":
+        agents = ["no_questions", "llm_only", "ours", "greedy_smt"]
+    else:
+        agents = ["no_questions", "ours", "greedy_smt"]
     if args.ablations:
-        agents += ["ours_no_value"]
-    patient_list = patients(args.split)  # [(patient, [its candidate trials]), ...]
-    gold = load_gold()  # (patient, trial) -> True if truly eligible
-    budget, shown = args.budget, show_after(args.budget)
-    out = ROOT / "runs" / f"{args.split}_{args.patient}"  # logs in the staff format, for eval/evaluate.py
+        agents.append("ours_no_value")
+
+    patient_list = patients(args.split)
+    gold = load_gold()
+    budget = args.budget
+    shown = show_after(budget)
+    out = ROOT / "runs" / (args.split + "_" + args.patient)
     out.mkdir(parents=True, exist_ok=True)
 
-    # The bootstrap's re-draws: each row is the patient list drawn again at random, with repeats.
-    # Every agent uses the same re-draws, so every comparison is like for like.
-    redraws = np.random.default_rng(SEED).integers(0, len(patient_list), size=(BOOTSTRAP_DRAWS, len(patient_list)))
+    # each row is one bootstrap redraw of the patients; every agent uses the same redraws
+    redraws = np.random.default_rng(0).integers(0, len(patient_list), size=(2000, len(patient_list)))
 
-    n_pairs = sum(len(trials) for _, trials in patient_list)
+    n_pairs = 0
+    for patient, trials in patient_list:
+        n_pairs += len(trials)
     print(f"split {args.split} ({len(patient_list)} patients, {n_pairs} pairs), "
           f"patient {args.patient}, budget {budget}\n")
     print(f"{'policy':<24}" + "".join(f"{'k=' + str(k):>8}" for k in shown)
           + f"{'AUC':>8}{'questions':>11}{'unanswered':>12}")
 
-    accuracy = {}  # agent -> accuracy after 0..30 questions
-    redrawn_accuracy = {}  # agent -> the same, for each bootstrap re-draw
-    with Pool(os.cpu_count() or 1) as pool:  # interview several patients at once
+    accuracy = {}
+    redrawn_accuracy = {}
+    with Pool(os.cpu_count()) as pool:  # several patients at once, to go faster
         for agent in agents:
-            jobs = [(patient, trials, agent, args.patient, budget) for patient, trials in patient_list]
+            jobs = []
+            for patient, trials in patient_list:
+                jobs.append((patient, trials, agent, args.patient, budget))
             logs = pool.map(interview, jobs)
-            (out / f"{agent}.jsonl").write_text("".join(json.dumps(log) + "\n" for log in logs))
+            with open(out / (agent + ".jsonl"), "w") as f:
+                for log in logs:
+                    f.write(json.dumps(log) + "\n")
             correct, trials = correct_counts(logs, gold, budget)
             accuracy[agent] = correct.sum(0) / trials.sum()
-            redrawn_accuracy[agent] = correct[redraws].sum(1) / trials[redraws].sum(1)[:, None]
+            # the same accuracy curve for each bootstrap redraw of the patients
+            rows = []
+            for redraw in redraws:
+                rows.append(correct[redraw].sum(0) / trials[redraw].sum())
+            redrawn_accuracy[agent] = np.array(rows)
 
-            turns = [turn for log in logs for turn in log["turns"]]
-            questions_per_patient = len(turns) / len(patient_list)
-            not_sure = sum(turn["answer"] is None for turn in turns) / len(turns) if turns else 0.0
+            n_turns = 0
+            n_not_sure = 0
+            for log in logs:
+                for turn in log["turns"]:
+                    n_turns += 1
+                    if turn["answer"] is None:
+                        n_not_sure += 1
+            questions = n_turns / len(patient_list)
+            not_sure = n_not_sure / n_turns if n_turns > 0 else 0.0
             print(f"{agent:<24}" + "".join(f"{accuracy[agent][k]:>8.3f}" for k in shown)
-                  + f"{auc(accuracy[agent], budget):>8.3f}{questions_per_patient:>11.1f}{not_sure:>12.1%}",
-                  flush=True)
+                  + f"{auc(accuracy[agent], budget):>8.3f}{questions:>11.1f}{not_sure:>12.1%}", flush=True)
 
-    for ref in (r for r in REFERENCES if r in agents):
+    # compare every agent with greedy_smt, and our agents with llm_only
+    for ref in ["greedy_smt", "llm_only"]:
+        if ref not in agents:
+            continue
         print(f"\ndifference from {ref} [95% CI] (paired bootstrap over patients)")
         for agent in agents:
-            if agent in (ref, "no_questions") or (ref != "greedy_smt" and not agent.startswith("ours")):
+            if agent in (ref, "no_questions"):
                 continue
-            gap_at_end = describe_gap(
-                accuracy[agent][budget] - accuracy[ref][budget],
-                redrawn_accuracy[agent][:, budget] - redrawn_accuracy[ref][:, budget])
-            gap_in_auc = describe_gap(
-                float(auc(accuracy[agent], budget) - auc(accuracy[ref], budget)),
-                auc(redrawn_accuracy[agent], budget) - auc(redrawn_accuracy[ref], budget))
-            print(f"{agent:<24} k={budget}: {gap_at_end}   AUC: {gap_in_auc}")
-    return 0
+            if ref == "llm_only" and not agent.startswith("ours"):
+                continue
+            gap = describe_gap(accuracy[agent][budget] - accuracy[ref][budget],
+                               redrawn_accuracy[agent][:, budget] - redrawn_accuracy[ref][:, budget])
+            auc_gap = describe_gap(float(auc(accuracy[agent], budget) - auc(accuracy[ref], budget)),
+                                   auc(redrawn_accuracy[agent], budget) - auc(redrawn_accuracy[ref], budget))
+            print(f"{agent:<24} k={budget}: {gap}   AUC: {auc_gap}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

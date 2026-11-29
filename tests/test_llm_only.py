@@ -7,7 +7,7 @@ TRIALS = ["NCT04772456", "NCT00001640"]
 
 def scripted(monkeypatch, tmp_path, questioner):
     monkeypatch.setattr(llm, "CACHE", tmp_path)
-    monkeypatch.setattr(llm, "_call_gemini", lambda p: "I'm not sure." if p.startswith("You are role-playing")
+    monkeypatch.setattr(llm, "call_gemini", lambda p: "I'm not sure." if p.startswith("You are role-playing")
                         else questioner(p))
 
 

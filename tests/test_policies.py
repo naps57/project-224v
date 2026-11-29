@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from smt_trial_matching.policies import ValueConfig, candidate_questions, score_question, value_policy
+from smt_trial_matching.policies import candidate_questions, ours, score_question
 from smtstate import TrialState
 from smtstate.runner import run_patient
 from smtstate.sim import AnswerKeySimulator
@@ -27,7 +27,7 @@ def test_candidates_include_cohort_knockouts_missed_by_informative() -> None:
 
 def test_score_rewards_ruling_out_cohorts() -> None:
     s = TrialState(SLEEP_TRIAL)
-    assert score_question(s, "patient_is_included_in_obesity_surgery_program_now", ValueConfig()) > 0
+    assert score_question(s, "patient_is_included_in_obesity_surgery_program_now") > 0
     s.answers["patient_is_included_in_obesity_surgery_program_now"] = False
     s.answers["patient_is_included_in_obesity_surgery_program"] = False
     s.answers["patient_has_diagnosis_of_sleep_apnea_now"] = False
@@ -35,7 +35,7 @@ def test_score_rewards_ruling_out_cohorts() -> None:
 
 
 def test_policy_fixes_the_demo_patient_and_never_repeats() -> None:
-    ep = run_patient(DEMO_QID, _trials(DEMO_QID), value_policy, AnswerKeySimulator(), budget=60)
+    ep = run_patient(DEMO_QID, _trials(DEMO_QID), ours, AnswerKeySimulator(), budget=60)
     asked = [(t["nct"], t["var"]) for t in ep["turns"]]
     assert len(asked) == len(set(asked))
     assert ep["final_verdicts"][SLEEP_TRIAL] == "ineligible"
