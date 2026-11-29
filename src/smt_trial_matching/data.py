@@ -1,51 +1,55 @@
 import json
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
-
-pairs = []
-with open(DATA / "pairs.jsonl") as file:
-    for line in file:
-        pairs.append(json.loads(line))
-
-notes = {}
-with open(DATA / "patients.jsonl") as file:
-    for line in file:
-        patient = json.loads(line)
-        notes[patient["qid"]] = patient["text"]
-
-var = {}
 
 
 def load_match():
     match = {}
-    for pair in pairs:
-        match[(pair["qid"], pair["nct"])] = pair["gold"] == "eligible"
+    file = open("data/pairs.jsonl")
+    for line in file:
+        pair = json.loads(line)
+        if pair["gold"] == "eligible":
+            match[(pair["qid"], pair["nct"])] = True
+        else:
+            match[(pair["qid"], pair["nct"])] = False
+    file.close()
     return match
 
 
 def patient_note(patient_id):
-    return notes[patient_id]
+    file = open("data/patients.jsonl")
+    for line in file:
+        patient = json.loads(line)
+        if patient["qid"] == patient_id:
+            file.close()
+            return patient["text"]
+    file.close()
+    return None
 
 
 def variable(trial_id, name):
-    if trial_id not in var:
-        var[trial_id] = {}
-        with open(DATA / "variables" / (trial_id + ".json")) as file:
-            for definition in json.load(file):
-                var[trial_id][definition["name"]] = definition
-    return var[trial_id].get(name)
+    file = open("data/variables/" + trial_id + ".json")
+    definitions = json.load(file)
+    file.close()
+    for definition in definitions:
+        if definition["name"] == name:
+            return definition
+    return None
 
 
 def patients(split):
-    with open(DATA / "splits.json") as file:
-        keep = json.load(file)[split]
+    file = open("data/splits.json")
+    splits = json.load(file)
+    file.close()
+    keep = splits[split]
+
     trials = {}
-    for pair in pairs:
+    file = open("data/pairs.jsonl")
+    for line in file:
+        pair = json.loads(line)
         if pair["qid"] not in trials:
             trials[pair["qid"]] = []
         trials[pair["qid"]].append(pair["nct"])
+    file.close()
+
     result = []
     for patient_id in sorted(trials):
         if patient_id in keep:
