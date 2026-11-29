@@ -1,8 +1,7 @@
 import json
 
 from smt_trial_matching.interview import parse_json
-from smt_trial_matching.llm import ask_llm
-from smt_trial_matching.patient import ask_patient
+from smt_trial_matching.llm import ask_llm, ask_patient
 
 file = open("docs/llm_only_baseline_prompt.md")
 text = file.read()

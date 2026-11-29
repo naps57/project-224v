@@ -1,9 +1,7 @@
 import json
 import re
 
-from smt_trial_matching.data import variable
-from smt_trial_matching.llm import ask_llm
-from smt_trial_matching.patient import ask_patient
+from smt_trial_matching.llm import ask_llm, ask_patient, variable
 from smt_trial_matching.policies import candidate_questions
 
 WRITER_PROMPT = """You are a research coordinator screening a patient for a clinical trial.

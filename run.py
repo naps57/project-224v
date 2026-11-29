@@ -8,7 +8,7 @@ sys.path.insert(0, "src")
 
 from baselines.policies import greedy_smt, no_questions
 from smt_trial_matching import llm_only
-from smt_trial_matching.data import load_match, patients
+from smt_trial_matching.llm import load_match, patients
 from smt_trial_matching.interview import LLMPatient
 from smt_trial_matching.policies import ours
 from smtstate.runner import run_patient
