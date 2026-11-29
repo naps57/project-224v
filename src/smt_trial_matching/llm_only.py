@@ -58,7 +58,6 @@ def interview(patient_id, trials, budget):
             said = {}
             if "verdicts" in move and move["verdicts"]:
                 said = move["verdicts"]
-            # if a trial is missing or the answer is weird, count it as eligible
             verdicts = {}
             for trial_id in trials:
                 if trial_id in said and said[trial_id] == "ineligible":

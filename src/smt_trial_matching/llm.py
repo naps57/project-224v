@@ -60,7 +60,6 @@ def patients(split):
 
 
 def ask_llm(prompt):
-    # every reply is saved in a file named after the prompt so asking the same thing again is free
     key = hashlib.sha256(json.dumps([MODEL, TEMPERATURE, prompt]).encode()).hexdigest()
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):

@@ -35,7 +35,6 @@ def interview(patient, trials, agent, who, budget):
 
 
 def count_correct(log, match):
-    # how many of the agent's final verdicts are right
     verdicts = log["final_verdicts"]
     right = 0
     for trial_id in log["trials"]:
@@ -62,7 +61,7 @@ def print_gap(agent, baseline, gap, redrawn_gaps):
 def main():
     split = "dev"
     who = "llm"
-    budget = 10  # questions per patient
+    budget = 10
     for i in range(len(sys.argv)):
         if sys.argv[i] == "--split":
             split = sys.argv[i + 1]
@@ -82,15 +81,14 @@ def main():
     if not os.path.exists(folder):
         os.makedirs(folder)
 
-    # each redraw picks num_patients patients at random (with repeats)- every agent uses the same ones
     redraws = np.random.default_rng(0).integers(0, num_patients, size=(2000, num_patients))
 
     print(split, "split,", who, "patient,", budget, "questions")
     print()
     print("accuracy:")
 
-    accuracy = {}  # agent accuracy after all the questions
-    redrawn_accuracy = {}  # agent redrawn the same accuracy, for each redraw
+    accuracy = {}
+    redrawn_accuracy = {}
     for agent in agents:
         logs = []
         for patient, trials in patient_list:
@@ -101,7 +99,6 @@ def main():
             file.write(json.dumps(log) + "\n")
         file.close()
 
-        # how many verdicts are right for each patient and how many trials each patient has
         correct = []
         num_trials = []
         for log in logs:
