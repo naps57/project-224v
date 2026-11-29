@@ -60,7 +60,7 @@ def patients(split):
 
 
 def ask_llm(prompt):
-    # every reply is saved in a file named after the prompt, so asking the same thing again is free
+    # every reply is saved in a file named after the prompt so asking the same thing again is free
     key = hashlib.sha256(json.dumps([MODEL, TEMPERATURE, prompt]).encode()).hexdigest()
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):
@@ -68,7 +68,7 @@ def ask_llm(prompt):
         saved = json.load(file)
         return saved["reply"]
 
-    reply = call_gemini(prompt)
+    reply = _call_gemini(prompt)
     if not os.path.exists(CACHE):
         os.makedirs(CACHE)
     file = open(path, "w")
@@ -77,7 +77,7 @@ def ask_llm(prompt):
     return reply
 
 
-def call_gemini(prompt):
+def _call_gemini(prompt):
     retry = genai.types.HttpRetryOptions(attempts=5)
     options = genai.types.HttpOptions(timeout=300000, retry_options=retry)
     client = genai.Client(http_options=options)

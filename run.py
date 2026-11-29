@@ -10,7 +10,7 @@ from baselines.policies import greedy_smt
 from smt_trial_matching import llm_only
 from smt_trial_matching.llm import load_match, patients
 from smt_trial_matching.interview import LLMPatient
-from smt_trial_matching.policies import ours
+from smt_trial_matching.policies import value_policy
 from smtstate.runner import run_patient
 from smtstate.sim import AnswerKeySimulator
 
@@ -22,7 +22,7 @@ def interview(patient, trials, agent, who, budget):
     if agent == "greedy_smt":
         policy = greedy_smt
     elif agent == "ours":
-        policy = ours
+        policy = value_policy
 
     if who == "lookup":
         sim = AnswerKeySimulator("gpt5_oracle")

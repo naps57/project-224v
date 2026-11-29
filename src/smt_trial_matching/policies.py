@@ -1,92 +1,64 @@
-W_INELIGIBLE = 1.0
-W_COHORT = 1.0
-W_ELIGIBLE = 0.2
-W_NUMBER = 0.3
-P_YES = 0.2
+"""Our question-asking policy: ask the question whose answer could settle the most.
+
+A policy is a function ``policy(states, asked, rng) -> (trial, variable) | None`` (None = stop), where
+``states`` maps each candidate trial to its solver state (smtstate/state.py).
+"""
+
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Any
+import functools
 
 
-def open_cohorts(state):
-    result = []
-    for cohort, status in state.cohort_status().items():
-        if status == "open":
-            result.append(cohort)
-    return result
+@dataclass(frozen=True)
+class ValueConfig:
+    """Weights for the value of a possible answer and an ablation switch."""
+    w_numeric: float = 0.3
+    w_eligible: float = 0.2  # sensitivity analysis, see what happens when 0 
+    p_yes: float = 0.2  # assumed chance a yes/no answer is yes (set once, not learned or tuned)
+    use_value: bool = True  # False (ablation)
 
 
-def answer_value(state, var, value, cohorts):
-    # how much we would learn about one trial if the patient said var = val
-    answers = dict(state.answers)
-    answers[var] = value
-    after = state.cohort_status(answers)
-    if all(status == "ineligible" for status in after.values()):
-        return W_INELIGIBLE
-    if any(status == "eligible" for status in after.values()):
-        return W_ELIGIBLE
-    knocked_out = 0
-    for cohort in cohorts:
-        if after[cohort] == "ineligible":
-            knocked_out += 1
-    return W_COHORT * knocked_out / len(cohorts)
+def _answer_value(state, var, val, open_cohorts, cfg):
+    """Value of ``var = val`` for one trial"""
+    after = state.cohort_status({**state.answers, var: val})
+    if any(s == "eligible" for s in after.values()):
+        return cfg.w_eligible
+    knocked = sum(after[c] == "ineligible" for c in open_cohorts)
+    return knocked / len(open_cohorts)
 
 
-def candidate_questions(state):
-    # every unanswered variable in the trial's open cohorts
-    names = set()
-    for cohort in open_cohorts(state):
-        for program in state.cohorts[cohort]:
-            for var in program.types:
-                if state.answers.get(var) is None:
-                    names.add(var)
-    return sorted(names)
-
-
-def score_question(state, var):
-    cohorts = open_cohorts(state)
-    if len(cohorts) == 0:
-        return 0.0
-    if state.types[var] != "Bool":
-        return W_NUMBER
-    yes = answer_value(state, var, True, cohorts)
-    no = answer_value(state, var, False, cohorts)
-    return P_YES * yes + (1 - P_YES) * no
-
-
-def tie_key(name):
-    # for breaking ties: alphabetical, except a name that is the start of a longer name goes after it
-    # (so the more specific fact, like asthma_now@@uncontrolled, goes before asthma_now)
-    return name + "~"
-
-
-def ours(states, asked, rng):
-    # returns (trial, variable) to ask about next, or None to stop
-    total = {}  # variable -> its score added up over all trials
-    best_score = {}  # variable -> its highest score in any one trial
-    best_trial = {}  # variable -> the trial with that score
-    for trial_id, state in states.items():
-        if state.status() != "undetermined":
+def trial_scores(state, cfg):
+    open_c = [c for c, s in state.cohort_status().items() if s == "open"]
+    scores = {}
+    for v in state.candidates(open_c): #YET TO DEFINE STATE.CANDIDATES (just names)
+        if state.answers.get(v) is not None:
             continue
-        for var in candidate_questions(state):
-            if (trial_id, var) in asked:
-                continue
-            score = score_question(state, var)
-            if score <= 0:
-                continue
-            if var not in total:
-                total[var] = 0.0
-                best_score[var] = score
-                best_trial[var] = trial_id
-            total[var] += score
-            if score > best_score[var]:
-                best_score[var] = score
-                best_trial[var] = trial_id
-            elif score == best_score[var] and tie_key(trial_id) < tie_key(best_trial[var]):
-                best_trial[var] = trial_id
+        if state.types[v] != "Bool":
+            scores[v] = cfg.w_numeric if cfg.use_value else 1.0
+        else:
+            yes, no = (_answer_value(state, v, x, open_c, cfg) for x in (True, False))
+            scores[v] = cfg.p_yes * yes + (1 - cfg.p_yes) * no if cfg.use_value else float(yes or no)
+    return scores
 
-    if len(total) == 0:
+
+def ValuePolicy(states, asked, _rng, cfg=ValueConfig()):
+    """Ask about the fact whose answer could settle the most"""
+    total = {}
+    max_trial = {}
+    for n, s in states.items():
+        if s.status() != "undetermined":
+            continue
+        scores = trial_scores(s, cfg)
+        for v, score in scores.items():
+            if (n, v) in asked or score <= 0:
+                continue
+            total[v] = total.get(v, 0.0) + score
+            max_trial[v] = max(max_trial.get(v, (0.0, "")), (score, n))
+    if not total:
         return None
-    pick = None
-    for var in sorted(total, key=tie_key):
-        if pick is None or total[var] > total[pick]:
-            pick = var
-    return best_trial[pick], pick
+    v = max(total, key=lambda v: (total[v], v))
+    return (max_trial[v][1], v)
 
+value_policy = ValuePolicy
+value_policy_no_value = functools.partial(ValuePolicy, cfg=ValueConfig(use_value=False))  # ablation

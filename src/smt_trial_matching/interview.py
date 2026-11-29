@@ -1,8 +1,10 @@
+"""One question to the simulated patient: write the question, ask it, and read the reply back into values."""
+
+from __future__ import annotations
 import json
 import re
 
 from smt_trial_matching.llm import ask_llm, ask_patient, variable
-from smt_trial_matching.policies import candidate_questions
 
 WRITER_PROMPT = """You are a research coordinator screening a patient for a clinical trial.
 Write ONE short question, in plain everyday language, that asks the patient about this fact:
@@ -14,7 +16,7 @@ Write ONE short, natural question, in plain everyday language, that covers all o
 {meanings}
 Reply with the question only."""
 
-# The first 4 questions are always the same intake, in the usual order of a medical history.
+
 INTAKE = (
     "Could you tell me your age, sex, and roughly your height and weight? And what language are you most "
     "comfortable speaking and reading?",
@@ -26,9 +28,9 @@ INTAKE = (
 )
 
 TIMEFRAME = re.compile(r"_(now|inthehistory|inthepast\w*|prior_to\w*|within\w*|during\w*)$")
-GROUP_SIZE = 4  # most facts asked about in one question
-GENERIC_WORDS = ["patient", "has", "is", "of", "finding", "diagnosis", "undergone", "taking", "exposed",
-                 "to", "value", "recorded", "the", "a", "an", "and", "or", "in", "with"]
+GROUP_SIZE = 4  # most distinct facts asked in a question
+GENERIC_WORDS = frozenset({"patient", "has", "is", "of", "finding", "diagnosis", "undergone", "taking", "exposed",
+                           "to", "value", "recorded", "the", "a", "an", "and", "or", "in", "with"})
 
 READER_PROMPT = """A research coordinator asked a patient a question. Find every fact below that the patient's
 reply clearly settles.
@@ -49,140 +51,102 @@ Rules:
 Reply with JSON only, mapping fact id to value, e.g. {{"3": true, "7": 34}}. Reply {{}} if the reply settles nothing."""
 
 
-def describe(definition):
-    # the fact in words; about a quarter of the variables have no meaning written, so use the name instead
-    if definition["meaning"]:
-        return definition["meaning"]
-    return definition["name"].replace("@@", ", specifically: ").replace("_", " ")
+def describe(v: dict) -> str:
+    """The fact in words: its written meaning, or (for the quarter of variables without one) its name."""
+    return v["meaning"] or v["name"].replace("@@", ", specifically: ").replace("_", " ")
 
 
-def topic(name):
-    # what a fact is about, ignoring the timeframe and details, so that has_finding_of_asthma_now and
-    # has_diagnosis_of_asthma_inthehistory both give "asthma"
-    stem = name.split("@@")[0]
-    stem = TIMEFRAME.sub("", stem)
-    words = set()
-    for word in re.split(r"[^a-z0-9]+", stem):
-        if word != "" and word not in GENERIC_WORDS:
-            words.add(word)
-    return " ".join(sorted(words))
+def topic(name: str) -> frozenset[str]:
+    """What a fact is about, without its timeframe or detail: "asthma" for has_finding_of_asthma_now,
+    has_finding_of_asthma_inthehistory and has_diagnosis_of_asthma_now alike."""
+    stem = TIMEFRAME.sub("", name.partition("@@")[0])
+    return frozenset(w for w in re.split(r"[^a-z0-9]+", stem) if w and w not in GENERIC_WORDS)
 
 
-def write_question(facts):
-    meanings = []
-    for trial_id, var in facts:
-        meaning = describe(variable(trial_id, var))
-        if meaning not in meanings:
-            meanings.append(meaning)
+def write_question(facts: list[tuple[str, str]]) -> str:
+    """One question about a fact, or about a group of related facts at once."""
+    meanings = list(dict.fromkeys(describe(variable(n, v)) for n, v in facts))[:GROUP_SIZE]
     if len(meanings) == 1:
         return ask_llm(WRITER_PROMPT.format(meaning=meanings[0]))
-    lines = []
-    for meaning in meanings:
-        lines.append("- " + meaning)
-    return ask_llm(GROUP_PROMPT.format(meanings="\n".join(lines)))
+    return ask_llm(GROUP_PROMPT.format(meanings="\n".join(f"- {m}" for m in meanings)))
 
 
-def is_number(value):
-    # True and False count as ints in Python, so rule them out
-    return (type(value) == int or type(value) == float)
-
-
-def read_reply(question, reply, facts):
-    # returns {(trial, variable): value} for every fact the reply settles
-    lines = []
-    for number, (trial_id, var) in enumerate(facts, 1):
-        if variable(trial_id, var)["type"] == "Bool":
-            kind = "yes/no"
-        else:
-            kind = "number"
-        lines.append(str(number) + ". " + kind + ": " + describe(variable(trial_id, var)))
-    prompt = READER_PROMPT.format(question=question, reply=reply, facts="\n".join(lines))
-    found = parse_json(ask_llm(prompt))
-
+def read_reply(question: str, reply: str, facts: list[tuple[str, str]]) -> dict:
+    groups = {}
+    for n, v in facts:
+        d = variable(n, v)
+        groups.setdefault(("yes/no" if d["type"] == "Bool" else "number", describe(d)), []).append((n, v))
+    listed = "\n".join(f"{i}. {kind}: {text}" for i, (kind, text) in enumerate(groups, 1))
+    found = parse_json(ask_llm(READER_PROMPT.format(question=question, reply=reply, facts=listed)))
     values = {}
-    for number, (trial_id, var) in enumerate(facts, 1):
-        value = found.get(str(number))
-        is_bool = variable(trial_id, var)["type"] == "Bool"
-        if is_bool and type(value) == bool:
-            values[(trial_id, var)] = value
-        elif not is_bool and is_number(value):
-            values[(trial_id, var)] = value
-        # anything else (missing or the wrong type) stays unknown
+    for i, ((kind, _), members) in enumerate(groups.items(), 1):
+        x = found.get(str(i))
+        if kind == "yes/no" and isinstance(x, bool) or kind == "number" and isinstance(x, (int, float)) and not isinstance(x, bool):
+            for fact in members:
+                values[fact] = x
     return values
 
 
-def parse_json(text):
-    # the JSON object in a model reply, or {} if there isn't one
+def parse_json(text: str) -> dict:
+    """The JSON object in a model reply, or {} if there is none."""
     try:
-        start = text.index("{")
-        end = text.rindex("}")
-        found = json.loads(text[start:end + 1])
+        found = json.loads(text[text.index("{"):text.rindex("}") + 1])
     except ValueError:
         return {}
-    if type(found) != dict:
-        return {}
-    return found
+    return found if isinstance(found, dict) else {}
 
 
 class LLMPatient:
+    
     def __init__(self):
         self.transcript = []
-        self.states = None  # the trial states, so one reply can fill in facts for every trial
+        self.states = None
         self.unknown_topics = set()  # topics the patient already said they don't know about
+        self.intake_best = []
 
     def attach(self, policy):
-        # wraps the policy so we can see the trial states and skip topics the patient doesn't know
         def wrapped(states, asked, rng):
             self.states = states
+            if self.intake_best and len(self.transcript) >= len(INTAKE):
+                for n, v in self.intake_best:
+                    if states[n].answers.get(v) is None:
+                        asked.discard((n, v))
+                self.intake_best = []
             pick = policy(states, asked, rng)
-            while pick is not None and topic(pick[1]) in self.unknown_topics:
-                asked.add(pick)  # skipped, so it doesn't use up a question
+            while pick and (variable(*pick) is None or topic(pick[1]) in self.unknown_topics):
+                asked.add(pick)
                 pick = policy(states, asked, rng)
             return pick
         return wrapped
 
-    def open_facts(self, trial_id, var):
-        # the asked fact first, then every fact that could still change an undecided trial
-        facts = [(trial_id, var)]
-        if self.states is None:
-            return facts
-        for other_trial, state in self.states.items():
-            if state.status() != "undetermined":
-                continue
-            for other_var in candidate_questions(state):
-                if (other_trial, other_var) != (trial_id, var) and variable(other_trial, other_var) is not None:
-                    facts.append((other_trial, other_var))
+    def open_facts(self, nct: str, var: str) -> list[tuple[str, str]]:
+        """The asked fact first, then every fact of the undecided trials that could still change a verdict."""
+        facts = [(nct, var)]
+        for n, s in (self.states or {}).items():
+            if s.status() == "undetermined":
+                facts += [(n, v) for v in s.candidates() if (n, v) != (nct, var) and variable(n, v)]
         return facts
 
-    def answer(self, patient_id, trial_id, var):
-        facts = self.open_facts(trial_id, var)
+    def answer(self, qid: str, nct: str, var: str) -> bool | float | None:
+        if variable(nct, var) is None:
+            return None
+        facts = self.open_facts(nct, var)
+        t = topic(var)
         turn = len(self.transcript)
-        if self.states is not None and turn < len(INTAKE):
+        intake = self.states is not None and turn < len(INTAKE)
+        if intake:
             question = INTAKE[turn]
-        else:
-            # ask about this fact plus up to 3 other open facts on the same topic
-            group = [(trial_id, var)]
-            for other_trial, other_var in facts[1:]:
-                if len(group) < GROUP_SIZE and topic(other_var) == topic(var):
-                    group.append((other_trial, other_var))
-            question = write_question(group)
-        reply = ask_patient(patient_id, question)
+            self.intake_best.append((nct, var))
+        else: 
+            question = write_question([f for f in facts if topic(f[1]) == t])
+        reply = ask_patient(qid, question)
         values = read_reply(question, reply, facts)
-
-        # if the reply settled nothing on this topic, the patient doesn't know about it
-        if question not in INTAKE:
-            settled = False
-            for other_trial, other_var in values:
-                if topic(other_var) == topic(var):
-                    settled = True
-            if not settled:
-                self.unknown_topics.add(topic(var))
-
-        # write the other facts the reply settled into their trials
-        for (other_trial, other_var), other_value in values.items():
-            if (other_trial, other_var) != (trial_id, var):
-                self.states[other_trial].answers[other_var] = other_value
-        value = values.get((trial_id, var))
-        self.transcript.append({"qid": patient_id, "nct": trial_id, "var": var, "question": question, "reply": reply,
-                                "value": value})
+        if not intake and not any(topic(v) == t for _, v in values):
+            self.unknown_topics.add(t)
+        for (n, v), x in values.items():
+            if (n, v) != (nct, var):
+                self.states[n].answers[v] = x
+        value = values.get((nct, var))
+        self.transcript.append(dict(qid=qid, nct=nct, var=var, question=question, reply=reply, value=value,
+                                    also=[[n, v, x] for (n, v), x in values.items() if (n, v) != (nct, var)]))
         return value
