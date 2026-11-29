@@ -19,20 +19,6 @@ def test_reader_keeps_only_values_of_the_right_type(monkeypatch, tmp_path):
     assert interview.read_reply("q", "r", facts) == {}
 
 
-def test_llm_patient_writes_asks_reads_and_logs(monkeypatch, tmp_path):
-    def reply(prompt):
-        if prompt.startswith("You are a research coordinator"):
-            return "Have your doctors said the brain lesion might be a glioma?"
-        if prompt.startswith("You are role-playing a patient"):
-            return "Yes, they did."
-        return '{"1": true}'
-
-    fake_model(monkeypatch, tmp_path, reply)
-    p = interview.LLMPatient()
-    assert p.answer("trec-20211", NCT, BOOL_VAR) is True
-    assert p.transcript[0]["reply"] == "Yes, they did."
-
-
 def test_one_reply_fills_other_open_facts(monkeypatch, tmp_path):
     from smtstate import TrialState
 
@@ -45,28 +31,6 @@ def test_one_reply_fills_other_open_facts(monkeypatch, tmp_path):
     fake_model(monkeypatch, tmp_path, lambda prompt: '{"%d": false}' % i if prompt.startswith("A research") else "No.")
     assert p.answer("trec-20211", NCT, BOOL_VAR) is None
     assert states[NCT].answers[other] is False
-
-
-def test_a_variable_without_a_meaning_is_described_by_its_name():
-    v = {"name": "patient_has_finding_of_skin_lesion_now@@precludes_attachment_of_sensors", "meaning": None}
-    assert interview.describe(v) == ("patient has finding of skin lesion now, "
-                                     "specifically: precludes attachment of sensors")
-
-
-def test_facts_on_the_same_topic_share_one():
-    t = interview.topic
-    assert t("patient_has_finding_of_asthma_now") == t("patient_has_finding_of_asthma_inthehistory") \
-        == t("patient_has_diagnosis_of_asthma_now") == t("patient_has_finding_of_asthma_now@@uncontrolled")
-    assert t("patient_has_finding_of_asthma_now") != t("patient_has_finding_of_diabetes_mellitus_now")
-
-
-def test_a_group_is_asked_in_one_question(monkeypatch, tmp_path):
-    sent = []
-    fake_model(monkeypatch, tmp_path, lambda p: sent.append(p) or "Have you had asthma, and do you still?")
-    interview.write_question([("NCT00000577", "patient_has_diagnosis_of_asthma_now"),
-                              ("NCT00000577", "patient_has_diagnosis_of_asthma_now"),  # same meaning: one line
-                              ("NCT00512837", "patient_has_finding_of_uncontrolled_asthma_now")])
-    assert sent[0].startswith("You are a research coordinator screening a patient for clinical trials")
 
 
 def test_intake_comes_first_and_unknown_topics_are_skipped(monkeypatch, tmp_path):

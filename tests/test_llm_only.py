@@ -1,4 +1,4 @@
-"""The LLM-only baseline, with scripted model replies (no API key needed). Real-Gemini checks are in test_live.py."""
+"""The LLM-only baseline, with scripted model replies (no API key needed)."""
 
 from smt_trial_matching import llm, llm_only
 
