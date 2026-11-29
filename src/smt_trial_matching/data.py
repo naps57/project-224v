@@ -1,12 +1,9 @@
-# Loading the dataset: gold labels, patient notes, trial variables and the dev/test splits.
-
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 
-# files we already read, so we only read each one once
 pairs = []
 notes = {}
 variables = {}
@@ -21,7 +18,6 @@ def load_pairs():
 
 
 def load_gold():
-    # (patient, trial) -> True if the patient is eligible for the trial
     gold = {}
     for p in load_pairs():
         gold[(p["qid"], p["nct"])] = p["gold"] == "eligible"
@@ -38,7 +34,6 @@ def patient_note(qid):
 
 
 def variable(nct, name):
-    # a trial variable's definition (type, meaning, ...), or None if the trial doesn't have it
     if nct not in variables:
         variables[nct] = {}
         with open(DATA / "variables" / (nct + ".json")) as f:
@@ -48,7 +43,6 @@ def variable(nct, name):
 
 
 def patients(split):
-    # list of (patient, [their candidate trials]) for "dev" or "test", sorted by patient id
     with open(DATA / "splits.json") as f:
         keep = json.load(f)[split]
     trials = {}

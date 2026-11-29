@@ -1,6 +1,3 @@
-# The simulated patient: Gemini answers from the patient's note, using the course's prompt
-# (the part between ``` in docs/nl_simulator_prompt.md).
-
 from smt_trial_matching.data import ROOT, patient_note
 from smt_trial_matching.llm import ask_llm
 

@@ -1,7 +1,3 @@
-# The LLM-only baseline: Gemini reads the trials' criteria, interviews the patient and decides on its own,
-# with no solver. It uses the course's prompt (docs/llm_only_baseline_prompt.md), the same patient and the
-# same number of questions as our agent. The log is in the same format as the staff runner's.
-
 import json
 
 from smt_trial_matching.data import DATA, ROOT
@@ -47,7 +43,6 @@ def interview(qid, trials, budget):
             said = move.get("verdicts")
             if not said:
                 said = {}
-            # anything missing or unreadable counts as eligible (the course's rule for unknowns)
             verdicts = {}
             for n in trials:
                 if said.get(n) == "ineligible":

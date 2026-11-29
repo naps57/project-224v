@@ -1,5 +1,3 @@
-# Calls Gemini. Every reply is saved in cache/llm/ so running again is free and gives the same answers.
-
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +8,6 @@ CACHE = Path(__file__).resolve().parents[2] / "cache" / "llm"
 
 
 def ask_llm(prompt):
-    # the file name is a hash of the prompt, so the same prompt always finds the same file
     key = hashlib.sha256(json.dumps([MODEL, TEMPERATURE, prompt]).encode()).hexdigest()
     path = CACHE / (key + ".json")
     if path.exists():
@@ -23,9 +20,7 @@ def ask_llm(prompt):
 
 
 def call_gemini(prompt):
-    from google import genai  # imported here so you don't need it when everything is cached
-
-    # needs GEMINI_API_KEY set; long prompts can be slow, so wait up to 5 minutes and try 5 times
+    from google import genai
     retry = genai.types.HttpRetryOptions(attempts=5)
     client = genai.Client(http_options=genai.types.HttpOptions(timeout=300_000, retry_options=retry))
     config = genai.types.GenerateContentConfig(temperature=TEMPERATURE)
