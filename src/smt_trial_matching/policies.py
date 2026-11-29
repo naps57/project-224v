@@ -51,7 +51,7 @@ def candidate_questions(state):
     return sorted(names)
 
 
-def score_question(state, var, use_value=True):
+def score_question(state, var):
     cohorts = open_cohorts(state)
     if len(cohorts) == 0:
         return 0.0
@@ -59,10 +59,6 @@ def score_question(state, var, use_value=True):
         return W_NUMBER
     if_yes = answer_value(state, var, True, cohorts)
     if_no = answer_value(state, var, False, cohorts)
-    if not use_value:
-        if if_yes > 0 or if_no > 0:
-            return 1.0
-        return 0.0
     return P_YES * if_yes + (1 - P_YES) * if_no
 
 
@@ -72,7 +68,7 @@ def tie_key(name):
     return name + "~"
 
 
-def ours(states, asked, rng, use_value=True):
+def ours(states, asked, rng):
     # returns (trial, variable) to ask about next, or None to stop
     total = {}  # variable -> its score added up over all trials
     best_score = {}  # variable -> its highest score in any one trial
@@ -83,7 +79,7 @@ def ours(states, asked, rng, use_value=True):
         for var in candidate_questions(state):
             if (nct, var) in asked:
                 continue
-            score = score_question(state, var, use_value)
+            score = score_question(state, var)
             if score <= 0:
                 continue
             if var not in total:
@@ -105,7 +101,3 @@ def ours(states, asked, rng, use_value=True):
             pick = var
     return best_trial[pick], pick
 
-
-def ours_no_value(states, asked, rng):
-    # ablation: every question that could decide something counts the same
-    return ours(states, asked, rng, use_value=False)

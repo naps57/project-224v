@@ -185,12 +185,10 @@ class LLMPatient:
                 self.unknown_topics.add(topic(var))
 
         # write the other facts the reply settled into their trials
-        also = []
         for (n, v), x in values.items():
             if (n, v) != (nct, var):
                 self.states[n].answers[v] = x
-                also.append([n, v, x])
         value = values.get((nct, var))
         self.transcript.append({"qid": qid, "nct": nct, "var": var, "question": question, "reply": reply,
-                                "value": value, "also": also})
+                                "value": value})
         return value

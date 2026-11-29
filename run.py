@@ -3,7 +3,6 @@
 #   python run.py                       # dev patients, LLM patient
 #   python run.py --split test          # test patients
 #   python run.py --patient lookup      # answer-key lookup instead of the LLM patient (no API key needed)
-#   python run.py --ablations           # also run ours without the value score
 #
 # Each agent asks each patient up to 10 questions using the staff's runner (smtstate/runner.py). After every
 # question we count how many trial verdicts are right (an undecided trial counts as eligible). Then we compare
@@ -27,7 +26,7 @@ from baselines.policies import greedy_smt, no_questions
 from smt_trial_matching import llm_only
 from smt_trial_matching.data import load_gold, patients
 from smt_trial_matching.interview import LLMPatient
-from smt_trial_matching.policies import ours, ours_no_value
+from smt_trial_matching.policies import ours
 from smtstate.runner import run_patient
 from smtstate.sim import AnswerKeySimulator
 
@@ -36,7 +35,6 @@ AGENTS = {
     "llm_only": None,  # Gemini on its own, no solver (LLM patient only)
     "greedy_smt": greedy_smt,  # the staff's baseline
     "ours": ours,
-    "ours_no_value": ours_no_value,
 }
 
 
@@ -91,11 +89,6 @@ def correct_counts(logs, gold, budget):
     return np.array(correct), np.array(trials)
 
 
-def auc(accuracy, budget):
-    # area under the accuracy curve from 0 to budget questions, scaled to 0-1 (trapezoid rule)
-    return np.trapezoid(accuracy, dx=1.0, axis=-1) / budget
-
-
 def describe_gap(gap, redrawn_gaps):
     # the gap, the middle 95% of the redrawn gaps, and a two-sided p-value
     low, high = np.percentile(redrawn_gaps, [2.5, 97.5])
@@ -114,18 +107,12 @@ def main():
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--patient", choices=["llm", "lookup"], default="llm")
     parser.add_argument("--budget", type=int, default=10)
-    parser.add_argument("--ablations", action="store_true")
-    parser.add_argument("--agents", help="comma-separated list, instead of the default agents")
     args = parser.parse_args()
 
-    if args.agents:
-        agents = args.agents.split(",")
-    elif args.patient == "llm":
+    if args.patient == "llm":
         agents = ["no_questions", "llm_only", "ours", "greedy_smt"]
     else:
         agents = ["no_questions", "ours", "greedy_smt"]
-    if args.ablations:
-        agents.append("ours_no_value")
 
     patient_list = patients(args.split)
     gold = load_gold()
@@ -143,7 +130,7 @@ def main():
     print(f"split {args.split} ({len(patient_list)} patients, {n_pairs} pairs), "
           f"patient {args.patient}, budget {budget}\n")
     print(f"{'policy':<24}" + "".join(f"{'k=' + str(k):>8}" for k in shown)
-          + f"{'AUC':>8}{'questions':>11}{'unanswered':>12}")
+          + f"{'questions':>11}")
 
     accuracy = {}
     redrawn_accuracy = {}
@@ -165,16 +152,11 @@ def main():
             redrawn_accuracy[agent] = np.array(rows)
 
             n_turns = 0
-            n_not_sure = 0
             for log in logs:
-                for turn in log["turns"]:
-                    n_turns += 1
-                    if turn["answer"] is None:
-                        n_not_sure += 1
+                n_turns += len(log["turns"])
             questions = n_turns / len(patient_list)
-            not_sure = n_not_sure / n_turns if n_turns > 0 else 0.0
             print(f"{agent:<24}" + "".join(f"{accuracy[agent][k]:>8.3f}" for k in shown)
-                  + f"{auc(accuracy[agent], budget):>8.3f}{questions:>11.1f}{not_sure:>12.1%}", flush=True)
+                  + f"{questions:>11.1f}", flush=True)
 
     # compare every agent with greedy_smt, and our agents with llm_only
     for ref in ["greedy_smt", "llm_only"]:
@@ -184,13 +166,11 @@ def main():
         for agent in agents:
             if agent in (ref, "no_questions"):
                 continue
-            if ref == "llm_only" and not agent.startswith("ours"):
+            if ref == "llm_only" and agent != "ours":
                 continue
             gap = describe_gap(accuracy[agent][budget] - accuracy[ref][budget],
                                redrawn_accuracy[agent][:, budget] - redrawn_accuracy[ref][:, budget])
-            auc_gap = describe_gap(float(auc(accuracy[agent], budget) - auc(accuracy[ref], budget)),
-                                   auc(redrawn_accuracy[agent], budget) - auc(redrawn_accuracy[ref], budget))
-            print(f"{agent:<24} k={budget}: {gap}   AUC: {auc_gap}")
+            print(f"{agent:<24} k={budget}: {gap}")
 
 
 if __name__ == "__main__":
