@@ -3,7 +3,7 @@ import sys
 import webbrowser
 import os
 
-AGENTS = ["ours", "greedy_smt", "llm_only"]
+AGENTS = ["ours", "greedy_smt", "llm_only", "llm_only_intake", "llm_only_intake_fullBudget"]
 
 
 def words(var):
@@ -24,9 +24,12 @@ def load_lines(path):
 
 def main():
     split = "dev"
+    first_patient = ""
     for i in range(len(sys.argv)):
         if sys.argv[i] == "--split":
             split = sys.argv[i + 1]
+        if sys.argv[i] == "--patient":
+            first_patient = sys.argv[i + 1]
 
     notes = {}
     for patient in load_lines("data/patients.jsonl"):
@@ -58,7 +61,9 @@ def main():
             transcript = log.get("transcript", [])
             for k in range(len(log["turns"])):
                 turn = log["turns"][k]
-                step = {"verdicts": turn["verdicts"], "filled": []}
+                step = {"verdicts": turn["verdicts"], "filled": [], "asked": ""}
+                if turn.get("var"):
+                    step["asked"] = words(turn["var"]) + " (trial " + turn["nct"] + ")"
                 if k < len(transcript):
                     said = transcript[k]
                     step["question"] = said["question"]
@@ -75,6 +80,7 @@ def main():
 
     data = json.dumps(patients).replace("</", "<\\/")
     page = PAGE.replace("DATA_GOES_HERE", data).replace("SPLIT_GOES_HERE", split)
+    page = page.replace("FIRST_PATIENT_GOES_HERE", first_patient)
     if not os.path.exists("runs"):
         os.makedirs("runs")
     file = open("runs/demo.html", "w")
@@ -101,6 +107,8 @@ body { font-family: sans-serif; margin: 20px; color: #222; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 td, th { border-bottom: 1px solid #eee; padding: 4px; text-align: left; }
 .right { color: #2a6; font-weight: bold; }
+.asked { color: #888; font-size: 12px; }
+.changed { background: #fff3b0; }
 .wrong { color: #c33; font-weight: bold; }
 button, select { font-size: 15px; margin-right: 6px; }
 #score { font-size: 18px; margin: 12px 0; }
@@ -140,6 +148,7 @@ function draw() {
   for (var i = 0; i < step; i++) {
     var s = agent.steps[i];
     html += "<div class='turn'><div class='question'>Q" + (i + 1) + ": " + escape(s.question) + "</div>";
+    if (s.asked) { html += "<div class='asked'>asked about: " + escape(s.asked) + "</div>"; }
     html += "<div class='reply'>Patient: " + escape(s.reply) + "</div>";
     for (var j = 0; j < s.filled.length; j++) {
       html += "<div class='filled'>+ " + escape(s.filled[j]) + "</div>";
@@ -151,6 +160,8 @@ function draw() {
 
   var verdicts = agent.start;
   if (step > 0) { verdicts = agent.steps[step - 1].verdicts; }
+  var before = agent.start;
+  if (step > 1) { before = agent.steps[step - 2].verdicts; }
   var right = 0;
   var rows = "<tr><th>Trial</th><th>Agent says</th><th>Truth</th><th></th></tr>";
   for (var i = 0; i < patient.trials.length; i++) {
@@ -159,7 +170,8 @@ function draw() {
     var truth = trial.eligible ? "eligible" : "ineligible";
     var ok = says == truth;
     if (ok) { right++; }
-    rows += "<tr><td><b>" + trial.id + "</b><br>" + escape(trial.title) + "</td><td>" + says + "</td><td>" + truth +
+    var flipped = step > 0 && before[trial.id] != says;
+    rows += "<tr" + (flipped ? " class='changed'" : "") + "><td><b>" + trial.id + "</b><br>" + escape(trial.title) + "</td><td>" + says + "</td><td>" + truth +
       "</td><td class='" + (ok ? "right'>&#10003;" : "wrong'>&#10007;") + "</td></tr>";
   }
   document.getElementById("trials").innerHTML = rows;
@@ -189,6 +201,7 @@ function fillAgents() {
 
 var patientSelect = document.getElementById("patient");
 for (var id in data) { patientSelect.innerHTML += "<option>" + id + "</option>"; }
+if (data["FIRST_PATIENT_GOES_HERE"]) { patientSelect.value = "FIRST_PATIENT_GOES_HERE"; }
 patientSelect.onchange = function () { fillAgents(); step = 0; draw(); };
 document.getElementById("agent").onchange = function () { step = 0; draw(); };
 fillAgents();
