@@ -1,6 +1,6 @@
 import json
 
-from smt_trial_matching.interview import parse_json
+from smt_trial_matching.interview import parse_json, INTAKE
 from smt_trial_matching.llm import ask_llm, ask_patient
 
 file = open("docs/llm_only_baseline_prompt.md")
@@ -20,7 +20,7 @@ def trial_text(trial_id):
     return text
 
 
-def interview(patient_id, trials, budget):
+def interview(patient_id, trials, budget, intake=False, fullBudget=False):
     all_trials = ""
     for trial_id in trials:
         if all_trials != "":
@@ -31,6 +31,11 @@ def interview(patient_id, trials, budget):
     questions = []
     answers = []
     verdicts = None
+    retry = 0
+    if intake:
+        for q in INTAKE:
+            questions.append(q)
+            answers.append(ask_patient(patient_id, q)) 
     while verdicts is None:
         conversation = ""
         for i in range(len(questions)):
@@ -42,6 +47,10 @@ def interview(patient_id, trials, budget):
         prompt = base.replace("{transcript}", conversation)
         if len(questions) >= budget:
             prompt = prompt + STOP_NOW
+        else:
+            if fullBudget:
+                prompt = prompt + \
+                "\nYou have " + str(budget - len(questions)) + " questions left. You must ask another question now; do not stop yet."
 
         move = parse_json(ask_llm(prompt))
         wants_to_ask = False
@@ -55,6 +64,9 @@ def interview(patient_id, trials, budget):
             questions.append(question)
             answers.append(ask_patient(patient_id, question))
         else:
+            if fullBudget and len(questions) < budget and retry < 3:
+                retry = retry + 1
+                continue
             said = {}
             if "verdicts" in move and move["verdicts"]:
                 said = move["verdicts"]

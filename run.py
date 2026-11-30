@@ -18,7 +18,10 @@ from smtstate.sim import AnswerKeySimulator
 def interview(patient, trials, agent, who, budget):
     if agent == "llm_only":
         return llm_only.interview(patient, trials, budget)
-
+    if agent == "llm_only_intake":
+        return llm_only.interview(patient, trials, budget, intake=True)
+    if agent == "llm_only_intake_fullBudget":
+        return llm_only.interview(patient, trials, budget, intake=True, fullBudget=True)
     if agent == "greedy_smt":
         policy = greedy_smt
     elif agent == "ours":
@@ -69,7 +72,7 @@ def main():
             who = sys.argv[i + 1]
 
     if who == "llm":
-        agents = ["llm_only", "ours", "greedy_smt"]
+        agents = ["llm_only", "llm_only_intake", "llm_only_intake_fullBudget", "ours", "greedy_smt"]
     else:
         agents = ["ours", "greedy_smt"]
 
@@ -125,13 +128,13 @@ def main():
 
     print()
     print("differences:")
-    for baseline in ["greedy_smt", "llm_only"]:
+    for baseline in ["greedy_smt", "llm_only", "llm_only_intake", "llm_only_intake_fullBudget"]:
         if baseline not in agents:
             continue
         for agent in agents:
             if agent == baseline:
                 continue
-            if baseline == "llm_only" and agent != "ours":
+            if baseline in ["llm_only", "llm_only_intake", "llm_only_intake_fullBudget"] and agent != "ours":
                 continue
             gap = accuracy[agent] - accuracy[baseline]
             redrawn_gaps = []
