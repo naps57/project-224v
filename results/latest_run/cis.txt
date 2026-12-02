@@ -1,0 +1,24 @@
+Latest run (runs/fresh_run2), finished Nov 30 23:38 IST: LLM patient, 10 questions per patient.
+Dev: all 5 agents re-run. Test: only the 3 llm_only agents re-run; ours and greedy_smt on test are the same files as the official run in results/test.
+95% CIs: bootstrap over patients, 2000 redraws, seed 0 (same as run.py).
+
+== dev split
+llm_only                     0.6702  95% CI [0.5128, 0.8122]
+llm_only_intake              0.8085  95% CI [0.7396, 0.8750]
+llm_only_intake_fullBudget   0.8245  95% CI [0.7608, 0.8818]
+ours                         0.7500  95% CI [0.6648, 0.8334]
+greedy_smt                   0.7234  95% CI [0.6410, 0.8065]
+ours vs greedy_smt: 0.0266 (95% range -0.019419843713000227 to 0.07834101382488479), p = 0.375
+ours vs llm_only: 0.0798 (95% range -0.05358349420849424 to 0.2307783018867924), p = 0.334
+ours vs llm_only_intake: -0.0585 (95% range -0.12503434065934066 to 0.012126823793490399), p = 0.116
+ours vs llm_only_intake_fullBudget: -0.0745 (95% range -0.14500403225806455 to 0.0), p = 0.063
+== test split
+llm_only                     0.6629  95% CI [0.5260, 0.8143]
+llm_only_intake              0.7600  95% CI [0.6376, 0.8733]
+llm_only_intake_fullBudget   0.8114  95% CI [0.7047, 0.9124]
+ours                         0.7543  95% CI [0.6720, 0.8511]
+greedy_smt                   0.6971  95% CI [0.6209, 0.7905]
+ours vs greedy_smt: 0.0571 (95% range -0.007164285714285688 to 0.1274601946041574), p = 0.114
+ours vs llm_only: 0.0914 (95% range -0.0118414918414919 to 0.20589658444022768), p = 0.109
+ours vs llm_only_intake: -0.0057 (95% range -0.10072669137417332 to 0.11290550391835247), p = 0.915
+ours vs llm_only_intake_fullBudget: -0.0571 (95% range -0.14086052902782542 to 0.0129934634901522), p = 0.158
