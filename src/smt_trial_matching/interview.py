@@ -45,7 +45,7 @@ Rules:
 - Fact 1 is what the coordinator asked about: give it a value whenever the reply settles it.
 - Use only what the reply says. Do not infer that something is false just because it was not mentioned.
 - yes/no facts take true or false; number facts take a number.
-- Examples: "Not that I know of, no" -> false. "Nobody has ever told me I have that" -> false.
+- Examples: "Not that I know of, no" -> leave it out. "Nobody has ever told me I have that" -> leave it out.
   "I'm not sure" or "I think so, maybe?" -> leave it out. "I'm 34" -> 34 for age.
 
 Reply with JSON only, mapping fact id to value, e.g. {{"3": true, "7": 34}}. Reply {{}} if the reply settles nothing."""
