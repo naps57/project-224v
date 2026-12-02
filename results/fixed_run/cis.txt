@@ -1,0 +1,25 @@
+Fixed LLM-only run (runs/fixed_run3): the 3 llm_only agents rerun on dev and test after fixing the retry bug in llm_only.py
+(a reply that was not JSON ended the conversation and marked every trial eligible; retries resent the identical prompt).
+ours and greedy_smt are the official run (runs/official_run1), not rerun.
+95% CIs: bootstrap over patients, 2000 redraws, seed 0 (same as run.py). Gaps are paired over the same redraws.
+
+== dev split
+llm_only                     0.8032  95% CI [0.7288, 0.8694]
+llm_only_intake              0.8085  95% CI [0.7396, 0.8750]
+llm_only_intake_fullBudget   0.8245  95% CI [0.7608, 0.8818]
+ours                         0.7394  95% CI [0.6493, 0.8257]
+greedy_smt                   0.7500  95% CI [0.6759, 0.8222]
+ours vs greedy_smt: -0.0106 (95% CI [-0.0643, +0.0461]), p = 0.7
+ours vs llm_only: -0.0638 (95% CI [-0.1304, +0.0000]), p = 0.07
+ours vs llm_only_intake: -0.0691 (95% CI [-0.1403, +0.0000]), p = 0.053
+ours vs llm_only_intake_fullBudget: -0.0851 (95% CI [-0.1629, -0.0106]), p = 0.028
+== test split
+llm_only                     0.7829  95% CI [0.6633, 0.8898]
+llm_only_intake              0.7943  95% CI [0.6967, 0.8841]
+llm_only_intake_fullBudget   0.8114  95% CI [0.7035, 0.9137]
+ours                         0.7543  95% CI [0.6720, 0.8511]
+greedy_smt                   0.6971  95% CI [0.6209, 0.7905]
+ours vs greedy_smt: +0.0571 (95% CI [-0.0072, +0.1275]), p = 0.114
+ours vs llm_only: -0.0286 (95% CI [-0.1135, +0.0461]), p = 0.594
+ours vs llm_only_intake: -0.0400 (95% CI [-0.1038, +0.0223]), p = 0.257
+ours vs llm_only_intake_fullBudget: -0.0571 (95% CI [-0.1392, +0.0120]), p = 0.156

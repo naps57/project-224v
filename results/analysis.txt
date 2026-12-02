@@ -1,0 +1,463 @@
+ablation on dev (answer-key patient, 10 questions); gap = setting minus normal, paired 95% CI
+normal: 0.6543
+use_value=False: 0.6011  gap -0.0532 (95% CI -0.1032 to -0.0128)
+w_numeric=0: 0.6011  gap -0.0532 (95% CI -0.092 to -0.0207)
+w_eligible=0: 0.6543  gap 0.0 (95% CI 0.0 to 0.0)
+p_yes=0.5: 0.6117  gap -0.0426 (95% CI -0.097 to 0.005)
+
+answer reader vs gpt5_oracle answer key (official run, ours):
+  dev: 545 agree, 10 disagree -> 0.982 agreement
+      72 values the key says the note does not settle, 28 asked facts left blank that the key knows
+  test: 528 agree, 5 disagree -> 0.991 agreement
+      86 values the key says the note does not settle, 40 asked facts left blank that the key knows
+
+why ours was wrong, dev (49 wrong pairs): {'budget ran out': 31, 'patient said not sure': 5, 'reader error': 9, 'program error': 4}
+why ours was wrong, test (43 wrong pairs): {'reader error': 5, 'program error': 3, 'reader missed it': 2, 'patient said not sure': 3, 'budget ran out': 30}
+
+trec-202131 NCT01561326 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 37 years old and a woman. I'm not sure about my height and weight, and I'm not sure about the language question either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have stage 1B cervical cancer and HPV. I'm not sure of the exact dates when they were diagnosed, just that it was found during a routine Pap smear.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm really not sure about that, and I'm not sure if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I've had a Pap smear and a surgery to get my tubes tied. Yes, I smoke and I drink alcohol frequently. As for birth control, I had my tubes tied, but I'm not sure about being pregnant or breastfeeding.
+  Q: Are you comfortable communicating in English?
+  A: I'm not sure.
+  Q: Do you speak English?
+  A: I am not sure.
+  Q: Do you currently have access to a working phone?
+  A: I'm not sure.
+  Q: Do you currently have a diagnosis of chronic pelvic pain from a doctor?
+  A: I'm not sure.
+  Q: Have you ever had an abnormal Pap smear that tested positive for HPV, and if so, was that recently?
+  A: Yes, I recently had a routine Pap smear that was abnormal and tested positive for HPV.
+  Q: Do you have a history of pain?
+  A: I'm not sure.
+
+trec-202132 NCT01406288 we said ineligible -> reader error
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 17 years old and male. I'm not sure about my height and weight, and I don't know about the language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I don't have any other health conditions or past medical problems. I just got sick about three days ago, and they found an E. coli infection.
+
+trec-202114 NCT00147290 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 70 years old, and I'm a woman. I'm not sure about my exact height and weight, and I'm not sure about the language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have COPD, sleep apnea, obesity hypoventilation syndrome, congestive heart failure, coronary artery disease, an irregular heartbeat, type 2 diabetes, an underactive thyroid, and schizophrenia. 
+
+As for when they were diagnosed, I'm not really sure of the exact dates. I know I had a heart bypass surgery in 2119 and a defibrillator put in around 2127, and I had pneumonia treated this past April, but I don't know when the rest of them were officially diagnosed.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I know I take Lasix—my doctor just increased it to 100 mg a day—and I'm on oxygen. Aside from that, I'm not sure about the rest of my medications, and I don't know if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had a four-vessel heart bypass surgery, had a defibrillator (ICD) put in, and was treated in the hospital for pneumonia, along with another recent hospital stay. 
+
+As for smoking or drinking, I'm not sure. I don't know about pregnancy, breastfeeding, or birth control either.
+  Q: Have you ever had or been diagnosed with heart failure with reduced ejection fraction?
+  A: I know I have heart failure and was told my ejection fraction was 55%, but I'm not sure if that is considered reduced.
+  Q: Has a doctor told you that you currently have high levels of carbon dioxide in your blood?
+  A: I'm not sure, no one has told me that.
+  Q: Did you have an at-home sleep study done, and if so, what was your AHI (apnea-hypopnea index) score?
+  A: I'm not sure.
+  Q: Are you able to make your own decision about taking part in this study?
+  A: I'm not sure.
+  Q: Has your doctor told you that you currently qualify for or are strongly recommended to receive a cardiac resynchronization therapy (CRT) pacemaker?
+  A: I'm not sure about that.
+  Q: Are your COPD symptoms currently stable, or have you had a recent flare-up?
+  A: They haven't been stable. My oxygen has been dropping really low over the last few days.
+
+trec-202127 NCT01687257 we said eligible -> patient said not sure
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 53 years old, and I'm male. I don't know my exact height and weight, though I know my BMI is 27, and I'm not sure about the language question.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have chronic hepatitis C, which was diagnosed about two years ago. Other than that, the only other condition I've had was a hernia back when I was 20.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I’m taking interferon once a week, ribavirin every day, and some direct-acting antiviral medications that were added about six months ago. As for drug allergies, I'm not sure.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had surgery for an inguinal hernia when I was 20, and I recently had a biopsy done. I'm not sure about smoking or drinking. Pregnancy and breastfeeding don't apply to me since I'm a man, and I'm not sure about birth control.
+  Q: Have you ever been diagnosed with liver cirrhosis, and do you currently have stable cirrhosis confirmed by a recent FibroScan score of 14.6 or higher?
+  A: No, I haven't been diagnosed with cirrhosis, and I'm not sure about any FibroScan score.
+  Q: Do you currently have compensated liver cirrhosis that was confirmed by a FibroScan score of 14.6 or higher within the past six months or during your screening?
+  A: I'm not sure about that.
+  Q: What is your current hepatitis C viral load in IU/mL from today's screening test?
+  A: I'm not sure, I don't know what the number is from today.
+  Q: Are you currently able to take antiviral medication?
+  A: Yes, I am. I'm currently taking antiviral medications right now.
+  Q: Do you currently have a diagnosis of chronic hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+  Q: Do you currently have hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+
+trec-202143 NCT02112279 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 60 years old and I'm a woman. I'm not sure about my height and weight, and I'm not sure about which language either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I'm currently admitted to the stroke unit, and I've recently had aspiration pneumonia and a *C. diff* infection. I'm not sure of the exact dates they were diagnosed, though, other than the pneumonia and the infection being very recent.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I know I recently had a second round of IV antibiotics for pneumonia, but I'm not sure of the exact names. I'm also not sure about any other medications, and I don't know if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I am currently in the hospital in the stroke department, but I'm not sure about any other surgeries or procedures. As for smoking or drinking alcohol, I'm not sure. I also don't know about being pregnant, breastfeeding, or using birth control.
+  Q: Are you currently having diarrhea that started within the last 48 hours?
+  A: Yes, I'm having diarrhea right now, but I'm not sure exactly when it started.
+  Q: Are you currently having a bowel movement, and is this most recent stool loose or watery?
+  A: I'm not going right this second, but yes, my recent stools have been completely watery and liquid.
+  Q: Is severe stomach pain your main problem right now?
+  A: I do have stomach pain, but I'm not sure if it's my main problem.
+  Q: Has your doctor told you that they expect you to live through the length of this study with proper antibiotics and care?
+  A: I'm not sure, my doctor hasn't told me anything about that.
+  Q: Has your doctor told you that your diarrhea is likely caused by a C. diff infection?
+  A: Yes, they told me my stool sample tested positive for C. diff.
+  Q: Are you currently able to take medicine by mouth?
+  A: I'm not sure.
+
+trec-202143 NCT00304369 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 60 years old and I'm a woman. I'm not sure about my height and weight, and I'm not sure about which language either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I'm currently admitted to the stroke unit, and I've recently had aspiration pneumonia and a *C. diff* infection. I'm not sure of the exact dates they were diagnosed, though, other than the pneumonia and the infection being very recent.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I know I recently had a second round of IV antibiotics for pneumonia, but I'm not sure of the exact names. I'm also not sure about any other medications, and I don't know if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I am currently in the hospital in the stroke department, but I'm not sure about any other surgeries or procedures. As for smoking or drinking alcohol, I'm not sure. I also don't know about being pregnant, breastfeeding, or using birth control.
+  Q: Are you currently having diarrhea that started within the last 48 hours?
+  A: Yes, I'm having diarrhea right now, but I'm not sure exactly when it started.
+  Q: Are you currently having a bowel movement, and is this most recent stool loose or watery?
+  A: I'm not going right this second, but yes, my recent stools have been completely watery and liquid.
+  Q: Is severe stomach pain your main problem right now?
+  A: I do have stomach pain, but I'm not sure if it's my main problem.
+  Q: Has your doctor told you that they expect you to live through the length of this study with proper antibiotics and care?
+  A: I'm not sure, my doctor hasn't told me anything about that.
+  Q: Has your doctor told you that your diarrhea is likely caused by a C. diff infection?
+  A: Yes, they told me my stool sample tested positive for C. diff.
+  Q: Are you currently able to take medicine by mouth?
+  A: I'm not sure.
+
+trec-202131 NCT01994343 we said eligible -> patient said not sure
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 37 years old and a woman. I'm not sure about my height and weight, and I'm not sure about the language question either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have stage 1B cervical cancer and HPV. I'm not sure of the exact dates when they were diagnosed, just that it was found during a routine Pap smear.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm really not sure about that, and I'm not sure if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I've had a Pap smear and a surgery to get my tubes tied. Yes, I smoke and I drink alcohol frequently. As for birth control, I had my tubes tied, but I'm not sure about being pregnant or breastfeeding.
+  Q: Are you comfortable communicating in English?
+  A: I'm not sure.
+  Q: Do you speak English?
+  A: I am not sure.
+  Q: Do you currently have access to a working phone?
+  A: I'm not sure.
+  Q: Do you currently have a diagnosis of chronic pelvic pain from a doctor?
+  A: I'm not sure.
+  Q: Have you ever had an abnormal Pap smear that tested positive for HPV, and if so, was that recently?
+  A: Yes, I recently had a routine Pap smear that was abnormal and tested positive for HPV.
+  Q: Do you have a history of pain?
+  A: I'm not sure.
+
+trec-202127 NCT03163849 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 53 years old, and I'm male. I don't know my exact height and weight, though I know my BMI is 27, and I'm not sure about the language question.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have chronic hepatitis C, which was diagnosed about two years ago. Other than that, the only other condition I've had was a hernia back when I was 20.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I’m taking interferon once a week, ribavirin every day, and some direct-acting antiviral medications that were added about six months ago. As for drug allergies, I'm not sure.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had surgery for an inguinal hernia when I was 20, and I recently had a biopsy done. I'm not sure about smoking or drinking. Pregnancy and breastfeeding don't apply to me since I'm a man, and I'm not sure about birth control.
+  Q: Have you ever been diagnosed with liver cirrhosis, and do you currently have stable cirrhosis confirmed by a recent FibroScan score of 14.6 or higher?
+  A: No, I haven't been diagnosed with cirrhosis, and I'm not sure about any FibroScan score.
+  Q: Do you currently have compensated liver cirrhosis that was confirmed by a FibroScan score of 14.6 or higher within the past six months or during your screening?
+  A: I'm not sure about that.
+  Q: What is your current hepatitis C viral load in IU/mL from today's screening test?
+  A: I'm not sure, I don't know what the number is from today.
+  Q: Are you currently able to take antiviral medication?
+  A: Yes, I am. I'm currently taking antiviral medications right now.
+  Q: Do you currently have a diagnosis of chronic hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+  Q: Do you currently have hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+
+trec-202140 NCT00103740 we said ineligible -> reader error
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 60 years old and male. I'm not sure about my height and weight, and I'm not sure about the language either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have Paget's disease of the bone. I'm not sure of the exact date it was officially diagnosed, but it was just confirmed recently, though my symptoms started about six years ago.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not sure about what medications I've been taking, and I don't know if I have any drug allergies. My doctor did say I'll be starting a bisphosphonate soon, though.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I'm not sure about any surgeries, procedures, or hospital stays, and I'm not sure about smoking or drinking. The pregnancy and birth control questions don't apply to me.
+  Q: Was your diagnosis of Paget's disease of the bone confirmed by a CT scan, an MRI, or a bone scan?
+  A: I'm not entirely sure. I just know they did an evaluation that showed an uptake of a radioactive substance, but I don't know the exact name of the scan.
+  Q: Has your diagnosis of Paget's disease of bone been confirmed by an imaging scan, such as an X-ray, CT, or MRI?
+  A: Yes, my diagnosis has been confirmed. I know I had a scan that used a radioactive substance, but I'm not sure if I've had an X-ray, CT, or MRI specifically.
+  Q: Have you had a period of time where you stopped taking bisphosphonates (bone-strengthening medications)?
+  A: No, I haven't actually started taking them yet.
+  Q: What is your current creatinine clearance in mL/min, and is this your baseline measurement?
+  A: I'm not sure about that, I don't know what my creatinine clearance is.
+  Q: What is your most recent alkaline phosphatase (ALP) blood test result?
+  A: It was 300 IU/L.
+  Q: On your lab results, what is the highest number listed in the normal range for alkaline phosphatase (ALP)?
+  A: That would be 147.
+
+trec-202131 NCT00743626 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 37 years old and a woman. I'm not sure about my height and weight, and I'm not sure about the language question either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have stage 1B cervical cancer and HPV. I'm not sure of the exact dates when they were diagnosed, just that it was found during a routine Pap smear.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm really not sure about that, and I'm not sure if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I've had a Pap smear and a surgery to get my tubes tied. Yes, I smoke and I drink alcohol frequently. As for birth control, I had my tubes tied, but I'm not sure about being pregnant or breastfeeding.
+  Q: Are you comfortable communicating in English?
+  A: I'm not sure.
+  Q: Do you speak English?
+  A: I am not sure.
+  Q: Do you currently have access to a working phone?
+  A: I'm not sure.
+  Q: Do you currently have a diagnosis of chronic pelvic pain from a doctor?
+  A: I'm not sure.
+  Q: Have you ever had an abnormal Pap smear that tested positive for HPV, and if so, was that recently?
+  A: Yes, I recently had a routine Pap smear that was abnormal and tested positive for HPV.
+  Q: Do you have a history of pain?
+  A: I'm not sure.
+
+trec-20215 NCT03921827 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 74 years old, and I'm a male. I'm not sure about my height and weight, and I'm not sure about the language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: My main conditions are heart disease, blocked arteries in my neck and legs, type 2 diabetes, high blood pressure, and high cholesterol. I also had a stroke about 10 to 15 years ago. As for when the rest of them were diagnosed, I'm really not sure.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not really sure about my medications, and I'm not sure if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I’ve had heart bypass surgery, cataract surgery, and polyps removed from my colon, along with an ultrasound and angiograms of my neck and brain arteries. 
+
+As for smoking or drinking alcohol, I'm not sure. 
+
+And pregnancy, breastfeeding, or birth control does not apply to me.
+  Q: Has a scan of your blood vessels ever shown that you need surgery to clean out an artery in your neck?
+  A: I'm not sure. I know my scans showed blockages in my neck arteries, but I don't know if they said I need surgery for it.
+  Q: Did you have an at-home sleep study done, and if so, what was your AHI (apnea-hypopnea index) score?
+  A: I'm not sure, I don't know anything about that.
+  Q: Are you able to safely get an MRI and lie still inside the scanner for 60 minutes?
+  A: I'm not really sure about that.
+  Q: Are you able to make your own medical decisions?
+  A: I'm not sure.
+  Q: Did a recent ultrasound show a narrowed artery in your neck that you've never had a procedure on, but your doctor thinks you might need surgery or a stent for now?
+  A: Yes, a recent ultrasound did show narrowing in the arteries in my neck, but I'm not sure if my doctor thinks I need surgery or a stent for it yet.
+  Q: Do you currently have a narrowed artery in your neck that might need surgery or a stent, and have you never had a procedure done on it before?
+  A: Yes, I have severe narrowing in the arteries in my neck, and I have not had any surgery or procedures done on them before.
+
+trec-202126 NCT02830412 we said ineligible -> reader error
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 45 years old, and I'm a woman. I'm not sure about my height and weight, and I'm not sure about the language question either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have high cholesterol, and they just found gallstones during this current visit. I'm not sure roughly when the high cholesterol was diagnosed, though.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not sure about what medications I've taken, and I don't know if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I have had two C-sections. 
+
+I don't smoke or drink alcohol. 
+
+And that last part doesn't apply to me—I am menopausal, so I'm not pregnant or breastfeeding.
+  Q: Is your main issue right now moderate stomach pain that you’ve been dealing with over the past two months?
+  A: No, this pain has only been going on for about four days.
+  Q: Are you currently having any pain or other symptoms from your gallstones?
+  A: Yes, I've had pain in the upper part of my stomach that spreads to my right side for about four days now. It gets worse after I eat fatty food, and I've also been feeling nauseous and threw up a couple of times.
+  Q: Do you currently have a stomach pacemaker or gastric stimulator implanted?
+  A: I'm not sure.
+  Q: Are you currently having gallbladder removal surgery, and was it planned in advance or is it an emergency?
+  A: I'm not having surgery right now. The doctors recommended that I get it scheduled as an elective procedure, so it isn't an emergency.
+  Q: Are you currently having a procedure where you are put completely to sleep?
+  A: No, I'm not.
+  Q: Have you had ongoing stomach pain for at least the past two months that hasn't gotten better with your original Enterra device settings?
+  A: No. My pain has only lasted about four days, and I'm not sure what an Enterra device is.
+
+trec-202160 NCT01073241 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 63 years old and a man. I'm not sure about my height and weight, and I'm not sure about the language either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have an enlarged prostate and trouble urinating—I couldn't pee at all for the past two days. That was just found when I went to the emergency room recently. I'm not sure of any other conditions.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not sure about that.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I am in the emergency department right now and recently had a scan done, but I'm not sure about any past surgeries or hospital stays. I'm also not sure about smoking or drinking, and pregnancy or birth control doesn't apply to me.
+  Q: What is your current total score on the International Prostate Symptom Score (IPSS) questionnaire?
+  A: I'm not sure.
+  Q: Do you currently have urinary problems from an enlarged prostate that haven't improved after at least six months of taking medication?
+  A: I have an enlarged prostate and haven't been able to urinate for the past couple of days, but I'm not sure about the medication part.
+  Q: Are your current medications not working to control your condition?
+  A: I'm not sure about that.
+  Q: Have you ever filled a prescription for and taken a medication like finasteride or dutasteride (such as Propecia or Avodart) for at least 60 days?
+  A: I'm not sure about that.
+  Q: Have you ever had a prostate biopsy, and if so, did you have one in the past 12 months that took at least 12 samples and came back negative?
+  A: I'm not sure about that.
+  Q: Are you able to follow all the study instructions, including filling out diaries and using the required study tools?
+  A: I'm not really sure about that.
+
+trec-202114 NCT03488628 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 70 years old, and I'm a woman. I'm not sure about my exact height and weight, and I'm not sure about the language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have COPD, sleep apnea, obesity hypoventilation syndrome, congestive heart failure, coronary artery disease, an irregular heartbeat, type 2 diabetes, an underactive thyroid, and schizophrenia. 
+
+As for when they were diagnosed, I'm not really sure of the exact dates. I know I had a heart bypass surgery in 2119 and a defibrillator put in around 2127, and I had pneumonia treated this past April, but I don't know when the rest of them were officially diagnosed.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I know I take Lasix—my doctor just increased it to 100 mg a day—and I'm on oxygen. Aside from that, I'm not sure about the rest of my medications, and I don't know if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had a four-vessel heart bypass surgery, had a defibrillator (ICD) put in, and was treated in the hospital for pneumonia, along with another recent hospital stay. 
+
+As for smoking or drinking, I'm not sure. I don't know about pregnancy, breastfeeding, or birth control either.
+  Q: Have you ever had or been diagnosed with heart failure with reduced ejection fraction?
+  A: I know I have heart failure and was told my ejection fraction was 55%, but I'm not sure if that is considered reduced.
+  Q: Has a doctor told you that you currently have high levels of carbon dioxide in your blood?
+  A: I'm not sure, no one has told me that.
+  Q: Did you have an at-home sleep study done, and if so, what was your AHI (apnea-hypopnea index) score?
+  A: I'm not sure.
+  Q: Are you able to make your own decision about taking part in this study?
+  A: I'm not sure.
+  Q: Has your doctor told you that you currently qualify for or are strongly recommended to receive a cardiac resynchronization therapy (CRT) pacemaker?
+  A: I'm not sure about that.
+  Q: Are your COPD symptoms currently stable, or have you had a recent flare-up?
+  A: They haven't been stable. My oxygen has been dropping really low over the last few days.
+
+trec-202127 NCT02993250 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 53 years old, and I'm male. I don't know my exact height and weight, though I know my BMI is 27, and I'm not sure about the language question.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have chronic hepatitis C, which was diagnosed about two years ago. Other than that, the only other condition I've had was a hernia back when I was 20.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I’m taking interferon once a week, ribavirin every day, and some direct-acting antiviral medications that were added about six months ago. As for drug allergies, I'm not sure.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had surgery for an inguinal hernia when I was 20, and I recently had a biopsy done. I'm not sure about smoking or drinking. Pregnancy and breastfeeding don't apply to me since I'm a man, and I'm not sure about birth control.
+  Q: Have you ever been diagnosed with liver cirrhosis, and do you currently have stable cirrhosis confirmed by a recent FibroScan score of 14.6 or higher?
+  A: No, I haven't been diagnosed with cirrhosis, and I'm not sure about any FibroScan score.
+  Q: Do you currently have compensated liver cirrhosis that was confirmed by a FibroScan score of 14.6 or higher within the past six months or during your screening?
+  A: I'm not sure about that.
+  Q: What is your current hepatitis C viral load in IU/mL from today's screening test?
+  A: I'm not sure, I don't know what the number is from today.
+  Q: Are you currently able to take antiviral medication?
+  A: Yes, I am. I'm currently taking antiviral medications right now.
+  Q: Do you currently have a diagnosis of chronic hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+  Q: Do you currently have hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+
+trec-20215 NCT00519597 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 74 years old, and I'm a male. I'm not sure about my height and weight, and I'm not sure about the language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: My main conditions are heart disease, blocked arteries in my neck and legs, type 2 diabetes, high blood pressure, and high cholesterol. I also had a stroke about 10 to 15 years ago. As for when the rest of them were diagnosed, I'm really not sure.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not really sure about my medications, and I'm not sure if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I’ve had heart bypass surgery, cataract surgery, and polyps removed from my colon, along with an ultrasound and angiograms of my neck and brain arteries. 
+
+As for smoking or drinking alcohol, I'm not sure. 
+
+And pregnancy, breastfeeding, or birth control does not apply to me.
+  Q: Has a scan of your blood vessels ever shown that you need surgery to clean out an artery in your neck?
+  A: I'm not sure. I know my scans showed blockages in my neck arteries, but I don't know if they said I need surgery for it.
+  Q: Did you have an at-home sleep study done, and if so, what was your AHI (apnea-hypopnea index) score?
+  A: I'm not sure, I don't know anything about that.
+  Q: Are you able to safely get an MRI and lie still inside the scanner for 60 minutes?
+  A: I'm not really sure about that.
+  Q: Are you able to make your own medical decisions?
+  A: I'm not sure.
+  Q: Did a recent ultrasound show a narrowed artery in your neck that you've never had a procedure on, but your doctor thinks you might need surgery or a stent for now?
+  A: Yes, a recent ultrasound did show narrowing in the arteries in my neck, but I'm not sure if my doctor thinks I need surgery or a stent for it yet.
+  Q: Do you currently have a narrowed artery in your neck that might need surgery or a stent, and have you never had a procedure done on it before?
+  A: Yes, I have severe narrowing in the arteries in my neck, and I have not had any surgery or procedures done on them before.
+
+trec-202114 NCT02682251 we said eligible -> patient said not sure
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 70 years old, and I'm a woman. I'm not sure about my exact height and weight, and I'm not sure about the language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have COPD, sleep apnea, obesity hypoventilation syndrome, congestive heart failure, coronary artery disease, an irregular heartbeat, type 2 diabetes, an underactive thyroid, and schizophrenia. 
+
+As for when they were diagnosed, I'm not really sure of the exact dates. I know I had a heart bypass surgery in 2119 and a defibrillator put in around 2127, and I had pneumonia treated this past April, but I don't know when the rest of them were officially diagnosed.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I know I take Lasix—my doctor just increased it to 100 mg a day—and I'm on oxygen. Aside from that, I'm not sure about the rest of my medications, and I don't know if I have any drug allergies.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had a four-vessel heart bypass surgery, had a defibrillator (ICD) put in, and was treated in the hospital for pneumonia, along with another recent hospital stay. 
+
+As for smoking or drinking, I'm not sure. I don't know about pregnancy, breastfeeding, or birth control either.
+  Q: Have you ever had or been diagnosed with heart failure with reduced ejection fraction?
+  A: I know I have heart failure and was told my ejection fraction was 55%, but I'm not sure if that is considered reduced.
+  Q: Has a doctor told you that you currently have high levels of carbon dioxide in your blood?
+  A: I'm not sure, no one has told me that.
+  Q: Did you have an at-home sleep study done, and if so, what was your AHI (apnea-hypopnea index) score?
+  A: I'm not sure.
+  Q: Are you able to make your own decision about taking part in this study?
+  A: I'm not sure.
+  Q: Has your doctor told you that you currently qualify for or are strongly recommended to receive a cardiac resynchronization therapy (CRT) pacemaker?
+  A: I'm not sure about that.
+  Q: Are your COPD symptoms currently stable, or have you had a recent flare-up?
+  A: They haven't been stable. My oxygen has been dropping really low over the last few days.
+
+trec-202160 NCT01952912 we said eligible -> budget ran out
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 63 years old and a man. I'm not sure about my height and weight, and I'm not sure about the language either.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have an enlarged prostate and trouble urinating—I couldn't pee at all for the past two days. That was just found when I went to the emergency room recently. I'm not sure of any other conditions.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not sure about that.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I am in the emergency department right now and recently had a scan done, but I'm not sure about any past surgeries or hospital stays. I'm also not sure about smoking or drinking, and pregnancy or birth control doesn't apply to me.
+  Q: What is your current total score on the International Prostate Symptom Score (IPSS) questionnaire?
+  A: I'm not sure.
+  Q: Do you currently have urinary problems from an enlarged prostate that haven't improved after at least six months of taking medication?
+  A: I have an enlarged prostate and haven't been able to urinate for the past couple of days, but I'm not sure about the medication part.
+  Q: Are your current medications not working to control your condition?
+  A: I'm not sure about that.
+  Q: Have you ever filled a prescription for and taken a medication like finasteride or dutasteride (such as Propecia or Avodart) for at least 60 days?
+  A: I'm not sure about that.
+  Q: Have you ever had a prostate biopsy, and if so, did you have one in the past 12 months that took at least 12 samples and came back negative?
+  A: I'm not sure about that.
+  Q: Are you able to follow all the study instructions, including filling out diaries and using the required study tools?
+  A: I'm not really sure about that.
+
+trec-202139 NCT03266913 we said ineligible -> reader error
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I am 3 days old, female, about 53 centimeters long, and weigh 3.2 kilograms. I am not sure about the preferred language.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have neonatal jaundice. The yellowing started yesterday, and I was diagnosed with it today.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I'm not sure.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I am not sure about any surgeries, procedures, or hospital stays. I don't smoke or drink alcohol. I am not pregnant, breastfeeding, or using birth control, though I am breastfed.
+  Q: Do you currently have jaundice or high bilirubin levels, and if so, is it considered low-risk or does it require light therapy?
+  A: Yes, I have jaundice and high bilirubin levels, and the doctor said it may require light therapy.
+  Q: Has your baby's neonatologist checked their jaundice on the standard Bhutani chart to determine if it is low-risk, or do they currently need light therapy?
+  A: I'm not sure if they checked that specific chart, but the doctor did mention she might need light therapy.
+  Q: Did your jaundice (yellowing of the skin or eyes) start more than two days after you were born?
+  A: No, it started a day ago, when I was two days old.
+  Q: Is your baby less than 28 days old?
+  A: Yes, she is only 3 days old.
+  Q: Is your baby currently in the hospital receiving light therapy?
+  A: No, she isn't getting it right now, but they told us she might need it.
+  Q: How many weeks pregnant are you right now?
+  A: I'm not pregnant.
+
+trec-202127 NCT02517528 we said eligible -> patient said not sure
+  Q: Could you tell me your age, sex, and roughly your height and weight? And what language are you most comfortable speaking and reading?
+  A: I'm 53 years old, and I'm male. I don't know my exact height and weight, though I know my BMI is 27, and I'm not sure about the language question.
+  Q: What are your main health conditions, and roughly when was each one diagnosed?
+  A: I have chronic hepatitis C, which was diagnosed about two years ago. Other than that, the only other condition I've had was a hernia back when I was 20.
+  Q: What medications are you taking now, or have taken in the last month, including inhalers, injections and supplements? And do you have any drug allergies?
+  A: I’m taking interferon once a week, ribavirin every day, and some direct-acting antiviral medications that were added about six months ago. As for drug allergies, I'm not sure.
+  Q: Have you had any surgeries, procedures or hospital stays? Do you smoke or drink alcohol? And, if it applies to you, are you pregnant, breastfeeding, or using birth control?
+  A: I had surgery for an inguinal hernia when I was 20, and I recently had a biopsy done. I'm not sure about smoking or drinking. Pregnancy and breastfeeding don't apply to me since I'm a man, and I'm not sure about birth control.
+  Q: Have you ever been diagnosed with liver cirrhosis, and do you currently have stable cirrhosis confirmed by a recent FibroScan score of 14.6 or higher?
+  A: No, I haven't been diagnosed with cirrhosis, and I'm not sure about any FibroScan score.
+  Q: Do you currently have compensated liver cirrhosis that was confirmed by a FibroScan score of 14.6 or higher within the past six months or during your screening?
+  A: I'm not sure about that.
+  Q: What is your current hepatitis C viral load in IU/mL from today's screening test?
+  A: I'm not sure, I don't know what the number is from today.
+  Q: Are you currently able to take antiviral medication?
+  A: Yes, I am. I'm currently taking antiviral medications right now.
+  Q: Do you currently have a diagnosis of chronic hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.
+  Q: Do you currently have hepatitis C, specifically genotype 1?
+  A: Yes, I have chronic hepatitis C, but I'm not sure what genotype it is.

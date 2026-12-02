@@ -43,6 +43,8 @@ def main():
     patients = {}
     for agent in AGENTS:
         path = "results/" + split + "/" + agent + ".jsonl"
+        if agent.startswith("llm_only"):
+            path = "results/fixed_run/" + split + "/" + agent + ".jsonl"
         if not os.path.exists(path):
             continue
         for log in load_lines(path):

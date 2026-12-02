@@ -52,7 +52,16 @@ def interview(patient_id, trials, budget, intake=False, fullBudget=False):
                 prompt = prompt + \
                 "\nYou have " + str(budget - len(questions)) + " questions left. You must ask another question now; do not stop yet."
 
+        if retry > 0:
+            prompt = prompt + "\n(Reminder " + str(retry) + ": reply with only the JSON object described above.)"
+            if fullBudget and len(questions) < budget:
+                prompt = prompt + " Ask a question; do not stop yet."
+
         move = parse_json(ask_llm(prompt))
+        usable = "action" in move and (move["action"] == "ask" or move["action"] == "stop")
+        if not usable and retry < 3:
+            retry = retry + 1
+            continue
         wants_to_ask = False
         if "action" in move and move["action"] == "ask":
             if "question" in move and move["question"]:
@@ -63,6 +72,7 @@ def interview(patient_id, trials, budget, intake=False, fullBudget=False):
             question = move["question"]
             questions.append(question)
             answers.append(ask_patient(patient_id, question))
+            retry = 0
         else:
             if fullBudget and len(questions) < budget and retry < 3:
                 retry = retry + 1
