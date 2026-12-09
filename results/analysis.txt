@@ -4,7 +4,6 @@ use_value=False: 0.6011  gap -0.0532 (95% CI -0.1032 to -0.0128)
 w_numeric=0: 0.6011  gap -0.0532 (95% CI -0.092 to -0.0207)
 w_eligible=0: 0.6543  gap 0.0 (95% CI 0.0 to 0.0)
 p_yes=0.5: 0.6117  gap -0.0426 (95% CI -0.097 to 0.005)
-
 answer reader vs gpt5_oracle answer key (official run, ours):
   dev: 545 agree, 10 disagree -> 0.982 agreement
       72 values the key says the note does not settle, 28 asked facts left blank that the key knows

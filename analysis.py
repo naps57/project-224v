@@ -19,7 +19,8 @@ def right_per_patient(config):
     right = []
     total = []
     for patient, trials in patients("dev"):
-        policy = lambda states, asked, rng: ValuePolicy(states, asked, rng, config)
+        def policy(states, asked, rng):
+            return ValuePolicy(states, asked, rng, config)
         log = run_patient(patient, trials, policy, AnswerKeySimulator("gpt5_oracle"), budget=10)
         count = 0
         for trial in trials:
@@ -30,7 +31,7 @@ def right_per_patient(config):
     return right, total
 
 
-#same redraws as run.py: 2000 bootstrap redraws of the dev patients, seed 0
+#2000 random redraws of the dev patients, same as run.py
 num_patients = len(patients("dev"))
 redraws = np.random.default_rng(0).integers(0, num_patients, size=(2000, num_patients))
 
@@ -47,7 +48,7 @@ def redrawn_accuracy(right, total):
     return result
 
 
-#change one setting at a time and see if accuracy drops (dev, answer-key patient, 10 questions)
+#ablation: change one setting at a time and see if accuracy drops
 normal_right, normal_total = right_per_patient(ValueConfig())
 normal_accuracy = sum(normal_right) / sum(normal_total)
 normal_redrawn = redrawn_accuracy(normal_right, normal_total)
@@ -72,7 +73,7 @@ for name, config in settings:
           "(95% CI", round(low, 4), "to", str(round(high, 4)) + ")")
 
 
-#the correct value of every fact, from the gpt5_oracle answer key
+#the correct value of every fact from the gpt5_oracle answer key
 answer_key = {}
 for line in open("data/answer_keys/gpt5_oracle.jsonl"):
     row = json.loads(line)
@@ -91,7 +92,6 @@ def key_value(patient, trial, name):
 def same_value(reader_value, key):
     if isinstance(reader_value, bool) or isinstance(key, bool):
         return reader_value == key
-    #numbers: count as the same if within 5%
     return abs(reader_value - key) <= 0.05 * abs(key)
 
 
@@ -102,7 +102,7 @@ def load_logs(split):
     return logs
 
 
-#every fact the reader filled in, in the same order the agent saw them
+#every fact the reader filled in
 def reader_answers(log):
     answers = {}
     for trial in log["trials"]:
@@ -114,8 +114,7 @@ def reader_answers(log):
     return answers
 
 
-#(b) how often the answer reader agrees with the answer key
-print()
+#how often the answer reader agrees with the answer key
 print("answer reader vs gpt5_oracle answer key (official run, ours):")
 for split in ["dev", "test"]:
     agree = 0
@@ -142,11 +141,11 @@ for split in ["dev", "test"]:
     print("     ", key_unknown, "values the key says the note does not settle,", missed, "asked facts left blank that the key knows")
 
 
-#(c) why each wrong verdict went wrong, checked in this order:
-#program error: even the full answer key gives the wrong verdict
-#reader error: putting the key's value in place of what the reader read fixes it
-#patient not sure / reader missed it: filling in an asked fact that came back blank fixes it
-#budget ran out: the fact that decides it was never asked
+#why a verdict was wrong, checked in this order:
+#1. program error: wrong even with the whole answer key
+#2. reader error: fixed by using the key's values instead of the reader's
+#3. patient not sure / reader missed it: fixed by filling in the blank answers
+#4. budget ran out: anything else
 def is_right(trial, answers, patient):
     said_eligible = TrialState(trial, answers).verdict() == "eligible"
     return said_eligible == match[(patient, trial)]
@@ -199,11 +198,13 @@ for split in ["dev", "test"]:
         for trial in log["trials"]:
             if (log["final_verdicts"][trial] == "eligible") != match[(log["qid"], trial)]:
                 reason = why_wrong(log, trial)
-                counts[reason] = counts.get(reason, 0) + 1
+                if reason not in counts:
+                    counts[reason] = 0
+                counts[reason] = counts[reason] + 1
                 wrong_total = wrong_total + 1
     print("why ours was wrong,", split, "(" + str(wrong_total), "wrong pairs):", counts)
 
-#20 wrong answers from the official dev run, with the reason, so we can read them
+#print 20 wrong answers from dev with their conversations
 wrong = []
 for log in load_logs("dev"):
     for trial in log["trials"]:

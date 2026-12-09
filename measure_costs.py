@@ -7,7 +7,7 @@ import run
 from smt_trial_matching import llm
 from smt_trial_matching.llm import patients
 
-#Gemini 3.8 Flash price in dollars per token
+#Gemini price in dollars per token
 INPUT_PRICE = 0.75 / 1000000
 OUTPUT_PRICE = 3.75 / 1000000
 
@@ -15,7 +15,6 @@ agents = ["llm_only", "llm_only_intake", "llm_only_intake_fullBudget", "ours", "
 patient_list = patients("dev")[:10]
 
 for agent in agents:
-    #each agent gets its own empty cache so every Gemini call is real and gets counted
     llm.CACHE = "cache/costs_" + agent
     total_cost = 0
     total_seconds = 0
