@@ -31,7 +31,7 @@ def _answer_value(state, var, val, open_cohorts, cfg):
 def trial_scores(state, cfg):
     open_c = [c for c, s in state.cohort_status().items() if s == "open"]
     scores = {}
-    for v in state.candidates(open_c): #YET TO DEFINE STATE.CANDIDATES (just names)
+    for v in state.candidates(open_c):
         if state.answers.get(v) is not None:
             continue
         if state.types[v] != "Bool":

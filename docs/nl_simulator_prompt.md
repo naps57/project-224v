@@ -22,7 +22,6 @@ information that was not asked for. Never mention the note.
 
 The agent must map each free-text answer onto the trial variables it asked about (true / false / number / unknown),
 using the variable dictionary (`data/variables/<NCT>.json`: meaning, when_true, when_false, when_unknown). Evaluate the
-mapping separately by comparing the agent's values with `data/answer_keys/gpt5_oracle.jsonl` (agreement per variable),
-and evaluate the conversation end to end with `eval/evaluate.py`.
+mapping separately by comparing the agent's values with `data/answer_keys/gpt5_oracle.jsonl` (agreement per variable).
 
 Keep the simulator model fixed across systems you compare, and log the full transcript.

@@ -2,9 +2,7 @@
 
 AnswerKeySimulator answers a question about one variable from a stored answer key (values extracted from the patient's
 note by a strong model). 'unknown' (None) means the note does not settle it, which is what a real patient often says.
-Keys: 'gpt5_oracle' (GPT-5 reading of the full note; reaches the gold label on 348/363 pairs when fully asked) and
-'gpt5mini' (the reader used for the paper's GPT-5-mini row).
-A natural-language simulator (an LLM role-playing the patient from the note) is described in README.md."""
+Key: 'gpt5_oracle' (GPT-5 reading of the full note; reaches the gold label on 348/363 pairs when fully asked)."""
 import json, os
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
 

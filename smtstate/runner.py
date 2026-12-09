@@ -4,8 +4,7 @@ A policy is a function  policy(states, asked, rng) -> (nct, variable) or None (s
 TrialState sharing the conversation's answers, and `asked` is the set of (nct, variable) already asked.
 Answers are recorded per trial (variables are trial-specific names; the same name in two trials is answered once per
 trial so that the simulator's per-pair key is respected).
-Each episode logs every turn (question, answer, whether it was informative when asked, verdicts after the turn) so that
-evaluate.py can compute accuracy at any question budget."""
+Each episode logs every turn (question, answer, whether it was informative when asked, verdicts after the turn)."""
 import json, random
 from .state import TrialState
 from .sim import AnswerKeySimulator

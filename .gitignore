@@ -5,4 +5,3 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
-data_v2/source/

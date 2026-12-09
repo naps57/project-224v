@@ -97,7 +97,7 @@ def same_value(reader_value, key):
 
 def load_logs(split):
     logs = []
-    for line in open("runs/official_run1/" + split + "_llm_10_questions/ours.jsonl"):
+    for line in open("results/" + split + "/ours.jsonl"):
         logs.append(json.loads(line))
     return logs
 

@@ -19,7 +19,5 @@ satisfied (unknown facts do not disqualify); declare ineligible only if an answe
 Reply with JSON: {"action": "ask", "question": "..."}  or  {"action": "stop", "verdicts": {"<NCT>": "eligible"|"ineligible"}}
 ```
 
-Log the episode in the same JSON format as `smtstate/runner.py` (one turn per question; put the verdicts the model would
-give at each turn, or its final verdicts at every turn if it only decides at the end) so `eval/evaluate.py` applies.
 The missing-data instruction matters: without it, LLM-only baselines become very conservative (they reject most eligible
 patients), which makes the comparison unfair.

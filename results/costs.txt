@@ -1,0 +1,6 @@
+python measure_costs.py (10 dev patients, LLM patient, 10 questions, Gemini 3.8 Flash)
+llm_only $0.044 per interview, 104 seconds per interview
+llm_only_intake $0.023 per interview, 80 seconds per interview
+llm_only_intake_fullBudget $0.052 per interview, 149 seconds per interview
+ours $0.124 per interview, 274 seconds per interview
+greedy_smt $0.115 per interview, 272 seconds per interview
