@@ -141,11 +141,11 @@ for split in ["dev", "test"]:
     print("     ", key_unknown, "values the key says the note does not settle,", missed, "asked facts left blank that the key knows")
 
 
-#why a verdict was wrong, checked in this order:
-#1. program error: wrong even with the whole answer key
-#2. reader error: fixed by using the key's values instead of the reader's
-#3. patient not sure / reader missed it: fixed by filling in the blank answers
-#4. budget ran out: anything else
+#why a verdict was wrong
+#program error
+#reader error
+#patient not sure / reader missed it
+#budget ran out
 def is_right(trial, answers, patient):
     said_eligible = TrialState(trial, answers).verdict() == "eligible"
     return said_eligible == match[(patient, trial)]

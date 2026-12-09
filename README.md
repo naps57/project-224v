@@ -1,6 +1,6 @@
 # SMT-Guided Interviews for Clinical Trial Matching
 
-CS 224V final project (Arda Dastan, John Napoli).
+CS 224V final project (Arda Dastan, John Napoli)
 
 ## Setup
 
